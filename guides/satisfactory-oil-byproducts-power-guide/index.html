@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <!-- Google tag (gtag.js) — Type 1 J Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-73E704E8KT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-73E704E8KT');
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (typeof window.gtag !== 'function') return;
+        var page = window.location.pathname || '/';
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) {
+          var href = a.getAttribute('href') || '';
+          var affPartner = a.getAttribute('data-ga-affiliate');
+          if (affPartner) {
+            gtag('event', 'affiliate_click', {
+              partner: affPartner,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+            return;
+          }
+          var plGame = a.getAttribute('data-ga-playlist');
+          if (plGame) {
+            gtag('event', 'youtube_playlist_click', {
+              game: plGame,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+          }
+          var low = href.toLowerCase();
+          var plat = low.includes('youtube.com') || low.includes('youtu.be') ? 'youtube'
+            : low.includes('twitch.tv') ? 'twitch'
+            : low.includes('tiktok.com') ? 'tiktok'
+            : low.includes('instagram.com') ? 'instagram'
+            : (low.includes('x.com/') || low.includes('twitter.com/')) ? 'x'
+            : '';
+          if (plat) {
+            gtag('event', 'channel_click', {
+              platform: plat,
+              source_page: page,
+              link_text: (a.textContent || '').trim().slice(0, 60),
+              link_url: href
+            });
+            return;
+          }
+          if (low.indexOf('https://www.type1j.com') === 0) {
+            gtag('event', 'hub_switch', {
+              source_page: page,
+              target_hub: href.replace('https://www.type1j.com', '') || '/'
+            });
+            return;
+          }
+        }
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var bid = btn.id || '';
+        var act = bid === 'open-flow-blueprint-btn' ? 'open_flow_blueprint'
+          : bid === 'save-factory-btn' ? 'save_satisfactory_factory'
+          : bid === 'an-add-expansion-btn' ? 'add_full_expansion'
+          : bid === 'b-save-build-btn' ? 'save_dbd_loadout'
+          : bid === 'b-copy-build-btn' ? 'copy_dbd_chat_build'
+          : bid === 'copy-md-btn' ? 'copy_bg3_build_summary'
+          : bid === 'pal-save-btn' ? 'save_palworld_progress'
+          : bid === 'dbd-save-btn' ? 'save_dbd_progress'
+          : btn.classList.contains('an-add-step-btn') ? 'add_expansion_step'
+          : btn.classList.contains('nav-sec-btn') ? ('tab_' + (btn.getAttribute('data-section') || 'section'))
+          : '';
+        if (act) {
+          gtag('event', 'tool_action', { action_name: act, source_page: page });
+        }
+      }, true);
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satisfactory 1.0+ Refinery Byproducts, Power Grid & Zero-Shard Expansion Guide | Type 1 J</title>
+  <meta name="description" content="Eliminate Refinery deadlocks in Satisfactory 1.0+: balance Heavy Oil Residue & Polymer Resin byproducts, size Coal/Fuel/Nuclear power grids accurately, and expand factories at 100% clock speed without wasting Power Shards." />
+  <meta name="author" content="Type 1 J" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Type 1 J" />
+  <meta property="og:title" content="Satisfactory 1.0+ Refinery Byproducts, Power Grid & Zero-Shard Expansion Guide | Type 1 J" />
+  <meta property="og:description" content="Eliminate Refinery deadlocks in Satisfactory 1.0+: balance Heavy Oil Residue & Polymer Resin byproducts, size Coal/Fuel/Nuclear power grids accurately, and expand factories at 100% clock speed without wasting Power Shards." />
+  <meta property="og:url" content="https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { obsidian: '#080a0f', slatepanel: '#10141f', slatecard: '#161c2b' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Orbitron', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Satisfactory 1.0+ Refinery Byproducts, Power Grid & Zero-Shard Expansion Guide","description":"Eliminate Refinery deadlocks in Satisfactory 1.0+: balance Heavy Oil Residue & Polymer Resin byproducts, size Coal/Fuel/Nuclear power grids accurately, and expand factories at 100% clock speed without wasting Power Shards.","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/about/"},"publisher":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/"},"mainEntityOfPage":"https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Type 1 J","item":"https://www.type1j.com/"},{"@type":"ListItem","position":2,"name":"Strategy Guides","item":"https://www.type1j.com/guides/"},{"@type":"ListItem","position":3,"name":"Satisfactory 1.0 Byproducts & Power Guide","item":"https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/"}]}]}</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen bg-[#080a0f] text-slate-200 font-sans antialiased flex flex-col justify-between">
+  <header class="border-b border-slate-800 bg-[#080a0f]/95 sticky top-0 z-30 backdrop-blur">
+    <div class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <a href="https://www.type1j.com/" class="font-display font-extrabold tracking-wider text-white hover:text-cyan-300 transition">TYPE 1 J</a>
+        <span class="text-slate-700">|</span>
+        <nav class="flex flex-wrap items-center gap-2 font-semibold">
+          <a href="https://www.type1j.com/" class="text-slate-300 hover:text-white transition">Home</a>
+          <a href="https://www.type1j.com/guides/" class="text-cyan-300 font-bold transition">Strategy Guides</a>
+          <a href="https://www.type1j.com/about/" class="text-slate-300 hover:text-white transition">About</a>
+        </nav>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 font-semibold text-slate-300">
+        <a href="https://www.type1j.com/bg3builds/" class="hover:text-amber-300 transition">⚔️ BG3</a>
+        <a href="https://www.type1j.com/palworld/" class="hover:text-emerald-300 transition">🐾 Palworld</a>
+        <a href="https://www.type1j.com/deadbydaylight/" class="hover:text-rose-300 transition">🩸 DbD</a>
+        <a href="https://www.type1j.com/satisfactory/" class="hover:text-orange-300 transition">🏭 Satisfactory</a>
+        <a href="https://www.type1j.com/phasmophobia/" class="hover:text-teal-300 transition">👻 Phasmo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl w-full flex-1 px-4 py-8 sm:py-10 space-y-8">
+    <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb">
+      <a href="https://www.type1j.com/" class="hover:text-white">Home</a>
+      <span>/</span>
+      <a href="https://www.type1j.com/guides/" class="hover:text-white">Guides</a>
+      <span>/</span>
+      <span class="text-orange-300 font-semibold">Satisfactory 1.0 Byproducts & Power Guide</span>
+    </nav>
+
+    <article class="rounded-2xl bg-slatepanel border border-orange-500/40 p-6 sm:p-8 space-y-6">
+      <header class="space-y-3 border-b border-slate-800 pb-5">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-bold uppercase px-2.5 py-0.5 rounded-md border bg-orange-500/15 text-orange-300 border-orange-500/40">Satisfactory 1.0+</span>
+          <span class="text-slate-400 font-semibold">Refineries • Power Grids • Zero Shards</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="font-mono text-slate-400">7 min read</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="text-slate-400">Updated 2026-11-30</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">Satisfactory 1.0+ Refinery Byproducts, Power Grid & Zero-Shard Expansion Guide</h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Eliminate Refinery deadlocks in Satisfactory 1.0+: balance Heavy Oil Residue & Polymer Resin byproducts, size Coal/Fuel/Nuclear power grids accurately, and expand factories at 100% clock speed without wasting Power Shards.</p>
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="https://www.type1j.com/satisfactory/" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#080a0f] px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Satisfactory 1.0 Factory Hub →</a>
+          <span class="text-xs text-slate-400">Written by <a href="https://www.type1j.com/about/" class="text-slate-200 hover:underline font-semibold">Type 1 J</a></span>
+        </div>
+      </header>
+
+      <div class="space-y-6 text-sm leading-relaxed text-slate-300">
+        
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Why Every Pioneer Hits Their First Wall at Oil Processing (Phase 3)</h2>
+          <div class="space-y-3">
+          <p>Up through Coal Power and Steel, Satisfactory production lines are straightforward: one raw ore goes in, one finished part comes out. The moment you unlock <strong>Refineries</strong> for Plastic and Rubber, everything changes — because standard Oil recipes produce <strong>two outputs simultaneously</strong>. If <em>either</em> output belt or pipe backs up completely, the entire Refinery grinds to a halt, starving both your factory and your power grid.</p>
+          <p>Understanding how to route, consume, or sink secondary byproducts cleanly is the single most valuable skill for reaching Phase 4 and Phase 5 smoothly in Satisfactory 1.0.</p>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Solving Heavy Oil Residue & Polymer Resin Deadlocks Cleanly</h2>
+          <div class="space-y-3">
+          <p>Every multi-output Refinery line needs a guaranteed sink or downstream consumer for its secondary product. Never let a byproduct dump into a lone Fluid Buffer or Storage Container and forget about it — buffers only delay a shutdown by 20 minutes!</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Standard Rubber / Plastic → Residual Fuel Power:</strong> Standard <em>Rubber</em> (30 Crude Oil → 20 Rubber + 20 m³/m Heavy Oil Residue) and <em>Plastic</em> (30 Crude Oil → 20 Plastic + 10 m³/m Heavy Oil Residue) both output Heavy Oil Residue. Pipe that exact Heavy Oil Residue straight into <strong>Residual Fuel</strong> Refineries (60 HOR → 40 Fuel/min) feeding <strong>Fuel-Powered Generators</strong> (20 Fuel/min each for 250 MW!).</li>
+            <li><strong>Solid Byproducts → Smart Splitter Overflow to AWESOME Sink:</strong> When making Fuel directly (60 Crude Oil → 40 Fuel + 30 Polymer Resin), convert Polymer Resin into Residual Plastic/Rubber — and put a <strong>Smart Splitter set to Overflow → AWESOME Sink</strong> on the solid belt so your Fuel Power Plant can <em>never</em> choke when storage fills!</li>
+            <li><strong>Mid/Late-Game Recycled Loops:</strong> Once you unlock <em>Heavy Oil Residue (Alt)</em>, <em>Diluted Fuel</em>, <em>Recycled Plastic</em>, and <em>Recycled Rubber</em> from Hard Drives, you can triple your Plastic/Rubber yield per Crude Oil node using clean closed-loop ratios.</li>
+          </ul>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Exact Satisfactory 1.0 Generator Fuel & Linear Overclocking Math</h2>
+          <div class="space-y-3">
+          <p>In Satisfactory 1.0, <strong>all Power Generators scale linearly with clock speed</strong> (so a Fuel Generator at 200% produces exactly 2x power and burns exactly 2x fuel — zero penalty!), and generators cannot use Somersloops. Here are the baseline 100%-clock numbers to memorize:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-700 text-orange-300">
+                  <th class="py-2 pr-3">Generator</th>
+                  <th class="py-2 pr-3">Output @ 100%</th>
+                  <th class="py-2 pr-3">Standard Fuel / Min</th>
+                  <th class="py-2">Key Piping / Balance Rule</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-300">
+                <tr><td class="py-2 pr-3 font-semibold text-white">Biomass Burner</td><td class="py-2 pr-3">30 MW</td><td class="py-2 pr-3">4 Solid Biofuel/m</td><td class="py-2">Scales fuel burn to actual grid demand; belt-fed in 1.0!</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold text-white">Coal-Powered Generator</td><td class="py-2 pr-3">75 MW</td><td class="py-2 pr-3">15 Coal + 45 m³ Water/m</td><td class="py-2">Classic golden ratio: <strong>3 Water Extractors (360 m³) → 8 Coal Generators (600 MW)</strong> split across two Mk.1 pipes!</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold text-white">Fuel-Powered Generator</td><td class="py-2 pr-3">250 MW</td><td class="py-2 pr-3">20 Fuel / 7.5 Turbofuel / 4.167 Rocket Fuel</td><td class="py-2">Upgraded from 150 MW → <strong>250 MW in 1.0</strong>! Watch Mk.1 (300 m³) &amp; Mk.2 (600 m³) pipe caps.</td></tr>
+                <tr><td class="py-2 pr-3 font-semibold text-white">Nuclear Power Plant</td><td class="py-2 pr-3">2,500 MW</td><td class="py-2 pr-3">0.2 Uranium Rod + 240 m³ Water/m</td><td class="py-2">Needs 2 Water Extractors per plant &amp; dedicated Uranium Waste reprocessing or Plutonium sinking.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Smart Expansion: Whole Machines @ 100% Before Touching Power Shards</h2>
+          <div class="space-y-3">
+          <p>Power Shards are most valuable on <strong>Miners and Oil Extractors</strong> (where nodes on the map are finite), not random Constructors. When adding a new part like Heavy Modular Frames or Computers to an existing base, follow the <strong>Zero-Shard Expansion Priority</strong>:</p>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>Tap existing intermediate surplus first</strong> (e.g., extra Screws, Iron Plates, or Steel Beams sitting idle from earlier rounding bonuses).</li>
+            <li><strong>Tap spare raw ore capacity</strong> on miners you already built before scouting new nodes.</li>
+            <li><strong>Build whole machines at 100% clock</strong> (for example, 2 Assemblers @ 100% instead of 1.33 @ 133%) — that saves Power Shards, cuts power draw per item, and generates free bonus surplus for future expansions!</li>
+            <li><strong>Upgrade Miner Tier (Mk.1 → Mk.2 → Mk.3)</strong> before overclocking whenever your belt speed allows.</li>
+          </ol>
+          <p>Test your exact factory ratios, byproduct loops, live net grid MW, and zero-shard expansion plans interactively inside our <a href="https://www.type1j.com/satisfactory/" class="text-orange-300 font-semibold hover:underline">Satisfactory 1.0+ Factory Flow Hub</a>.</p>
+        </div>
+        </section>
+      </div>
+
+      <div class="rounded-xl bg-obsidian border border-orange-500/40 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-display text-sm font-bold text-white">Put This Guide Into Action Live</div>
+          <p class="text-xs text-slate-400">Launch our 100% free interactive companion app with cloud save sync.</p>
+        </div>
+        <a href="https://www.type1j.com/satisfactory/" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-[#080a0f] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Satisfactory 1.0 Factory Hub →</a>
+      </div>
+    </article>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-base font-bold text-white">More Strategy Guides on Type 1 J</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        
+        <a href="https://www.type1j.com/guides/phasmophobia-zero-evidence-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Phasmophobia &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Phasmophobia 0-Evidence Ghost Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/bg3-honour-mode-party-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Baldur's Gate 3 &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">BG3 Honour Mode Party & Gear Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/palworld-breeding-combirank-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Palworld 1.0 &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Palworld 1.0 Breeding & Boss Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/dead-by-daylight-killer-synergy-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Dead by Daylight &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Dead by Daylight Perk Synergy Guide &rarr;</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
+  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
+        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+          <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
+        </a>
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+          <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
+  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
+    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
+      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
+      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
+    </div>
+    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
+    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
+      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
+    </a>
+    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
+      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
+    </a>
+    <!-- Ready for Google AdSense Display Unit once site is approved -->
+    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
+      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
+    </div>
+    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
+      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var rail = document.getElementById('t1j-partner-rail');
+        var hideBtn = document.getElementById('t1j-hide-rail-btn');
+        if (!rail) return;
+        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
+        if (hideBtn) hideBtn.addEventListener('click', function () {
+          rail.style.display = 'none';
+          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <footer class="border-t border-slate-800 bg-[#080a0f] py-6 mt-10">
+    <div class="mx-auto max-w-5xl px-4 space-y-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.type1j.com/" class="font-display font-bold text-slate-300 hover:text-cyan-300 transition">TYPE 1 J</a>
+          <span>&bull;</span>
+          <span>&copy; 2026 www.type1j.com</span>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/guides/" class="hover:text-cyan-300 transition">Guides</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/about/" class="hover:text-cyan-300 transition">About</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/privacy/" class="hover:text-slate-200 transition">Privacy</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.youtube.com/@type1j" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition">YouTube</a>
+          <a href="https://www.twitch.tv/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition">Twitch</a>
+          <a href="https://www.tiktok.com/@type1j?lang=en" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
+          <a href="https://www.instagram.com/type_1_j/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Instagram</a>
+          <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">X</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-800/70 pt-3 text-[11px] text-slate-500 leading-relaxed">
+        All strategy guides and interactive tools on type1j.com are original unofficial fan resources created by Type 1 J. All game titles and trademarks belong to their respective owners.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

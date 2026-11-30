@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <!-- Google tag (gtag.js) — Type 1 J Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-73E704E8KT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-73E704E8KT');
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (typeof window.gtag !== 'function') return;
+        var page = window.location.pathname || '/';
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) {
+          var href = a.getAttribute('href') || '';
+          var affPartner = a.getAttribute('data-ga-affiliate');
+          if (affPartner) {
+            gtag('event', 'affiliate_click', {
+              partner: affPartner,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+            return;
+          }
+          var plGame = a.getAttribute('data-ga-playlist');
+          if (plGame) {
+            gtag('event', 'youtube_playlist_click', {
+              game: plGame,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+          }
+          var low = href.toLowerCase();
+          var plat = low.includes('youtube.com') || low.includes('youtu.be') ? 'youtube'
+            : low.includes('twitch.tv') ? 'twitch'
+            : low.includes('tiktok.com') ? 'tiktok'
+            : low.includes('instagram.com') ? 'instagram'
+            : (low.includes('x.com/') || low.includes('twitter.com/')) ? 'x'
+            : '';
+          if (plat) {
+            gtag('event', 'channel_click', {
+              platform: plat,
+              source_page: page,
+              link_text: (a.textContent || '').trim().slice(0, 60),
+              link_url: href
+            });
+            return;
+          }
+          if (low.indexOf('https://www.type1j.com') === 0) {
+            gtag('event', 'hub_switch', {
+              source_page: page,
+              target_hub: href.replace('https://www.type1j.com', '') || '/'
+            });
+            return;
+          }
+        }
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var bid = btn.id || '';
+        var act = bid === 'open-flow-blueprint-btn' ? 'open_flow_blueprint'
+          : bid === 'save-factory-btn' ? 'save_satisfactory_factory'
+          : bid === 'an-add-expansion-btn' ? 'add_full_expansion'
+          : bid === 'b-save-build-btn' ? 'save_dbd_loadout'
+          : bid === 'b-copy-build-btn' ? 'copy_dbd_chat_build'
+          : bid === 'copy-md-btn' ? 'copy_bg3_build_summary'
+          : bid === 'pal-save-btn' ? 'save_palworld_progress'
+          : bid === 'dbd-save-btn' ? 'save_dbd_progress'
+          : btn.classList.contains('an-add-step-btn') ? 'add_expansion_step'
+          : btn.classList.contains('nav-sec-btn') ? ('tab_' + (btn.getAttribute('data-section') || 'section'))
+          : '';
+        if (act) {
+          gtag('event', 'tool_action', { action_name: act, source_page: page });
+        }
+      }, true);
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palworld 1.0 Breeding Formula (CombiRank), Passive Inheritance & Boss Prep Guide | Type 1 J</title>
+  <meta name="description" content="Understand Palworld 1.0 breeding from scratch: the exact CombiRank average formula, Unique & Self-Only Legend exceptions, optimal 2+2 Passive inheritance odds, and combat setups for endgame Tower Bosses and Raids." />
+  <meta name="author" content="Type 1 J" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.type1j.com/guides/palworld-breeding-combirank-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Type 1 J" />
+  <meta property="og:title" content="Palworld 1.0 Breeding Formula (CombiRank), Passive Inheritance & Boss Prep Guide | Type 1 J" />
+  <meta property="og:description" content="Understand Palworld 1.0 breeding from scratch: the exact CombiRank average formula, Unique & Self-Only Legend exceptions, optimal 2+2 Passive inheritance odds, and combat setups for endgame Tower Bosses and Raids." />
+  <meta property="og:url" content="https://www.type1j.com/guides/palworld-breeding-combirank-guide/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { obsidian: '#080a0f', slatepanel: '#10141f', slatecard: '#161c2b' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Orbitron', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Palworld 1.0 Breeding Formula (CombiRank), Passive Inheritance & Boss Prep Guide","description":"Understand Palworld 1.0 breeding from scratch: the exact CombiRank average formula, Unique & Self-Only Legend exceptions, optimal 2+2 Passive inheritance odds, and combat setups for endgame Tower Bosses and Raids.","datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/about/"},"publisher":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/"},"mainEntityOfPage":"https://www.type1j.com/guides/palworld-breeding-combirank-guide/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Type 1 J","item":"https://www.type1j.com/"},{"@type":"ListItem","position":2,"name":"Strategy Guides","item":"https://www.type1j.com/guides/"},{"@type":"ListItem","position":3,"name":"Palworld 1.0 Breeding & Boss Guide","item":"https://www.type1j.com/guides/palworld-breeding-combirank-guide/"}]}]}</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen bg-[#080a0f] text-slate-200 font-sans antialiased flex flex-col justify-between">
+  <header class="border-b border-slate-800 bg-[#080a0f]/95 sticky top-0 z-30 backdrop-blur">
+    <div class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <a href="https://www.type1j.com/" class="font-display font-extrabold tracking-wider text-white hover:text-cyan-300 transition">TYPE 1 J</a>
+        <span class="text-slate-700">|</span>
+        <nav class="flex flex-wrap items-center gap-2 font-semibold">
+          <a href="https://www.type1j.com/" class="text-slate-300 hover:text-white transition">Home</a>
+          <a href="https://www.type1j.com/guides/" class="text-cyan-300 font-bold transition">Strategy Guides</a>
+          <a href="https://www.type1j.com/about/" class="text-slate-300 hover:text-white transition">About</a>
+        </nav>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 font-semibold text-slate-300">
+        <a href="https://www.type1j.com/bg3builds/" class="hover:text-amber-300 transition">⚔️ BG3</a>
+        <a href="https://www.type1j.com/palworld/" class="hover:text-emerald-300 transition">🐾 Palworld</a>
+        <a href="https://www.type1j.com/deadbydaylight/" class="hover:text-rose-300 transition">🩸 DbD</a>
+        <a href="https://www.type1j.com/satisfactory/" class="hover:text-orange-300 transition">🏭 Satisfactory</a>
+        <a href="https://www.type1j.com/phasmophobia/" class="hover:text-teal-300 transition">👻 Phasmo</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl w-full flex-1 px-4 py-8 sm:py-10 space-y-8">
+    <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb">
+      <a href="https://www.type1j.com/" class="hover:text-white">Home</a>
+      <span>/</span>
+      <a href="https://www.type1j.com/guides/" class="hover:text-white">Guides</a>
+      <span>/</span>
+      <span class="text-cyan-300 font-semibold">Palworld 1.0 Breeding & Boss Guide</span>
+    </nav>
+
+    <article class="rounded-2xl bg-slatepanel border border-cyan-500/40 p-6 sm:p-8 space-y-6">
+      <header class="space-y-3 border-b border-slate-800 pb-5">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-bold uppercase px-2.5 py-0.5 rounded-md border bg-cyan-500/15 text-cyan-300 border-cyan-500/40">Palworld 1.0</span>
+          <span class="text-slate-400 font-semibold">CombiRank Math • 4-Passive Chains</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="font-mono text-slate-400">6 min read</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="text-slate-400">Updated 2026-11-30</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">Palworld 1.0 Breeding Formula (CombiRank), Passive Inheritance & Boss Prep Guide</h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Understand Palworld 1.0 breeding from scratch: the exact CombiRank average formula, Unique & Self-Only Legend exceptions, optimal 2+2 Passive inheritance odds, and combat setups for endgame Tower Bosses and Raids.</p>
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="https://www.type1j.com/palworld/" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#080a0f] px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Palworld 1.0 Interactive Hub →</a>
+          <span class="text-xs text-slate-400">Written by <a href="https://www.type1j.com/about/" class="text-slate-200 hover:underline font-semibold">Type 1 J</a></span>
+        </div>
+      </header>
+
+      <div class="space-y-6 text-sm leading-relaxed text-slate-300">
+        
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">How Palworld Breeding Actually Works (The CombiRank Formula)</h2>
+          <div class="space-y-3">
+          <p>Every Pal in Palworld has a hidden numeric stat called <strong>CombiRank</strong> (ranging from low numbers like 10 for top-tier Legendaries/endgame Pals up to 1500 for starter Pals like Chikipi). Whenever you place any male and female Pal in a Breeding Farm with Cake, the game calculates the child using one simple formula:</p>
+          <div class="rounded-xl bg-obsidian border border-cyan-500/40 p-3.5 font-mono text-xs sm:text-sm text-cyan-200 text-center">
+            Child CombiRank = floor((Parent A CombiRank + Parent B CombiRank + 1) / 2)
+          </div>
+          <p>The game then looks up the Pal whose CombiRank is closest to that average (breaking ties with a fixed internal index order). That means you can breed late-game powerhouses like <strong>Anubis</strong> (Handiwork Lv.4!), <strong>Knocklem</strong>, or <strong>Orserk</strong> surprisingly early simply by pairing two mid-tier Pals whose CombiRanks average out right on target!</p>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Watch Out for Unique & Self-Only Breeding Exceptions</h2>
+          <div class="space-y-3">
+          <p>Not every Pal follows the CombiRank average! Before you burn 20 Cakes testing combos, always check for the two override rules:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Self-Only Legends &amp; Raid Bosses:</strong> Endgame Pals like <strong>Jetragon</strong>, <strong>Frostallion</strong>, <strong>Paladius</strong>, <strong>Necromus</strong>, <strong>Bellanoir / Bellanoir Libero</strong>, <strong>Blazamut Ryu</strong>, and <strong>Xenolord</strong> can <em>only</em> be bred by pairing two of the exact same species together (e.g. Jetragon + Jetragon). You must catch or hatch your first male and female pair first!</li>
+            <li><strong>Special Elemental Variants &amp; Unique Combos:</strong> Many elemental subspecies (like <em>Frostallion Noct</em>, <em>Lyleen Noct</em>, <em>Jormuntide Ignis</em>, or <em>Vanwyrm Cryst</em>) require one exact parent pair defined by a hardcoded recipe rather than CombiRank averaging.</li>
+          </ul>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Optimal 4-Passive Inheritance: Why 2+2 Beats Random Stacking</h2>
+          <div class="space-y-3">
+          <p>Passing four dream passives onto a single combat or base-worker Pal is all about keeping your parents' combined pool strictly limited to the <strong>exact 4 desired traits with zero unwanted filler passives</strong>:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Best Pairing Ratios:</strong> Pair <strong>2 Desired + 2 Desired</strong> (e.g., Parent A has <em>Legend + Demon God</em> and Parent B has <em>Serenity + Musclehead</em>) OR <strong>3 + 1</strong> OR <strong>4 + 0</strong>. Statistically, avoiding extra junk passives on either parent gives you the highest probability (~10% per egg) of rolling the clean 4-passive child!</li>
+            <li><strong>Top Endgame Combat Passives:</strong> <em>Legend</em> (+20% ATK/DEF, +15% Move Speed), <em>Demon God</em> (+30% ATK, +5% DEF), <em>Serenity</em> (-30% Active Skill Cooldown, +10% ATK), and <em>Musclehead</em> (+30% ATK) or <em>Ferocious / Diamond Body</em>.</li>
+            <li><strong>Top Base Worker Passives:</strong> <em>Remarkable Craftsmanship</em> (+75% Work Speed!), <em>Artisan</em> (+50% Work Speed), <em>Work Slave</em> (+30% Work Speed), and <em>Nocturnal / Vampiric</em> (lets non-Dark Pals work nonstop through the night!).</li>
+          </ul>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Preparing for Tower Bosses, Raids & World Tree Endgame</h2>
+          <div class="space-y-3">
+          <p>For high-level Raid Bosses (Bellanoir Libero, Blazamut Ryu, Xenolord) and late Tower Bosses, condensing your combat team to <strong>4★ Condensation</strong> and maxing Pal Souls at the Statue of Power matters just as much as passives — and breeding extras for condensation naturally gives you dozens of chances to hit high IVs (Attack/Defense/HP) along the way. Remember to match elemental weaknesses and pack Gobfin vanguard stacks if you prefer player-weapon DPS builds!</p>
+          <p>Look up exact forward &amp; reverse breeding chains, all 299 Pals, 114 Passives, and World Tree map pins inside our <a href="https://www.type1j.com/palworld/" class="text-cyan-300 font-semibold hover:underline">Palworld 1.0 Interactive Hub</a>.</p>
+        </div>
+        </section>
+      </div>
+
+      <div class="rounded-xl bg-obsidian border border-cyan-500/40 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-display text-sm font-bold text-white">Put This Guide Into Action Live</div>
+          <p class="text-xs text-slate-400">Launch our 100% free interactive companion app with cloud save sync.</p>
+        </div>
+        <a href="https://www.type1j.com/palworld/" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#080a0f] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Palworld 1.0 Interactive Hub →</a>
+      </div>
+    </article>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-base font-bold text-white">More Strategy Guides on Type 1 J</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        
+        <a href="https://www.type1j.com/guides/phasmophobia-zero-evidence-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Phasmophobia &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Phasmophobia 0-Evidence Ghost Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/bg3-honour-mode-party-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Baldur's Gate 3 &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">BG3 Honour Mode Party & Gear Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Satisfactory 1.0+ &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Satisfactory 1.0 Byproducts & Power Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/dead-by-daylight-killer-synergy-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Dead by Daylight &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Dead by Daylight Perk Synergy Guide &rarr;</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
+  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
+        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+          <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
+        </a>
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+          <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
+  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
+    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
+      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
+      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
+    </div>
+    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
+    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
+      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
+    </a>
+    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
+      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
+    </a>
+    <!-- Ready for Google AdSense Display Unit once site is approved -->
+    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
+      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
+    </div>
+    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
+      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var rail = document.getElementById('t1j-partner-rail');
+        var hideBtn = document.getElementById('t1j-hide-rail-btn');
+        if (!rail) return;
+        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
+        if (hideBtn) hideBtn.addEventListener('click', function () {
+          rail.style.display = 'none';
+          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <footer class="border-t border-slate-800 bg-[#080a0f] py-6 mt-10">
+    <div class="mx-auto max-w-5xl px-4 space-y-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.type1j.com/" class="font-display font-bold text-slate-300 hover:text-cyan-300 transition">TYPE 1 J</a>
+          <span>&bull;</span>
+          <span>&copy; 2026 www.type1j.com</span>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/guides/" class="hover:text-cyan-300 transition">Guides</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/about/" class="hover:text-cyan-300 transition">About</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/privacy/" class="hover:text-slate-200 transition">Privacy</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.youtube.com/@type1j" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition">YouTube</a>
+          <a href="https://www.twitch.tv/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition">Twitch</a>
+          <a href="https://www.tiktok.com/@type1j?lang=en" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
+          <a href="https://www.instagram.com/type_1_j/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Instagram</a>
+          <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">X</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-800/70 pt-3 text-[11px] text-slate-500 leading-relaxed">
+        All strategy guides and interactive tools on type1j.com are original unofficial fan resources created by Type 1 J. All game titles and trademarks belong to their respective owners.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
