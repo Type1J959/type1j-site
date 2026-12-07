@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <!-- Google tag (gtag.js) — Type 1 J Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-73E704E8KT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-73E704E8KT');
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (typeof window.gtag !== 'function') return;
+        var page = window.location.pathname || '/';
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) {
+          var href = a.getAttribute('href') || '';
+          var affPartner = a.getAttribute('data-ga-affiliate');
+          if (affPartner) {
+            gtag('event', 'affiliate_click', {
+              partner: affPartner,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+            return;
+          }
+          var plGame = a.getAttribute('data-ga-playlist');
+          if (plGame) {
+            gtag('event', 'youtube_playlist_click', {
+              game: plGame,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+          }
+          var low = href.toLowerCase();
+          var plat = low.includes('youtube.com') || low.includes('youtu.be') ? 'youtube'
+            : low.includes('twitch.tv') ? 'twitch'
+            : low.includes('tiktok.com') ? 'tiktok'
+            : low.includes('instagram.com') ? 'instagram'
+            : (low.includes('x.com/') || low.includes('twitter.com/')) ? 'x'
+            : '';
+          if (plat) {
+            gtag('event', 'channel_click', {
+              platform: plat,
+              source_page: page,
+              link_text: (a.textContent || '').trim().slice(0, 60),
+              link_url: href
+            });
+            return;
+          }
+          if (low.indexOf('https://www.type1j.com') === 0) {
+            gtag('event', 'hub_switch', {
+              source_page: page,
+              target_hub: href.replace('https://www.type1j.com', '') || '/'
+            });
+            return;
+          }
+        }
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var bid = btn.id || '';
+        var act = bid === 'open-flow-blueprint-btn' ? 'open_flow_blueprint'
+          : bid === 'save-factory-btn' ? 'save_satisfactory_factory'
+          : bid === 'an-add-expansion-btn' ? 'add_full_expansion'
+          : bid === 'b-save-build-btn' ? 'save_dbd_loadout'
+          : bid === 'b-copy-build-btn' ? 'copy_dbd_chat_build'
+          : bid === 'copy-md-btn' ? 'copy_bg3_build_summary'
+          : bid === 'pal-save-btn' ? 'save_palworld_progress'
+          : bid === 'dbd-save-btn' ? 'save_dbd_progress'
+          : btn.classList.contains('an-add-step-btn') ? 'add_expansion_step'
+          : btn.classList.contains('nav-sec-btn') ? ('tab_' + (btn.getAttribute('data-section') || 'section'))
+          : '';
+        if (act) {
+          gtag('event', 'tool_action', { action_name: act, source_page: page });
+        }
+      }, true);
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Days to Die V2.0 Survival &amp; Blood Moon Hub | Game Stage, Traders &amp; Armor Sets — Type 1 J</title>
+  <meta name="description" content="Free second-monitor 7 Days to Die (1.0 &amp; V2.0 Storm's Brewing) companion by Type 1 J: live Game Stage &amp; Blood Moon Horde calculator, zombie threat counters, all 15 Armor Sets, Biome/Trader progression, and Forge Ahead / Vehicle magazine tracker." />
+  <meta name="author" content="Type 1 J" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.type1j.com/7daystodie/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Type 1 J" />
+  <meta property="og:title" content="7 Days to Die V2.0 Survival &amp; Blood Moon Hub | Type 1 J" />
+  <meta property="og:description" content="Game Stage &amp; Blood Moon calculator, V2.0 Storm's Brewing biome/trader guide, all 15 Armor Sets, zombie threat counters &amp; magazine tracker." />
+  <meta property="og:url" content="https://www.type1j.com/7daystodie/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@Type_1_J" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Type 1 J 7 Days to Die Survival & Blood Moon Hub",
+        "url": "https://www.type1j.com/7daystodie/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Type 1 J", "url": "https://www.type1j.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Type 1 J", "item": "https://www.type1j.com/" },
+          { "@type": "ListItem", "position": 2, "name": "7 Days to Die Hub", "item": "https://www.type1j.com/7daystodie/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0c0908',
+            slatepanel: '#161110',
+            slatecard: '#211917'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0c0908;
+      background-image:
+        radial-gradient(ellipse at 14% 0%, rgba(220, 38, 38, 0.13), transparent 46%),
+        radial-gradient(ellipse at 86% 8%, rgba(245, 158, 11, 0.09), transparent 44%),
+        radial-gradient(ellipse at 50% 100%, rgba(127, 29, 29, 0.08), transparent 50%);
+      color: #e7e5e4;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0c0908; }
+    ::-webkit-scrollbar-thumb { background: #3b2722; border-radius: 6px; }
+  </style>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-red-500/30 selection:text-red-200">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b border-stone-800/90 bg-obsidian/95 backdrop-blur-md">
+    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <a href="https://www.type1j.com/" class="flex items-center gap-2.5 group">
+        <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-red-600/30 to-amber-500/20 border border-red-500/50 flex items-center justify-center text-base shadow">🧟</div>
+        <div>
+          <div class="font-display text-xs sm:text-sm font-black tracking-wide text-white leading-none group-hover:text-red-300 transition">
+            7 DAYS TO DIE <span class="text-red-400">V2.0 HUB</span>
+          </div>
+          <div class="text-[10px] text-stone-400 mt-0.5">Type 1 J &bull; Blood Moon, Traders, Armor &amp; Storm's Brewing</div>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-1 bg-slatepanel border border-stone-800 rounded-xl p-1" aria-label="7 Days to Die sections">
+        <button type="button" data-tab="horde" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-red-600 text-white shadow transition">🩸 Horde &amp; Zombies</button>
+        <button type="button" data-tab="armor" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🛡️ Armor &amp; Builds</button>
+        <button type="button" data-tab="biomes" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🗺️ Biomes &amp; Traders</button>
+        <button type="button" data-tab="magazines" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🔧 Magazines &amp; Gear</button>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div id="sd-auth-wrap" class="flex items-center gap-1.5">
+          <button type="button" id="sd-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+            <span>👤 Log In</span>
+          </button>
+          <div id="sd-auth-user-pill" class="hidden items-center gap-1.5 rounded-lg bg-slatepanel border border-red-500/40 px-2.5 py-1 text-xs">
+            <span class="text-amber-300 font-semibold">👤 <span id="sd-auth-username-label"></span></span>
+            <button type="button" id="sd-sync-btn" class="rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-200 transition">☁️ Sync</button>
+            <button type="button" id="sd-logout-btn" class="rounded bg-stone-800 hover:bg-rose-500/20 border border-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300 hover:text-rose-300 transition">Out</button>
+          </div>
+        </div>
+        <a href="https://www.type1j.com/" class="hidden xl:inline-flex items-center gap-1 rounded-lg bg-slatepanel hover:bg-slatecard border border-stone-800 px-2.5 py-1.5 text-xs font-semibold text-stone-300 transition">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- MAIN PAGE SURVIVOR & BLOOD MOON COUNTDOWN STRIP -->
+    <div class="rounded-2xl bg-slatepanel border border-red-500/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-red-400">🩸 Live Survivor Status</span>
+        <div class="flex flex-wrap items-center gap-2 rounded-xl bg-obsidian border border-stone-800 px-2.5 py-1.5">
+          <label class="text-stone-400">Day <input id="sd-day" type="number" min="1" max="999" value="1" class="w-12 ml-1 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-amber-300" /></label>
+          <label class="text-stone-400">Lvl <input id="sd-level" type="number" min="1" max="300" value="1" class="w-12 ml-1 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-cyan-300" /></label>
+          <label class="text-stone-400">Deaths <input id="sd-deaths" type="number" min="0" max="999" value="0" class="w-11 ml-1 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-rose-300" /></label>
+          <select id="sd-diff" class="rounded bg-slatepanel border border-stone-700 px-1.5 py-0.5 text-[11px] font-semibold text-stone-200">
+            <option value="1.0">Scavenger (1.0x)</option>
+            <option value="1.2" selected>Adventurer/Nomad (1.2x)</option>
+            <option value="1.5">Warrior (1.5x)</option>
+            <option value="2.0">Survivalist (2.0x)</option>
+            <option value="2.5">Insane (2.5x)</option>
+          </select>
+          <select id="sd-freq" class="rounded bg-slatepanel border border-stone-700 px-1.5 py-0.5 text-[11px] font-semibold text-red-300">
+            <option value="7" selected>Horde Every 7d</option>
+            <option value="5">Every 5d</option>
+            <option value="10">Every 10d</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="rounded-xl bg-obsidian border border-amber-500/40 px-3 py-1.5 font-mono">
+          <span class="text-stone-400 text-[10px]">GAME STAGE:</span>
+          <span id="sd-gs-out" class="text-sm font-black text-amber-300 ml-1">2</span>
+        </div>
+        <div id="sd-horde-badge" class="rounded-xl bg-red-950/60 border border-red-500/50 px-3 py-1.5 font-mono text-xs font-black text-red-200">
+          Next Blood Moon: Day 7 (6d left)
+        </div>
+        <a href="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" class="text-[11px] font-bold text-cyan-300 hover:underline hidden sm:inline">📚 Strategy Guide &rarr;</a>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: HORDE FORECAST & ZOMBIE THREAT ROSTER                        -->
+    <!-- =================================================================== -->
+    <section id="tab-horde" class="space-y-4">
+      <!-- Top Forecast & Horde Prep Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <div class="lg:col-span-5 rounded-2xl bg-slatepanel border border-stone-800 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h1 class="font-display text-xs font-extrabold uppercase tracking-wider text-red-400">Live Horde Wave Threat Forecast</h1>
+            <span id="sd-tier-pill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">Early Game</span>
+          </div>
+          <p id="sd-forecast-text" class="text-xs text-stone-300 leading-relaxed"></p>
+          <div class="text-[11px] text-stone-400 bg-obsidian border border-stone-800 rounded-xl p-2.5">
+            Formula: <span class="font-mono text-amber-300">GS = (Level + max(0, Days − 2×Deaths)) × Difficulty</span>. Remember: Horde runs <strong>22:00 – 04:00</strong> and Vultures attack vehicles!
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-2xl bg-slatepanel border border-stone-800 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-amber-400">🛡️ Pre-Horde Night Prep Checklist</h2>
+            <button type="button" id="reset-horde-prep-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-stone-700 px-2.5 py-1 text-[10px] font-bold text-stone-300">↺ Reset for Next Week</button>
+          </div>
+          <div id="horde-prep-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Zombie Threat Directory (Condensed Click-In Cards!) -->
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-sm font-black text-white">Special Zombies &amp; Blood Moon Threats (Click Any Card for Counter-Tactics)</h2>
+          <input id="z-search" type="text" placeholder="Search zombie (demolisher, screamer, cop, blue...)" class="w-full sm:w-64 rounded-xl bg-slatepanel border border-stone-700 px-3 py-1.5 text-xs text-stone-100 focus:border-red-500 focus:outline-none" />
+        </div>
+        <div id="zombies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ALL 15 ARMOR SETS & 5 ATTRIBUTE BUILDS                       -->
+    <!-- =================================================================== -->
+    <section id="tab-armor" class="hidden space-y-5">
+      <div class="rounded-2xl bg-slatepanel border border-stone-800 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">1.0 / V2.0 Overhauled Armor Sets</div>
+            <h2 class="font-display text-base sm:text-lg font-black text-white">All 15 Armor Sets (Click Any Set for Full Piece Perks &amp; Set Bonus)</h2>
+            <p class="text-xs text-stone-400 mt-0.5">Pro tip: Mix &amp; match best-in-slot pieces (like <strong>Preacher Gloves</strong> + <strong>Nerd Outfit</strong> for reading magazines + <strong>Rogue Hood</strong> for looting)!</p>
+          </div>
+          <div class="flex flex-wrap gap-1 text-[11px] font-bold">
+            <button type="button" data-aweight="All" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-red-600 text-white">All (15)</button>
+            <button type="button" data-aweight="Light" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300">Light (5)</button>
+            <button type="button" data-aweight="Medium" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300">Medium (6)</button>
+            <button type="button" data-aweight="Heavy" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300">Heavy (4)</button>
+          </div>
+        </div>
+        <div id="armor-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- 5 Attribute Build Archetypes -->
+      <div class="rounded-2xl bg-slatepanel border border-amber-500/35 p-4 sm:p-5 space-y-3">
+        <h2 class="font-display text-base sm:text-lg font-black text-white">All 5 Attribute Skill Trees &amp; Top Build Paths</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 text-xs">
+          
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-amber-300">🔨 Strength (Clubs / Sledge + Shotguns)</div>
+            <div class="text-[11px] font-semibold text-cyan-300">Pummel Pete / Skull Crusher + Boomstick + Miner 69'er + Mother Lode</div>
+            <p class="text-[11px] text-stone-300 leading-relaxed">King of early-game mining, knocking zombies off Horde bridges, and deleting close-range threats with Auto Shotgun.</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-amber-300">🥷 Agility (Knives / SMG / Parkour Stealth)</div>
+            <div class="text-[11px] font-semibold text-cyan-300">Parkour (Lv.2+ Mandatory!) + Deep Cuts + Gunslinger + Hidden Strike</div>
+            <p class="text-[11px] text-stone-300 leading-relaxed">Parkour Lv.2 lets you jump 2 blocks high — single strongest survivability perk in the entire game!</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-amber-300">⚡ Intellect (Stun Baton + Turrets + Traders)</div>
+            <div class="text-[11px] font-semibold text-cyan-300">Electrocutioner + Physician + Robotics Inventor + Daring Adventurer</div>
+            <p class="text-[11px] text-stone-300 leading-relaxed">Stun Baton with Repulsor Mod sends entire Blood Moon stacks flying off your horde walkway while turrets shred!</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-amber-300">💪 Fortitude (Knuckles + Machine Guns + Tank)</div>
+            <div class="text-[11px] font-semibold text-cyan-300">The Brawler + Machine Gunner + Pain Tolerance + Living off the Land</div>
+            <p class="text-[11px] text-stone-300 leading-relaxed">M60 Machine Gun + Beer-fueled Steel Knuckles makes you an unkillable late-game Horde Night juggernaut.</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1.5">
+            <div class="font-display font-bold text-amber-300">🎯 Perception (Spears + Rifles + Salvage)</div>
+            <div class="text-[11px] font-semibold text-cyan-300">Spear Master + Dead Eye + Salvage Operations + Lucky Looter</div>
+            <p class="text-[11px] text-stone-300 leading-relaxed">Penetrating AP Sniper headshots through narrow horde corridors + unlimited cash/parts from wrenching cars.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: BIOMES, TRADERS & V2.0 STORM'S BREWING                       -->
+    <!-- =================================================================== -->
+    <section id="tab-biomes" class="hidden space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-amber-500/35 p-4 sm:p-5 space-y-2">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">V2.0 Storm's Brewing Progression</div>
+        <h2 class="font-display text-lg font-black text-white">Biome Progression, Traders &amp; Dynamic Storm Hazards</h2>
+        <p class="text-xs text-stone-300">Follow the vanilla Trade Route progression: <strong>Pine Forest (Rekt) → Burnt Forest (Jen) → Desert (Bob) → Snow (Hugh) → Wasteland (Joel)</strong>. Click any biome card for storm rules, unique resources &amp; trader specialties.</p>
+      </div>
+      <div id="biomes-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: LEARN-BY-READING MAGAZINES, WORKSTATIONS & VEHICLES          -->
+    <!-- =================================================================== -->
+    <section id="tab-magazines" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Forge Ahead Tracker -->
+        <div class="rounded-2xl bg-slatepanel border border-amber-500/35 p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-amber-400">Workstation Crafting</div>
+              <h2 class="font-display text-base font-black text-white">🔨 Forge Ahead Magazines</h2>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono text-xs">
+              <input id="mag-forge" type="number" min="0" max="75" value="0" class="w-16 rounded-lg bg-obsidian border border-amber-500/50 px-2 py-1 text-center font-bold text-amber-300" />
+              <span class="text-stone-400">/ 75</span>
+            </div>
+          </div>
+          <div id="ws-milestones-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Vehicle Adventures Tracker -->
+        <div class="rounded-2xl bg-slatepanel border border-cyan-500/35 p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-cyan-400">Vehicle Progression</div>
+              <h2 class="font-display text-base font-black text-white">🏍️ Vehicle Adventures Magazines</h2>
+            </div>
+            <div class="flex items-center gap-1.5 font-mono text-xs">
+              <input id="mag-veh" type="number" min="0" max="100" value="0" class="w-16 rounded-lg bg-obsidian border border-cyan-500/50 px-2 py-1 text-center font-bold text-cyan-300" />
+              <span class="text-stone-400">/ 100</span>
+            </div>
+          </div>
+          <div id="veh-milestones-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- High-Value Crafting Tips -->
+      <div class="rounded-2xl bg-slatepanel border border-stone-800 p-5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1">
+          <div class="font-display font-bold text-amber-300">🤓 Double Magazine Trick</div>
+          <p class="text-stone-300">NEVER read rare magazines (<em>Forge Ahead</em>, <em>Vehicle Adventures</em>, weapon mags) without wearing a Quality 5–6 <strong>Nerd Outfit</strong> first — up to 50% chance for +2 skill points per book!</p>
+        </div>
+        <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1">
+          <div class="font-display font-bold text-cyan-300">⛽ Unlimited Gas &amp; Concrete</div>
+          <p class="text-stone-300">Mine <strong>Oil Shale</strong> in the Desert + craft Gasoline at a Chemistry Station. Upgrade horde blocks: <strong>Wood (500 HP) → Cobblestone (1,500 HP) → Concrete (5,000 HP) → Steel (10,000 HP)</strong>!</p>
+        </div>
+        <div class="rounded-xl bg-obsidian border border-stone-800 p-3.5 space-y-1">
+          <div class="font-display font-bold text-rose-300">💎 Legendary Parts (Quality 6)</div>
+          <p class="text-stone-300">Quality 6 weapons, tools &amp; armor require <strong>Legendary Parts</strong> — loot every <strong>Savage Country clothing rack</strong>, laundromat dryer, and high-tier POI chest!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DETAIL POP-OUT MODAL -->
+  <div id="sd-detail-modal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-2xl bg-slatepanel border border-red-500/45 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div id="sd-modal-body" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div class="px-5 py-3 border-t border-stone-800 bg-obsidian/90 flex justify-end">
+        <button type="button" class="close-detail-modal-btn rounded-lg bg-slatecard hover:bg-stone-700 border border-stone-700 px-4 py-1.5 text-xs font-bold text-white transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED AUTH MODAL -->
+  <div id="sd-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-slatepanel border border-stone-700 shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-stone-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-sm font-bold text-red-400">Type 1 J Cloud Sync Account</h3>
+          <p class="text-[11px] text-stone-400">Syncs your Day, Level, Magazines, Biome clears &amp; Horde Prep across devices.</p>
+        </div>
+        <button type="button" id="close-sd-auth-btn" class="rounded-lg p-1.5 text-stone-400 hover:bg-stone-800 hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-1 rounded-xl bg-obsidian p-1 border border-stone-800 font-bold">
+          <button type="button" id="sd-tab-login" class="rounded-lg py-1.5 bg-red-600 text-white transition">Log In</button>
+          <button type="button" id="sd-tab-signup" class="rounded-lg py-1.5 text-stone-400 hover:text-white transition">Sign Up</button>
+        </div>
+        <div>
+          <label class="block font-medium text-stone-300 mb-1" for="sd-auth-username">Username</label>
+          <input id="sd-auth-username" type="text" maxlength="28" placeholder="Your Type 1 J username" class="w-full rounded-lg bg-obsidian border border-stone-700 px-3 py-2 text-xs text-stone-100 focus:border-red-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-medium text-stone-300 mb-1" for="sd-auth-password">Password / PIN</label>
+          <input id="sd-auth-password" type="password" maxlength="64" placeholder="Enter password" class="w-full rounded-lg bg-obsidian border border-stone-700 px-3 py-2 text-xs text-stone-100 focus:border-red-500 focus:outline-none" />
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs text-stone-300 cursor-pointer select-none">
+          <input id="sd-auth-remember" type="checkbox" checked class="h-3.5 w-3.5 accent-red-500 rounded" />
+          <span>Keep me logged in across Type 1 J on this device</span>
+        </label>
+        <p id="sd-auth-error" class="hidden text-rose-400 font-semibold"></p>
+      </div>
+      <div class="p-4 border-t border-stone-800 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-stone-500">Same login across all Type 1 J apps</span>
+        <div class="flex gap-2">
+          <button type="button" id="cancel-sd-auth-btn" class="rounded-lg bg-slatecard border border-stone-700 px-3 py-1.5 text-xs text-stone-300">Cancel</button>
+          <button type="button" id="submit-sd-auth-btn" class="rounded-lg bg-red-600 hover:bg-red-500 px-4 py-1.5 text-xs font-bold text-white transition">Log In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sd-toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slatepanel border border-red-500/50 px-4 py-2.5 text-xs font-semibold text-amber-200 shadow-2xl"></div>
+
+  <!-- FOOTER -->
+  
+  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
+  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
+        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+          <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
+        </a>
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+          <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
+  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
+    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
+      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
+      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
+    </div>
+    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
+    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
+      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
+    </a>
+    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
+      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
+    </a>
+    <!-- Ready for Google AdSense Display Unit once site is approved -->
+    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
+      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
+    </div>
+    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
+      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var rail = document.getElementById('t1j-partner-rail');
+        var hideBtn = document.getElementById('t1j-hide-rail-btn');
+        if (!rail) return;
+        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
+        if (hideBtn) hideBtn.addEventListener('click', function () {
+          rail.style.display = 'none';
+          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
+        });
+      } catch (e) {}
+    })();
+  </script>
+
+  <footer class="border-t border-stone-800/80 bg-obsidian/90 py-5 mt-8">
+    <div class="mx-auto max-w-[1440px] px-4 space-y-3 text-xs text-stone-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.type1j.com/" class="font-display font-bold text-stone-300 hover:text-red-300 transition">TYPE 1 J</a>
+          <span>&bull;</span>
+          <span>7 Days to Die V2.0 Hub</span>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/bg3builds/" class="text-amber-400 hover:underline">BG3 Builds</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld 1.0</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/deadbydaylight/" class="text-rose-400 hover:underline">Dead by Daylight</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/satisfactory/" class="text-orange-400 hover:underline">Satisfactory 1.0</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/phasmophobia/" class="text-teal-400 hover:underline">Phasmophobia</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/grounded/" class="text-lime-400 hover:underline">Grounded</a>
+          <span>&bull;</span>
+          <span>Data: <a href="https://7daystodie.wiki.gg" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">7DTD Wiki</a></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.youtube.com/@type1j" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition">YouTube</a>
+          <a href="https://www.twitch.tv/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition">Twitch</a>
+          <a href="https://www.tiktok.com/@type1j?lang=en" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
+          <a href="https://www.instagram.com/type_1_j/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Instagram</a>
+          <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">X</a>
+        <a href="https://www.type1j.com/guides/" class="hover:text-cyan-300 transition">Guides</a>
+        <a href="https://www.type1j.com/about/" class="hover:text-slate-200 transition">About</a>
+        <a href="https://www.type1j.com/privacy/" class="hover:text-slate-200 transition">Privacy</a>
+        </div>
+      </div>
+      <div class="border-t border-stone-800/60 pt-3 text-[11px] text-stone-500 leading-relaxed space-y-1">
+        <p><strong class="text-stone-400">Credits &amp; Data Sources:</strong> Game Stage formulas, V2.0 Storm's Brewing biome hazards, Trader progression, Armor Set bonuses, and crafting magazine thresholds reference The Fun Pimps patch notes and the community <a href="https://7daystodie.wiki.gg" target="_blank" rel="noopener noreferrer" class="text-amber-400/90 hover:underline">7 Days to Die Wiki (wiki.gg)</a>. Need a credit added or updated? Reach out to <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="text-sky-400/90 hover:underline">@Type_1_J</a>.</p>
+        <p><strong class="text-stone-400">Fan-Made Tool Disclaimer:</strong> Unofficial community companion created by Type 1 J. Not affiliated with, endorsed, or sponsored by The Fun Pimps Entertainment LLC. <em>7 Days to Die</em> and all related trademarks belong to The Fun Pimps Entertainment LLC.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbxdVibNixxs8utARGVo92RyTC20KYFI8BtVBSzgeHT3MagS0nKJzv8g5W3EMr9kQ4UW/exec";
+    const SITE_USER_STORAGE_KEY = 't1j_site_user_v1';
+    const LOCAL_KEY = 't1j_7dtd_data_v1';
+
+    const ZOMBIES = [{"id":"demolisher","name":"Demolisher","tier":"Endgame Siege Threat","icon":"💣","firstGs":"GS ~140+","danger":"Extreme Block Damage","weakspot":"HEAD ONLY — NEVER shoot the blinking green chest button!","behavior":"Armored military giant with a live C4 chest trigger. Shooting the green button starts a rapid red beeping countdown before a massive explosion that vaporizes Concrete and damages Steel.","counter":"Use high-accuracy Rifles, Marksman, or AP rounds strictly to the head. Avoid explosives and uncontrolled shotgun pellets near Demolishers on Horde Night!"},{"id":"cop","name":"Infected Police Officer","tier":"Ranged & Explosive","icon":"🚓","firstGs":"GS ~50+","danger":"Acid Spit + Suicide Blast","weakspot":"Headshot burst before <40% HP","behavior":"Spits corrosive bile at range (melts blocks and armor!) and charges to detonate when wounded below ~40% HP. Radiated cops regenerate rapidly.","counter":"Focus-fire their head immediately once spotted on Blood Moon! Electric Fences stun them cleanly before they can spit or blow."},{"id":"screamer","name":"Screamer","tier":"Heat Map Summoner","icon":"😱","firstGs":"Any GS (100% Heat)","danger":"Spawns Endless Backup Waves","weakspot":"Silent Headshot BEFORE she sees you","behavior":"Spawned whenever Forges, Campfires, Dew Collectors, Chem Stations, Torches, or gunshots push chunk Heat to 100%. One scream summons feral/radiated waves (and even more Screamers!).","counter":"Keep a silenced pistol/bow near your crafting room and snipe her before she locks eyes with you. Spread crafting stations across separate chunks if needed."},{"id":"charged-blue","name":"Charged Zombie (Blue — V2.0)","tier":"V2.0 Endgame Variant","icon":"⚡","firstGs":"High GS / Late Biomes","danger":"High Speed & Shock Pressure","weakspot":"Headshots + Stun / Knockdown","behavior":"Introduced in V2.0 Storm's Brewing alongside Infernal variants — glowing blue high-tier infected with boosted speed, health, and aggressive pathing.","counter":"Treat like supercharged Radiated threats: use Electric Fences, Stun Baton Repulsor, or AP ammo to break momentum before they stack on your fighting position."},{"id":"infernal-orange","name":"Infernal Zombie (Orange — V2.0)","tier":"V2.0 Endgame Variant","icon":"🔥","firstGs":"High GS / Wasteland","danger":"Massive HP & Block Shredding","weakspot":"AP Headshots + Rad Remover","behavior":"Introduced in V2.0 — blazing orange endgame infected packing huge health pools and punishing melee damage against late-game horde bases.","counter":"Pack Steel upgrades, SMG/Auto-Shotgun turrets, and AP ammo. Don't let multiple Infernal zombies chew on the same concrete block."},{"id":"radiated","name":"Radiated Zombies (Green)","tier":"Late-Game Tier","icon":"☢️","firstGs":"GS ~70+ / Wasteland","danger":"Constant Health Regen","weakspot":"Headshots + Rad Remover Mod!","behavior":"Glowing green feral variants that sprint constantly and rapidly regenerate lost health every second unless suppressed.","counter":"Install the Rad Remover weapon mod on your main horde gun/melee weapon — completely shuts down their regen for 90 seconds per hit!"},{"id":"dire-wolf","name":"Dire Wolf","tier":"Night / Wasteland Boss","icon":"🐺","firstGs":"Night / Snow / Wasteland","danger":"Huge HP + Heavy Bleed","weakspot":"Headshots from High Ground","behavior":"Glowing-eyed massive hellhound packing huge HP and devastating lunge damage. Always drops a high-tier Red Loot Bag!","counter":"NEVER fight on flat ground early game — nerd-pole 3 blocks high on cobblestone frames and headshot it safely for guaranteed early Red Loot Bags!"},{"id":"zombie-bear","name":"Zombie Bear","tier":"Wasteland Apex","icon":"🐻","firstGs":"Wasteland / Tier 5 POIs","danger":"Massive HP & Knockdown","weakspot":"Headshots from Elevation","behavior":"Rotting apex predator capable of shredding wood/cobblestone quickly and dropping Red Loot Bags.","counter":"Use elevation or full-auto AP weapons. Don't get cornered inside tight POI rooms without Parkour Level 2!"},{"id":"vulture","name":"Zombie Vulture (Normal & Radiated)","tier":"Aerial Harassment","icon":"🦅","firstGs":"Desert / Wasteland / Horde","danger":"Vehicle Pursuit + Infection","weakspot":"Shotgun / SMG / Roof Spikes","behavior":"Attacks wounded players and relentlessly chases vehicles during Blood Moon! Radiated vultures spit acid from above.","counter":"ALWAYS put a caged roof (iron bars or scaffolding ladders) over your Blood Moon fighting position, and never try to outrun a Blood Moon in a vehicle!"},{"id":"spider","name":"Spider Zombie","tier":"Leaping Flanker","icon":"🕷️","firstGs":"Early / Mid GS","danger":"High Jump & Ragdoll","weakspot":"Mid-air Shotgun / Club","behavior":"Crawls low on all fours and leaps high over low walls directly onto open ledges.","counter":"Enclose horde fighting cages with Scaffolding Ladders (you can shoot & melee through them cleanly while blocking jumps and Cop spit!)."},{"id":"wight","name":"Feral Wight","tier":"Mid-Late Bruiser","icon":"💀","firstGs":"GS ~60+ / High-Tier POIs","danger":"Fast Sprint + Heavy Hits","weakspot":"Headshots + Stagger","behavior":"Always feral (glowing eyes, fast sprint even in daylight!) with heavy stun/bleed strikes.","counter":"Watch for Wights lurking inside Tier 4–5 loot rooms; stagger them first with Sledgehammer, Club, or Stun Baton."},{"id":"mutated","name":"Mutated Zombie","tier":"Wasteland Ranged","icon":"☣️","firstGs":"Wasteland / Late Horde","danger":"Explosive Toxic Projectiles","weakspot":"Headshots at Range","behavior":"Bloated wasteland brute that lobs glowing radioactive globs capable of damaging blocks and staggering players.","counter":"Snipe them early from your horde tower before they lob multiple salvos at your outer hatches."}];
+    const ARMOR_SETS = [{"id":"preacher","name":"Preacher Set","weight":"Light","icon":"✝️","role":"Anti-Undead DPS & Tank","gloves":"+10–60% Damage vs Undead (BEST DPS GLOVES IN GAME!)","helmet":"-Damage from Zombies","outfit":"-Damage from Zombies","boots":"Reduced Crit Injury Chance","setBonus":"+20% reduced Infection & Critical Injury chance — Preacher Gloves are S-tier on almost every mixed build!"},{"id":"rogue","name":"Rogue Set","weight":"Light","icon":"🗡️","role":"Loot Stage & Stealth","gloves":"Faster Lockpicking","helmet":"+5–20% Loot Bonus (BEST LOOT HELMET!)","outfit":"Reduced Noise","boots":"Safe Fall Distance","setBonus":"Great for Tier 5 POI looting runs — swap on Rogue Hood right before opening final loot chests!"},{"id":"enforcer","name":"Enforcer Set","weight":"Light","icon":"🕶️","role":"Trading, Magnum & Vehicles","gloves":"+Magnum/Desert Vulture Dmg","helmet":"+Better Barter Prices (Wear at Traders!)","outfit":"Reduced Crit Injury","boots":"Less Fuel Used Driving","setBonus":"Saves tons of fuel & gives massive discounts when buying/selling at Traders!"},{"id":"lumberjack","name":"Lumberjack Set","weight":"Light","icon":"🪓","role":"Wood Harvesting","gloves":"+Axe Damage","helmet":"+Wood Harvest Yield","outfit":"+Max Carry Capacity","boots":"Reduced Stamina on Swing","setBonus":"Less stamina used when using Axes — ideal early/mid-game base building set."},{"id":"athletic","name":"Athletic Set","weight":"Light","icon":"👟","role":"Speed & Stamina","gloves":"Reduced Melee Stamina","helmet":"Less Food/Water Drain","outfit":"Faster Stamina Regen","boots":"+Run Speed","setBonus":"Great mobility set for quest rushing & kiting early hordes."},{"id":"assassin","name":"Assassin Set","weight":"Medium","icon":"🥷","role":"Stealth / Agility King","gloves":"+Sneak Attack Damage","helmet":"+Sneak Effectiveness","outfit":"Faster Crouch & Reload","boots":"Reduced Noise / Fall","setBonus":"Enemies lose track of you drastically faster — makes Tier 5 stealth clears almost effortless!"},{"id":"commando","name":"Commando Set","weight":"Medium","icon":"🎖️","role":"Ranged Gunner / Horde","gloves":"+Ranged Weapon Damage","helmet":"Reduced Stun Duration","outfit":"Faster Healing & Recovery","boots":"+Run Speed","setBonus":"Top all-around Blood Moon gunfighting set — pairs with Machine Guns, Rifles & Shotguns."},{"id":"biker","name":"Biker Set","weight":"Medium","icon":"🏍️","role":"Melee Brawler Tank","gloves":"+Melee Weapon Damage","helmet":"+Armor Rating","outfit":"+Max Stamina","boots":"Less Melee Stamina","setBonus":"Less fuel used on Motorcycles & Minibikes — awesome Strength/Fortitude melee daily driver!"},{"id":"farmer","name":"Farmer Set","weight":"Medium","icon":"🌾","role":"Crop Harvesting Swap Set","gloves":"+Rifle Damage","helmet":"Better Seed Loot Chance","outfit":"+Chance for Double Crop Harvest!","boots":"+Chance for Extra Seeds!","setBonus":"Keep Farmer Outfit & Boots in a storage box next to your farm plots for infinite Super Corn & food!"},{"id":"ranger","name":"Ranger Set","weight":"Medium","icon":"🤠","role":"Bows & Lever-Action","gloves":"+Lever-Action / Revolver / Bow Dmg","helmet":"+Barter Bonus","outfit":"+Max Carry","boots":"Faster Stamina Regen","setBonus":"Strong early/mid cowboy & archery build set."},{"id":"scavenger","name":"Scavenger Set","weight":"Medium","icon":"🔧","role":"Salvaging & Wrenching","gloves":"+Salvage Harvest Yield!","helmet":"+XP Gain","outfit":"+Inventory Slots","boots":"Faster Salvage Speed","setBonus":"Massive brass, polymer, mechanical & electrical parts yield when wrenching cars and streetlights!"},{"id":"nerd","name":"Nerd Set","weight":"Heavy","icon":"🤓","role":"XP & Double Magazine Reads!","gloves":"+Stun Baton Damage","helmet":"+XP Gain Bonus!","outfit":"+CHANCE TO GET +2 POINTS PER MAGAZINE READ!","boots":"Safe Fall","setBonus":"MANDATORY CRAFTING SWAP: Always wear a Quality 5–6 Nerd Outfit before reading ANY skill magazines!"},{"id":"miner","name":"Miner Set","weight":"Heavy","icon":"⛏️","role":"Ore Mining Monster","gloves":"+Tool Block Damage","helmet":"+Ore Harvest Yield!","outfit":"Less Mining Stamina","boots":"Reduced Fall Damage","setBonus":"Less tool stamina drain — turns Oil Shale, Lead, Nitrate & Iron mining into a breeze."},{"id":"nomad","name":"Nomad Set","weight":"Heavy","icon":"🎒","role":"Heavy Looting & Survival","gloves":"+Radiated Zombie Dmg","helmet":"Less Food & Water Drain","outfit":"+Huge Extra Inventory Slots!","boots":"+Sprint Speed","setBonus":"Heavy protection + massive backpack space for long POI loot runs."},{"id":"raider","name":"Raider Set","weight":"Heavy","icon":"💀","role":"Unkillable Tank","gloves":"+Melee Damage","helmet":"Huge Stun Resistance","outfit":"Huge Crit Injury Resistance","boots":"Less Fall / Stagger","setBonus":"Highest raw durability & status resistance — shrug off Bleeding, Concussions & Broken Bones!"}];
+    const BIOMES = [{"id":"pine-forest","tier":"Tier 1 (Start)","name":"Pine Forest","trader":"Trader Rekt","specialty":"Food, Seeds, Farming & Basic Starter Gear","icon":"🌲","lootBonus":"Base (0% Bonus • V2.0 Early Loot Cap)","stormHazard":"Safe starting weather — ideal for your first crafting base & Day 7 starter horde base.","resources":"Abundant Wood, Iron, Stone, Clay, Coal, Nitrate, Lead.","tips":"Finish Tier 1 quests with Rekt fast to unlock your free Bicycle reward and open the Trade Route to Trader Jen in the Burnt Forest!"},{"id":"burnt-forest","tier":"Tier 2","name":"Burnt Forest","trader":"Trader Jen","specialty":"Medical Supplies, Antibiotics, First Aid & Vitamins","icon":"🔥","lootBonus":"+50% Loot Stage Bonus","stormHazard":"V2.0 Smoke / Ember Storms — seek enclosed shelter before the warning timer expires or take continuous environmental damage!","resources":"Rich Nitrate, Coal, Burnt Wood & early Mid-Tier POIs.","tips":"Stock up on Honey/Antibiotics from Jen and complete your Burnt Forest biome challenges to lift your V2.0 loot cap cleanly."},{"id":"desert","tier":"Tier 3","name":"Desert","trader":"Trader Bob","specialty":"Tools, Crucibles, Vehicles & Heavy Materials","icon":"🌵","lootBonus":"+100% Loot Stage Bonus","stormHazard":"V2.0 Blistering Sandstorms — zero visibility & direct storm damage outdoors; duck inside POIs or build a small cobblestone bunker!","resources":"ONLY source of Oil Shale (unlimited Gasoline!), Aloe Vera (First Aid Bandages!), Yucca Fruit.","tips":"Trader Bob is the #1 trader to check every restock day for an early Crucible, Motorcycle parts, and Auger/Impact Driver!"},{"id":"snow","tier":"Tier 4","name":"Snow Biome","trader":"Trader Hugh","specialty":"Weapons, Ammo, Armor & Military Gear","icon":"❄️","lootBonus":"+150% Loot Stage Bonus","stormHazard":"V2.0 Freezing Blizzards — lethal exposure outside shelter; watch for Mountain Lions & Frost Dire Wolves!","resources":"Tons of Meat (Bears, Cougars, Deer), Iron, Lead & high-tier loot chests.","tips":"Best biome for farming late-game guns, ammo, and high-tier Tier 4–5 POIs without the Wasteland's landmines and nonstop zombie respawns."},{"id":"wasteland","tier":"Tier 5 (Endgame)","name":"Wasteland","trader":"Trader Joel","specialty":"Skill Magazines, Perk Books & Rare Schematics","icon":"☢️","lootBonus":"+200% Loot Stage Bonus (Highest Quality 6 Loot!)","stormHazard":"V2.0 Radioactive Storms + Landmines + Dire Wolves + Zombie Bears + Charged/Infernal Zombies!","resources":"Wrenching ruins yields endless Forged Iron/Steel, Mechanical Parts & Legendary Parts in Tier 5 loot.","tips":"Bring Parkour Level 2+, plenty of AP ammo, and NEVER drive off-road recklessly (landmines!). Build your endgame horde base here for insane Red Loot Bag quality!"}];
+    const WS_MILESTONES = [{"id":"ws-forge","series":"Forge Ahead","req":5,"name":"Forge","note":"Smelt Iron, Clay, Brass, Lead & Stone"},{"id":"ws-workbench","series":"Forge Ahead","req":10,"name":"Workbench","note":"Craft guns, tools, vehicles & gun powder bulk"},{"id":"ws-cement","series":"Forge Ahead","req":30,"name":"Cement Mixer","note":"Concrete Mix for sturdy Blood Moon bases!"},{"id":"ws-chem","series":"Forge Ahead","req":50,"name":"Chemistry Station","note":"Oil Shale → Gasoline, Gunpowder & Meds at half cost!"},{"id":"ws-crucible","series":"Forge Ahead","req":75,"name":"Crucible (Forged Steel)","note":"Or buy early from Trader Bob / Daring Adventurer!"}];
+    const VEH_MILESTONES = [{"id":"veh-bike","series":"Vehicle Adventures","req":5,"name":"Bicycle","note":"Also free reward for completing Tier 1 Trader quests!"},{"id":"veh-minibike","series":"Vehicle Adventures","req":20,"name":"Minibike","note":"First gas-powered ride — huge early quest speed boost"},{"id":"veh-moto","series":"Vehicle Adventures","req":45,"name":"Motorcycle","note":"Best all-around speed + nimble handling + big trunk!"},{"id":"veh-truck","series":"Vehicle Adventures","req":70,"name":"4x4 Truck","note":"Massive mobile storage trunk + co-op passenger seats"},{"id":"veh-gyro","series":"Vehicle Adventures","req":100,"name":"Gyrocopter","note":"Fly safely over Wasteland terrain & mountains!"}];
+
+    const Z_MAP = new Map(ZOMBIES.map(z => [z.id, z]));
+    const A_MAP = new Map(ARMOR_SETS.map(a => [a.id, a]));
+    const B_MAP = new Map(BIOMES.map(b => [b.id, b]));
+
+    const HORDE_PREP_ITEMS = [
+      { id: 'ammo', label: '🔫 Ammo & Turrets Loaded' },
+      { id: 'repair', label: '🔨 Cobble / Concrete / Steel' },
+      { id: 'meds', label: '🩹 Bandages, Kits & Honey' },
+      { id: 'stamina', label: '☕ Coffee / Mega Crush / Food' },
+      { id: 'power', label: '⚡ Generator Fuel & Fences' },
+      { id: 'roof', label: '🦅 Anti-Vulture Roof Bars' }
+    ];
+
+    const state = {
+      zSearch: '',
+      armorWeight: 'All',
+      currentUser: null,
+      authMode: 'login',
+      save: {
+        day: 1,
+        level: 1,
+        deaths: 0,
+        diff: 1.2,
+        freq: 7,
+        forgeMag: 0,
+        vehMag: 0,
+        prep: {},
+        biomesCleared: {}
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('sd-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function updateHordeCalc() {
+      const day = Math.max(1, parseInt(state.save.day || 1, 10));
+      const lvl = Math.max(1, parseInt(state.save.level || 1, 10));
+      const deaths = Math.max(0, parseInt(state.save.deaths || 0, 10));
+      const diff = parseFloat(state.save.diff || 1.2);
+      const freq = Math.max(1, parseInt(state.save.freq || 7, 10));
+
+      const effectiveDays = Math.min(lvl, Math.max(0, day - (deaths * 2)));
+      const gs = Math.max(1, Math.floor((lvl + effectiveDays) * diff));
+      document.getElementById('sd-gs-out').textContent = gs;
+
+      const rem = day % freq;
+      const isTonight = rem === 0;
+      const nextHorde = isTonight ? day : (day + (freq - rem));
+      const daysLeft = nextHorde - day;
+
+      const badge = document.getElementById('sd-horde-badge');
+      badge.textContent = isTonight
+        ? `🚨 BLOOD MOON TONIGHT (Day ${day} — 22:00)!`
+        : `Next Blood Moon: Day ${nextHorde} (${daysLeft}d left)`;
+      badge.className = isTonight
+        ? 'rounded-xl bg-red-600 border border-amber-400 px-3 py-1.5 font-mono text-xs font-black text-white animate-pulse'
+        : 'rounded-xl bg-red-950/60 border border-red-500/50 px-3 py-1.5 font-mono text-xs font-black text-red-200';
+
+      const pill = document.getElementById('sd-tier-pill');
+      const txt = document.getElementById('sd-forecast-text');
+      if (gs < 40) {
+        pill.textContent = 'Early Horde';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+        txt.textContent = 'Expect standard walkers, runners, dogs, and occasional Spider Zombies. Cobblestone fighting positions + wooden hatches and pipe weapons handle this tier cleanly.';
+      } else if (gs < 80) {
+        pill.textContent = 'Mid Horde (Ferals & Cops)';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300';
+        txt.textContent = 'Feral zombies, Infected Police Officers (acid spit + blasts!), Vultures, and Feral Wights enter the wave pool. Upgrade chokepoint blocks to Concrete and add roof bars!';
+      } else if (gs < 140) {
+        pill.textContent = 'High Horde (Radiated!)';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/40 text-orange-300';
+        txt.textContent = 'Radiated green zombies (rapid health regen!), Radiated Cops, and Dire Wolves swarm heavily. Install Rad Remover mods and set up Electric Fence Posts to hold the chokepoint!';
+      } else {
+        pill.textContent = 'Endgame (Demolishers & V2.0)';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-red-500/20 border border-red-500/50 text-red-200';
+        txt.textContent = 'Full Endgame Blood Moon: Demolishers (HEADSHOT ONLY!), V2.0 Charged Blue & Infernal Orange variants, and Mutated zombies. Forged Steel blocks, AP ammo, and stun/electric control are critical!';
+      }
+    }
+
+    function renderHordePrep() {
+      document.getElementById('horde-prep-grid').innerHTML = HORDE_PREP_ITEMS.map(it => `
+        <label class="flex items-center gap-2 rounded-xl bg-obsidian border border-stone-800 px-3 py-2 cursor-pointer text-stone-200 hover:border-amber-500/40 transition">
+          <input type="checkbox" data-prep="${it.id}" class="prep-cb accent-red-500" ${state.save.prep && state.save.prep[it.id] ? 'checked' : ''} />
+          <span class="text-[11px] font-semibold">${it.label}</span>
+        </label>`).join('');
+    }
+
+    function renderZombies() {
+      const q = state.zSearch.trim().toLowerCase();
+      const list = ZOMBIES.filter(z => !q || `${z.name} ${z.tier} ${z.danger} ${z.weakspot} ${z.counter}`.toLowerCase().includes(q));
+      document.getElementById('zombies-grid').innerHTML = list.map(z => `
+        <button type="button" data-open-z="${z.id}" class="text-left rounded-2xl bg-slatepanel hover:bg-slatecard/80 border border-stone-800 hover:border-red-500/50 p-3.5 space-y-2 transition group">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-2xl shrink-0">${z.icon}</span>
+              <div class="min-w-0">
+                <div class="font-display text-xs font-extrabold text-white group-hover:text-red-300 truncate">${escapeHtml(z.name)}</div>
+                <div class="text-[10px] text-amber-300 font-semibold">${escapeHtml(z.firstGs)}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold text-cyan-400 shrink-0">Info &nearr;</span>
+          </div>
+          <div class="text-[11px] text-rose-300 font-semibold">⚠️ ${escapeHtml(z.danger)}</div>
+        </button>`).join('');
+    }
+
+    function renderArmor() {
+      const list = ARMOR_SETS.filter(a => state.armorWeight === 'All' || a.weight === state.armorWeight);
+      document.getElementById('armor-grid').innerHTML = list.map(a => {
+        const wCls = a.weight === 'Light' ? 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10' : a.weight === 'Medium' ? 'text-amber-300 border-amber-500/40 bg-amber-500/10' : 'text-rose-300 border-rose-500/40 bg-rose-500/10';
+        return `
+        <button type="button" data-open-armor="${a.id}" class="text-left rounded-xl bg-obsidian hover:bg-slatecard/80 border border-stone-800 hover:border-amber-400/60 p-3 space-y-2 transition group">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xl">${a.icon}</span>
+              <div class="font-display text-xs font-extrabold text-white group-hover:text-amber-300 truncate">${escapeHtml(a.name)}</div>
+            </div>
+            <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded border shrink-0 ${wCls}">${a.weight}</span>
+          </div>
+          <div class="text-[11px] text-stone-400">${escapeHtml(a.role)} &bull; <span class="text-cyan-400 font-semibold">Perks &rarr;</span></div>
+        </button>`;
+      }).join('');
+    }
+
+    function renderBiomes() {
+      document.getElementById('biomes-grid').innerHTML = BIOMES.map(b => {
+        const cleared = !!(state.save.biomesCleared && state.save.biomesCleared[b.id]);
+        return `
+        <article class="rounded-2xl bg-slatepanel border border-stone-800 hover:border-amber-400/60 p-4 flex flex-col justify-between gap-3 transition group">
+          <div data-open-biome="${b.id}" class="cursor-pointer space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-2xl">${b.icon}</span>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-amber-400">${escapeHtml(b.tier)}</div>
+                  <h3 class="font-display text-sm font-extrabold text-white group-hover:text-amber-300">${escapeHtml(b.name)}</h3>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold text-cyan-400">Details &nearr;</span>
+            </div>
+            <div class="text-xs text-stone-200 font-semibold">🤝 ${escapeHtml(b.trader)} <span class="text-stone-400 font-normal">(${escapeHtml(b.specialty)})</span></div>
+            <div class="text-[11px] text-emerald-300 font-mono">${escapeHtml(b.lootBonus)}</div>
+          </div>
+          <label class="pt-2 border-t border-stone-800 inline-flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
+            <input type="checkbox" data-biome="${b.id}" class="biome-cb accent-amber-400" ${cleared ? 'checked' : ''} />
+            <span>✓ Trade Route &amp; V2.0 Challenges Done</span>
+          </label>
+        </article>`;
+      }).join('');
+    }
+
+    function renderMagazines() {
+      const fVal = parseInt(state.save.forgeMag || 0, 10);
+      const vVal = parseInt(state.save.vehMag || 0, 10);
+      document.getElementById('ws-milestones-list').innerHTML = WS_MILESTONES.map(m => {
+        const ok = fVal >= m.req;
+        return `
+        <div class="rounded-xl p-2.5 border flex items-center justify-between gap-2 ${ok ? 'bg-emerald-950/35 border-emerald-500/45' : 'bg-obsidian border-stone-800'}">
+          <div><div class="font-bold ${ok ? 'text-emerald-300' : 'text-white'}">${ok ? '✓ ' : ''}${escapeHtml(m.name)}</div><div class="text-[10px] text-stone-400">${escapeHtml(m.note)}</div></div>
+          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slatepanel text-amber-300'}">${m.req} mags</span>
+        </div>`;
+      }).join('');
+
+      document.getElementById('veh-milestones-list').innerHTML = VEH_MILESTONES.map(m => {
+        const ok = vVal >= m.req;
+        return `
+        <div class="rounded-xl p-2.5 border flex items-center justify-between gap-2 ${ok ? 'bg-cyan-950/35 border-cyan-500/45' : 'bg-obsidian border-stone-800'}">
+          <div><div class="font-bold ${ok ? 'text-cyan-300' : 'text-white'}">${ok ? '✓ ' : ''}${escapeHtml(m.name)}</div><div class="text-[10px] text-stone-400">${escapeHtml(m.note)}</div></div>
+          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${ok ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slatepanel text-cyan-200'}">${m.req} mags</span>
+        </div>`;
+      }).join('');
+    }
+
+    function openModalHtml(inner) {
+      document.getElementById('sd-modal-body').innerHTML = inner;
+      const m = document.getElementById('sd-detail-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    // Persistence & Cloud Sync
+    function saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state.save)); } catch (e) {} }
+    function syncInputs() {
+      document.getElementById('sd-day').value = state.save.day || 1;
+      document.getElementById('sd-level').value = state.save.level || 1;
+      document.getElementById('sd-deaths').value = state.save.deaths || 0;
+      document.getElementById('sd-diff').value = String(state.save.diff || 1.2);
+      document.getElementById('sd-freq').value = String(state.save.freq || 7);
+      document.getElementById('mag-forge').value = state.save.forgeMag || 0;
+      document.getElementById('mag-veh').value = state.save.vehMag || 0;
+    }
+    function loadLocal() {
+      try { const r = localStorage.getItem(LOCAL_KEY); if (r) state.save = Object.assign(state.save, JSON.parse(r)); } catch (e) {}
+      syncInputs();
+    }
+    async function callCloudApi(payload) {
+      const res = await fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      return res.json();
+    }
+    async function pushCloud(silent) {
+      saveLocal();
+      if (!state.currentUser || !state.currentUser.sessionToken) return;
+      try {
+        const resp = await callCloudApi({ action: 'saveUserData', username: state.currentUser.username, sessionToken: state.currentUser.sessionToken, appKey: 'sevenDaysData', appData: state.save });
+        if (resp && resp.status === 'ok' && !silent) showToast('☁️ 7 Days to Die progress synced!');
+      } catch (e) { if (!silent) showToast('⚠️ Could not reach cloud sync.'); }
+    }
+    function renderAuthUI() {
+      const openBtn = document.getElementById('sd-auth-open-btn'), pill = document.getElementById('sd-auth-user-pill'), lbl = document.getElementById('sd-auth-username-label');
+      if (state.currentUser && state.currentUser.username) { openBtn.classList.add('hidden'); pill.classList.remove('hidden'); pill.classList.add('flex'); lbl.textContent = state.currentUser.username; }
+      else { openBtn.classList.remove('hidden'); pill.classList.add('hidden'); pill.classList.remove('flex'); }
+    }
+    async function restoreSession() {
+      try {
+        const raw = localStorage.getItem(SITE_USER_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.sessionToken) {
+          state.currentUser = parsed; renderAuthUI();
+          const resp = await callCloudApi({ action: 'getUserData', username: parsed.username, sessionToken: parsed.sessionToken });
+          if (resp && resp.status === 'ok' && resp.userData && resp.userData.sevenDaysData) {
+            state.save = Object.assign(state.save, resp.userData.sevenDaysData);
+            saveLocal(); syncInputs(); updateHordeCalc(); renderHordePrep(); renderBiomes(); renderMagazines();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Event bindings
+    document.querySelectorAll('.sd-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        ['horde', 'armor', 'biomes', 'magazines'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== t));
+        document.querySelectorAll('.sd-tab-btn').forEach(b => {
+          b.className = b.dataset.tab === t
+            ? 'sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-red-600 text-white shadow transition'
+            : 'sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition';
+        });
+      });
+    });
+
+    ['sd-day', 'sd-level', 'sd-deaths', 'sd-diff', 'sd-freq'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.save.day = parseInt(document.getElementById('sd-day').value || '1', 10);
+        state.save.level = parseInt(document.getElementById('sd-level').value || '1', 10);
+        state.save.deaths = parseInt(document.getElementById('sd-deaths').value || '0', 10);
+        state.save.diff = parseFloat(document.getElementById('sd-diff').value || '1.2');
+        state.save.freq = parseInt(document.getElementById('sd-freq').value || '7', 10);
+        updateHordeCalc(); pushCloud(true);
+      });
+    });
+
+    document.getElementById('horde-prep-grid').addEventListener('change', e => {
+      const cb = e.target.closest('.prep-cb');
+      if (!cb) return;
+      if (!state.save.prep) state.save.prep = {};
+      state.save.prep[cb.dataset.prep] = cb.checked;
+      pushCloud(true);
+    });
+    document.getElementById('reset-horde-prep-btn').addEventListener('click', () => { state.save.prep = {}; renderHordePrep(); pushCloud(true); showToast('Horde prep checklist reset!'); });
+
+    document.getElementById('z-search').addEventListener('input', e => { state.zSearch = e.target.value; renderZombies(); });
+    document.getElementById('zombies-grid').addEventListener('click', e => {
+      const b = e.target.closest('[data-open-z]');
+      if (!b) return;
+      const z = Z_MAP.get(b.dataset.openZ);
+      if (!z) return;
+      openModalHtml(`
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${z.icon}</span>
+          <div><div class="text-[10px] font-bold uppercase text-red-400">${escapeHtml(z.tier)} &bull; ${escapeHtml(z.firstGs)}</div><h3 class="font-display text-xl font-black text-white">${escapeHtml(z.name)}</h3></div>
+        </div>
+        <div class="rounded-xl bg-rose-950/35 border border-rose-500/40 p-3 text-xs"><strong class="text-rose-300">🎯 Weakspot:</strong> <span class="text-white font-semibold">${escapeHtml(z.weakspot)}</span></div>
+        <div class="rounded-xl bg-obsidian border border-stone-800 p-3 text-xs text-stone-300 leading-relaxed"><strong class="text-amber-300">Behavior:</strong> ${escapeHtml(z.behavior)}</div>
+        <div class="rounded-xl bg-emerald-950/25 border border-emerald-500/35 p-3 text-xs text-emerald-100 leading-relaxed"><strong class="text-emerald-300">💡 Counter-Tactic:</strong> ${escapeHtml(z.counter)}</div>`);
+    });
+
+    document.querySelectorAll('.sd-weight-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.armorWeight = btn.dataset.aweight;
+        document.querySelectorAll('.sd-weight-btn').forEach(b => {
+          b.className = b.dataset.aweight === state.armorWeight
+            ? 'sd-weight-btn rounded-lg px-2.5 py-1 bg-red-600 text-white'
+            : 'sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300';
+        });
+        renderArmor();
+      });
+    });
+    document.getElementById('armor-grid').addEventListener('click', e => {
+      const b = e.target.closest('[data-open-armor]');
+      if (!b) return;
+      const a = A_MAP.get(b.dataset.openArmor);
+      if (!a) return;
+      openModalHtml(`
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${a.icon}</span>
+          <div><div class="text-[10px] font-bold uppercase text-amber-400">${a.weight} Armor &bull; ${escapeHtml(a.role)}</div><h3 class="font-display text-xl font-black text-white">${escapeHtml(a.name)}</h3></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-2.5"><div class="text-[10px] text-stone-400 uppercase font-bold">Helmet</div><div class="text-stone-100 mt-0.5">${escapeHtml(a.helmet)}</div></div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-2.5"><div class="text-[10px] text-stone-400 uppercase font-bold">Outfit / Chest</div><div class="text-stone-100 mt-0.5">${escapeHtml(a.outfit)}</div></div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-2.5"><div class="text-[10px] text-stone-400 uppercase font-bold">Gloves</div><div class="text-stone-100 mt-0.5">${escapeHtml(a.gloves)}</div></div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-2.5"><div class="text-[10px] text-stone-400 uppercase font-bold">Boots</div><div class="text-stone-100 mt-0.5">${escapeHtml(a.boots)}</div></div>
+        </div>
+        <div class="rounded-xl bg-amber-950/30 border border-amber-500/40 p-3 text-xs text-amber-100"><strong>★ Set Bonus &amp; Tip:</strong> ${escapeHtml(a.setBonus)}</div>`);
+    });
+
+    document.getElementById('biomes-grid').addEventListener('click', e => {
+      const b = e.target.closest('[data-open-biome]');
+      if (!b) return;
+      const bm = B_MAP.get(b.dataset.openBiome);
+      if (!bm) return;
+      openModalHtml(`
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${bm.icon}</span>
+          <div><div class="text-[10px] font-bold uppercase text-amber-400">${escapeHtml(bm.tier)} &bull; ${escapeHtml(bm.trader)}</div><h3 class="font-display text-xl font-black text-white">${escapeHtml(bm.name)}</h3></div>
+        </div>
+        <div class="space-y-2.5 text-xs leading-relaxed">
+          <div class="rounded-xl bg-obsidian border border-emerald-500/35 p-3"><strong class="text-emerald-300">📦 Loot Bonus:</strong> ${escapeHtml(bm.lootBonus)}</div>
+          <div class="rounded-xl bg-obsidian border border-amber-500/35 p-3"><strong class="text-amber-300">🤝 Trader Specialty (${escapeHtml(bm.trader)}):</strong> ${escapeHtml(bm.specialty)}</div>
+          <div class="rounded-xl bg-rose-950/30 border border-rose-500/40 p-3"><strong class="text-rose-300">⛈️ V2.0 Storm Hazard:</strong> ${escapeHtml(bm.stormHazard)}</div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3"><strong class="text-cyan-300">⛏️ Key Resources:</strong> ${escapeHtml(bm.resources)}</div>
+          <div class="rounded-xl bg-obsidian border border-stone-800 p-3"><strong class="text-white">💡 Survival Tip:</strong> ${escapeHtml(bm.tips)}</div>
+        </div>`);
+    });
+    document.getElementById('biomes-grid').addEventListener('change', e => {
+      const cb = e.target.closest('.biome-cb');
+      if (!cb) return;
+      if (!state.save.biomesCleared) state.save.biomesCleared = {};
+      state.save.biomesCleared[cb.dataset.biome] = cb.checked;
+      pushCloud(true);
+    });
+
+    ['mag-forge', 'mag-veh'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.save.forgeMag = parseInt(document.getElementById('mag-forge').value || '0', 10);
+        state.save.vehMag = parseInt(document.getElementById('mag-veh').value || '0', 10);
+        renderMagazines(); pushCloud(true);
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('.close-detail-modal-btn') || e.target.classList.contains('detail-modal')) {
+        document.getElementById('sd-detail-modal').classList.add('hidden');
+        document.getElementById('sd-detail-modal').classList.remove('flex');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('sd-detail-modal').classList.add('hidden');
+        document.getElementById('sd-detail-modal').classList.remove('flex');
+      }
+    });
+
+    // Auth Modal
+    const authModal = document.getElementById('sd-auth-modal');
+    document.getElementById('sd-auth-open-btn').addEventListener('click', () => { authModal.classList.remove('hidden'); authModal.classList.add('flex'); });
+    const closeAuth = () => { authModal.classList.add('hidden'); authModal.classList.remove('flex'); document.getElementById('sd-auth-error').classList.add('hidden'); };
+    document.getElementById('close-sd-auth-btn').addEventListener('click', closeAuth);
+    document.getElementById('cancel-sd-auth-btn').addEventListener('click', closeAuth);
+    document.getElementById('sd-sync-btn').addEventListener('click', () => pushCloud(false));
+    document.getElementById('sd-logout-btn').addEventListener('click', () => { state.currentUser = null; try { localStorage.removeItem(SITE_USER_STORAGE_KEY); } catch (e) {} renderAuthUI(); showToast('Logged out.'); });
+    const setAuthMode = m => {
+      state.authMode = m;
+      document.getElementById('sd-tab-login').className = m === 'login' ? 'rounded-lg py-1.5 bg-red-600 text-white transition' : 'rounded-lg py-1.5 text-stone-400 hover:text-white transition';
+      document.getElementById('sd-tab-signup').className = m === 'signup' ? 'rounded-lg py-1.5 bg-red-600 text-white transition' : 'rounded-lg py-1.5 text-stone-400 hover:text-white transition';
+      document.getElementById('submit-sd-auth-btn').textContent = m === 'login' ? 'Log In' : 'Create Account';
+    };
+    document.getElementById('sd-tab-login').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('sd-tab-signup').addEventListener('click', () => setAuthMode('signup'));
+    document.getElementById('submit-sd-auth-btn').addEventListener('click', async () => {
+      const username = document.getElementById('sd-auth-username').value.trim();
+      const password = document.getElementById('sd-auth-password').value;
+      const errEl = document.getElementById('sd-auth-error');
+      errEl.classList.add('hidden');
+      if (!username || !password) { errEl.textContent = 'Enter both username and password.'; errEl.classList.remove('hidden'); return; }
+      const btn = document.getElementById('submit-sd-auth-btn');
+      btn.disabled = true; btn.textContent = 'Connecting...';
+      try {
+        const resp = await callCloudApi({ action: state.authMode === 'signup' ? 'signup' : 'login', username, password, persistSession: document.getElementById('sd-auth-remember').checked, appKey: 'sevenDaysData', appData: state.save });
+        if (resp && resp.status === 'ok') {
+          state.currentUser = { username: resp.username, sessionToken: resp.sessionToken };
+          if (document.getElementById('sd-auth-remember').checked) try { localStorage.setItem(SITE_USER_STORAGE_KEY, JSON.stringify(state.currentUser)); } catch (e) {}
+          if (resp.userData && resp.userData.sevenDaysData) {
+            state.save = Object.assign(state.save, resp.userData.sevenDaysData);
+            saveLocal(); syncInputs(); updateHordeCalc(); renderHordePrep(); renderBiomes(); renderMagazines();
+          }
+          renderAuthUI(); closeAuth(); showToast(`Welcome back, ${resp.username}!`);
+        } else { errEl.textContent = (resp && resp.message) || 'Auth failed.'; errEl.classList.remove('hidden'); }
+      } catch (e) { errEl.textContent = 'Network error.'; errEl.classList.remove('hidden'); }
+      finally { btn.disabled = false; btn.textContent = state.authMode === 'login' ? 'Log In' : 'Create Account'; }
+    });
+
+    loadLocal();
+    updateHordeCalc();
+    renderHordePrep();
+    renderZombies();
+    renderArmor();
+    renderBiomes();
+    renderMagazines();
+    restoreSession();
+  </script>
+</body>
+</html>

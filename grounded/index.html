@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <!-- Google tag (gtag.js) — Type 1 J Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-73E704E8KT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-73E704E8KT');
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (typeof window.gtag !== 'function') return;
+        var page = window.location.pathname || '/';
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) {
+          var href = a.getAttribute('href') || '';
+          var affPartner = a.getAttribute('data-ga-affiliate');
+          if (affPartner) {
+            gtag('event', 'affiliate_click', {
+              partner: affPartner,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+            return;
+          }
+          var plGame = a.getAttribute('data-ga-playlist');
+          if (plGame) {
+            gtag('event', 'youtube_playlist_click', {
+              game: plGame,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+          }
+          var low = href.toLowerCase();
+          var plat = low.includes('youtube.com') || low.includes('youtu.be') ? 'youtube'
+            : low.includes('twitch.tv') ? 'twitch'
+            : low.includes('tiktok.com') ? 'tiktok'
+            : low.includes('instagram.com') ? 'instagram'
+            : (low.includes('x.com/') || low.includes('twitter.com/')) ? 'x'
+            : '';
+          if (plat) {
+            gtag('event', 'channel_click', {
+              platform: plat,
+              source_page: page,
+              link_text: (a.textContent || '').trim().slice(0, 60),
+              link_url: href
+            });
+            return;
+          }
+          if (low.indexOf('https://www.type1j.com') === 0) {
+            gtag('event', 'hub_switch', {
+              source_page: page,
+              target_hub: href.replace('https://www.type1j.com', '') || '/'
+            });
+            return;
+          }
+        }
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var bid = btn.id || '';
+        var act = bid === 'open-flow-blueprint-btn' ? 'open_flow_blueprint'
+          : bid === 'save-factory-btn' ? 'save_satisfactory_factory'
+          : bid === 'an-add-expansion-btn' ? 'add_full_expansion'
+          : bid === 'b-save-build-btn' ? 'save_dbd_loadout'
+          : bid === 'b-copy-build-btn' ? 'copy_dbd_chat_build'
+          : bid === 'copy-md-btn' ? 'copy_bg3_build_summary'
+          : bid === 'pal-save-btn' ? 'save_palworld_progress'
+          : bid === 'dbd-save-btn' ? 'save_dbd_progress'
+          : btn.classList.contains('an-add-step-btn') ? 'add_expansion_step'
+          : btn.classList.contains('nav-sec-btn') ? ('tab_' + (btn.getAttribute('data-section') || 'section'))
+          : '';
+        if (act) {
+          gtag('event', 'tool_action', { action_name: act, source_page: page });
+        }
+      }, true);
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grounded 1.4 Survival &amp; Boss Hub | Weaknesses, Candy Flavors, Mutations &amp; NG+ — Type 1 J</title>
+  <meta name="description" content="Free second-monitor Grounded 1.4 Fully Yoked companion by Type 1 J: all 7 bosses &amp; backyard creature weaknesses, Candy Flavor counter matcher, Tier 3 weapons/armor, Smoothie recipes, 5-slot Mutation Loadout Builder, and NG+ progression tracker." />
+  <meta name="author" content="Type 1 J" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.type1j.com/grounded/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Type 1 J" />
+  <meta property="og:title" content="Grounded 1.4 Survival &amp; Boss Companion Hub | Type 1 J" />
+  <meta property="og:description" content="All 7 Grounded bosses &amp; creature weaknesses, Candy Flavor counters, Tier 3 gear, Smoothies, 5-slot Mutation Builder &amp; NG+ checklist." />
+  <meta property="og:url" content="https://www.type1j.com/grounded/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@Type_1_J" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Type 1 J Grounded 1.4 Survival & Boss Hub",
+        "url": "https://www.type1j.com/grounded/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web Browser",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "Type 1 J", "url": "https://www.type1j.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Type 1 J", "item": "https://www.type1j.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Grounded Hub", "item": "https://www.type1j.com/grounded/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070c09',
+            slatepanel: '#0e1612',
+            slatecard: '#16221c'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070c09;
+      background-image:
+        radial-gradient(ellipse at 14% 0%, rgba(132, 204, 22, 0.10), transparent 46%),
+        radial-gradient(ellipse at 86% 10%, rgba(16, 185, 129, 0.09), transparent 44%),
+        radial-gradient(ellipse at 50% 100%, rgba(245, 158, 11, 0.05), transparent 50%);
+      color: #e2e8f0;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070c09; }
+    ::-webkit-scrollbar-thumb { background: #1e3228; border-radius: 6px; }
+  </style>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-lime-500/30 selection:text-lime-200">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur-md">
+    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <a href="https://www.type1j.com/" class="flex items-center gap-2.5 group">
+        <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-lime-500/25 to-emerald-500/20 border border-lime-400/50 flex items-center justify-center text-base shadow">🐜</div>
+        <div>
+          <div class="font-display text-xs sm:text-sm font-black tracking-wide text-white leading-none group-hover:text-lime-300 transition">
+            GROUNDED <span class="text-lime-400">1.4 HUB</span>
+          </div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Type 1 J &bull; Boss Weaknesses, Candy &amp; NG+ Companion</div>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-1 bg-slatepanel border border-slate-800 rounded-xl p-1" aria-label="Grounded sections">
+        <button type="button" data-tab="creatures" class="gr-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-lime-400 text-obsidian shadow transition">🐞 Bosses &amp; Bugs</button>
+        <button type="button" data-tab="gear" class="gr-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">⚔️ Gear &amp; Smoothies</button>
+        <button type="button" data-tab="mutations" class="gr-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🧬 Mutations</button>
+        <button type="button" data-tab="progression" class="gr-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🌿 Labs &amp; NG+</button>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div id="gr-auth-wrap" class="flex items-center gap-1.5">
+          <button type="button" id="gr-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+            <span>👤 Log In</span>
+          </button>
+          <div id="gr-auth-user-pill" class="hidden items-center gap-1.5 rounded-lg bg-slatepanel border border-lime-500/40 px-2.5 py-1 text-xs">
+            <span class="text-lime-300 font-semibold">👤 <span id="gr-auth-username-label"></span></span>
+            <button type="button" id="gr-sync-btn" class="rounded bg-lime-500/20 hover:bg-lime-500/30 border border-lime-500/40 px-1.5 py-0.5 text-[10px] font-bold text-lime-200 transition">☁️ Sync</button>
+            <button type="button" id="gr-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-rose-300 transition">Out</button>
+          </div>
+        </div>
+        <a href="https://www.type1j.com/" class="hidden xl:inline-flex items-center gap-1 rounded-lg bg-slatepanel hover:bg-slatecard border border-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- MAIN PAGE BACKYARD PROFILE STRIP (NG+, MILK MOLARS, BOSS PROGRESS) -->
+    <div class="rounded-2xl bg-slatepanel/90 border border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-lime-400">🌿 Backyard Save Profile</span>
+        <div class="flex items-center gap-2 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1">
+          <span class="text-slate-400 font-semibold">NG+ Cycle:</span>
+          <input id="gr-ngplus" type="number" min="0" max="20" value="0" class="w-11 rounded bg-slatepanel border border-slate-700 px-1 py-0.5 text-center font-mono font-bold text-purple-300" />
+          <span class="text-slate-400 font-semibold ml-1">Milk Molars:</span>
+          <input id="gr-molars" type="number" min="0" max="500" value="0" class="w-14 rounded bg-slatepanel border border-slate-700 px-1 py-0.5 text-center font-mono font-bold text-amber-300" />
+        </div>
+        <span id="gr-boss-summary" class="font-mono text-lime-300 font-semibold">0 / 7 Bosses Defeated</span>
+        <span id="gr-gold-summary" class="font-mono text-amber-300 font-semibold">0 Gold Cards</span>
+      </div>
+      <a href="https://www.type1j.com/guides/grounded-boss-weaknesses-ng-plus-guide/" class="text-[11px] font-bold text-cyan-300 hover:underline">📚 Read Boss &amp; NG+ Strategy Guide &rarr;</a>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: CREATURES & BOSSES (TOP WEAKNESS FILTER + CLEAN GRID)        -->
+    <!-- =================================================================== -->
+    <section id="tab-creatures" class="space-y-4">
+      <!-- Top Weakness & Zone Filter Strip -->
+      <div class="rounded-2xl bg-slatepanel border border-slate-800 p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="font-display text-xs font-extrabold uppercase tracking-wider text-lime-400">PEEP.R Weakness &amp; Boss Counter Matcher</h1>
+            <p class="text-[11px] text-slate-400">Filter by Candy Flavor or Damage Type — click any card for resistances, best weapon counter, summon recipe &amp; parry tips.</p>
+          </div>
+          <input id="cr-search" type="text" placeholder="Search bug, boss, drop, or counter..." class="w-full sm:w-64 rounded-xl bg-obsidian border border-slate-700 px-3 py-1.5 text-xs text-slate-100 focus:border-lime-400 focus:outline-none" />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+          <span class="text-slate-500 uppercase text-[10px]">Candy:</span>
+          <button type="button" data-elem="All" class="cr-elem-btn rounded-lg px-2.5 py-1 bg-lime-400 text-obsidian">All</button>
+          <button type="button" data-elem="Fresh" class="cr-elem-btn rounded-lg px-2.5 py-1 bg-obsidian border border-cyan-500/40 text-cyan-300">❄️ Fresh</button>
+          <button type="button" data-elem="Spicy" class="cr-elem-btn rounded-lg px-2.5 py-1 bg-obsidian border border-orange-500/40 text-orange-300">🌶️ Spicy</button>
+          <button type="button" data-elem="Salty" class="cr-elem-btn rounded-lg px-2.5 py-1 bg-obsidian border border-amber-400/40 text-amber-200">🧂 Salty</button>
+          <button type="button" data-elem="Sour" class="cr-elem-btn rounded-lg px-2.5 py-1 bg-obsidian border border-lime-400/40 text-lime-300">🍋 Sour</button>
+
+          <span class="text-slate-700 mx-1 hidden sm:inline">|</span>
+          <span class="text-slate-500 uppercase text-[10px]">Zone:</span>
+          <button type="button" data-zone="All" class="cr-zone-btn rounded-lg px-2.5 py-1 bg-emerald-500/20 border border-emerald-400/60 text-emerald-200">All (24)</button>
+          <button type="button" data-zone="Boss" class="cr-zone-btn rounded-lg px-2.5 py-1 bg-obsidian border border-rose-500/40 text-rose-300">👑 Bosses (7)</button>
+          <button type="button" data-zone="Lower Yard" class="cr-zone-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Lower Yard</button>
+          <button type="button" data-zone="Pond/Haze/Sandbox" class="cr-zone-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Mid Zones</button>
+          <button type="button" data-zone="Upper Yard" class="cr-zone-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Upper Yard</button>
+        </div>
+      </div>
+
+      <!-- Clean Condensed Creature Grid -->
+      <div id="creatures-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: WEAPONS, ARMOR, CANDY FLAVORS & SMOOTHIES                    -->
+    <!-- =================================================================== -->
+    <section id="tab-gear" class="hidden space-y-5">
+      <!-- Candy Flavor Cheat Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="rounded-2xl bg-slatepanel border border-cyan-500/40 p-3.5 space-y-1">
+          <div class="font-display font-bold text-cyan-300">❄️ Fresh (Mint)</div>
+          <p class="text-[11px] text-slate-300">Melts <strong>Infected Broodmother</strong>, Infected bugs, Fire Ants, Ladybirds, Tiger Mosquitos &amp; Green Shield Bugs.</p>
+        </div>
+        <div class="rounded-2xl bg-slatepanel border border-orange-500/40 p-3.5 space-y-1">
+          <div class="font-display font-bold text-orange-300">🌶️ Spicy</div>
+          <p class="text-[11px] text-slate-300">Shreds <strong>Hedge Broodmother</strong>, Wolf Spiders, Orb Weavers &amp; Roly Polies. Auto-cooks edible bugs into Roast!</p>
+        </div>
+        <div class="rounded-2xl bg-slatepanel border border-amber-400/40 p-3.5 space-y-1">
+          <div class="font-display font-bold text-amber-200">🧂 Salty</div>
+          <p class="text-[11px] text-slate-300">Mandatory for <strong>Orchid Mantis</strong>, <strong>Wasp Queen</strong>, Wasps, Termites, Antlions &amp; Black Ox Beetles. Auto-makes Jerky!</p>
+        </div>
+        <div class="rounded-2xl bg-slatepanel border border-lime-400/40 p-3.5 space-y-1">
+          <div class="font-display font-bold text-lime-300">🍋 Sour</div>
+          <p class="text-[11px] text-slate-300">#1 universal endgame flavor: crushes <strong>Black Widows</strong>, <strong>Director Schmector</strong>, Assistant Manager &amp; all O.R.C. Javamatic bugs!</p>
+        </div>
+      </div>
+
+      <!-- Condensed Clickable Gear Grid -->
+      <div class="rounded-2xl bg-slatepanel border border-slate-800 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-black text-white">Best Endgame Weapons, Armor Sets &amp; Trinkets (Click for Details)</h2>
+            <p class="text-xs text-slate-400">Includes Sleek upgrade bonuses, best Candy Flavor pairings, and unlock hints.</p>
+          </div>
+          <div class="flex flex-wrap gap-1 text-[11px] font-bold">
+            <button type="button" data-gtype="All" class="gr-gtype-btn rounded-lg px-2.5 py-1 bg-lime-400 text-obsidian">All</button>
+            <button type="button" data-gtype="Weapon" class="gr-gtype-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Weapons</button>
+            <button type="button" data-gtype="Armor" class="gr-gtype-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Armor</button>
+            <button type="button" data-gtype="Trinket" class="gr-gtype-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Trinkets</button>
+          </div>
+        </div>
+        <div id="gr-gear-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- Essential Smoothies Table -->
+      <div class="rounded-2xl bg-slatepanel border border-emerald-500/35 p-4 sm:p-5 space-y-3">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Smoothie Station Quick-Reference</div>
+          <h2 class="font-display text-base sm:text-lg font-black text-white">Essential Boss &amp; Survival Smoothies</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 text-xs">
+          
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Liquid Rage</div>
+            <div class="font-mono text-[11px] text-amber-200">Ant Mandible + Spider Fang + Larva Spike</div>
+            <p class="text-[11px] text-slate-300">+10% Attack Damage (+ Beefy base for big instant heal!)</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Fuzz on the Rocks</div>
+            <div class="font-mono text-[11px] text-amber-200">Mite Fuzz + Quartzite/Pebblet + Red Ant Part</div>
+            <p class="text-[11px] text-slate-300">+20 Max Health — cheapest & easiest boss heal smoothie!</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Green Machine</div>
+            <div class="font-mono text-[11px] text-amber-200">Algae + Clover Leaf + Sprig</div>
+            <p class="text-[11px] text-slate-300">+Hyperstamina (rapid stamina regen for combat & sprinting)</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Boost Juice</div>
+            <div class="font-mono text-[11px] text-amber-200">Aphid Honeydew + Mushroom + Acorn Bits</div>
+            <p class="text-[11px] text-slate-300">+20 Max Stamina for extended weapon combos</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Gastro Goo</div>
+            <div class="font-mono text-[11px] text-amber-200">Stinkbug Part + Gas Sack + Fungal Growth</div>
+            <p class="text-[11px] text-slate-300">Full Gas Immunity — fight Green Shield Bugs without a Gas Mask!</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Human Food</div>
+            <div class="font-mono text-[11px] text-amber-200">Apple Bit + Billy Hog Bit + Cookie Bit</div>
+            <p class="text-[11px] text-slate-300">+10% Damage Resistance (stack with Liquid Rage before every boss!)</p>
+          </div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3 space-y-1">
+            <div class="font-display font-bold text-lime-300">🥤 Soothing Syrup</div>
+            <div class="font-mono text-[11px] text-amber-200">1x Muscle Sprout + 1x Plant Fiber (Beefy Base!)</div>
+            <p class="text-[11px] text-slate-300">Tip: ALWAYS use Gum Nuggets (Sticky = longer buff) or Muscle Sprouts (Beefy = 2x instant heal) as your base!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: 5-SLOT MUTATION LOADOUT BUILDER                              -->
+    <!-- =================================================================== -->
+    <section id="tab-mutations" class="hidden space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-lime-500/40 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-lime-400">Interactive Build Planner</div>
+            <h2 class="font-display text-base sm:text-lg font-black text-white">Active 5-Slot Mutation Loadout</h2>
+            <p class="text-xs text-slate-400">Click any mutation below to equip/unequip (up to 5 slots with Milk Molars). Saves automatically to your Type 1 J account!</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" data-preset="boss" class="mut-preset-btn rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/45 px-2.5 py-1 font-bold text-rose-200 transition">👑 Boss Killer</button>
+            <button type="button" data-preset="ibm" class="mut-preset-btn rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/45 px-2.5 py-1 font-bold text-cyan-200 transition">☣️ IBM Loadout</button>
+            <button type="button" data-preset="explore" class="mut-preset-btn rounded-lg bg-lime-500/20 hover:bg-lime-500/30 border border-lime-500/45 px-2.5 py-1 font-bold text-lime-200 transition">🏃 Yard Runner</button>
+            <button type="button" id="clear-mut-slots-btn" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-1 text-slate-300 hover:text-white">Clear</button>
+          </div>
+        </div>
+        <div id="active-mutation-slots" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
+      </div>
+
+      <div id="mutations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: LABS, ANT QUEENS & NEW GAME+ CHECKLIST                       -->
+    <!-- =================================================================== -->
+    <section id="tab-progression" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- 4 Super Lab Chips -->
+        <div class="rounded-2xl bg-slatepanel border border-slate-800 p-5 space-y-3">
+          <h2 class="font-display text-base font-bold text-lime-300">💾 4 Story Super BURG.L Chips</h2>
+          <div id="gr-labs-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <!-- 3 Ant Queens Guide -->
+        <div class="rounded-2xl bg-slatepanel border border-amber-500/35 p-5 space-y-3">
+          <h2 class="font-display text-base font-bold text-amber-300">👑 All 3 Ant Queens (Base Run vs NG+)</h2>
+          <div id="gr-queens-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- NG+ REMIX.R Reference -->
+      <div class="rounded-2xl bg-slatepanel border border-purple-500/40 p-5 space-y-3">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-purple-300">Update 1.4 Fully Yoked</div>
+        <h2 class="font-display text-base sm:text-lg font-bold text-white">New Game+ (REMIX.R) Preparation &amp; Infused Mechanics</h2>
+        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 list-disc pl-5 leading-relaxed">
+          <li>Unlock NG+ (REMIX.R) by defeating the Hedge Broodmother, Orchid Mantis, Wasp Queen, and completing the Javamatic — then visit the secret lab cave east of the Pond/Flower Bed.</li><li>Every NG+ cycle resets story labs & Milk Molars (with brand-new randomized Molar spawns!) while keeping your bases, gear, and recipes.</li><li>Infused Creatures spawn with glowing purple aura buffs (Explosive, Sour, Fresh, Spicy, Lifesteal) and drop Raw Science + Infused Ooze for upgrading weapons past Level 9 (up to Level 15!).</li><li>Pro Tip: Befriend all 3 Ant Queens on your Base playthrough first to lock in Antbassador Lv.3 & all 3 Baby Ant Pets before infecting/poisoning them in NG+!</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DETAIL POP-OUT MODAL -->
+  <div id="gr-detail-modal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-2xl bg-slatepanel border border-lime-500/40 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div id="gr-modal-body" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+      <div class="px-5 py-3 border-t border-slate-800 bg-obsidian/90 flex justify-end">
+        <button type="button" class="close-detail-modal-btn rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-4 py-1.5 text-xs font-bold text-white transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED AUTH MODAL -->
+  <div id="gr-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-slatepanel border border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-sm font-bold text-lime-400">Type 1 J Cloud Sync Account</h3>
+          <p class="text-[11px] text-slate-400">Syncs your Grounded NG+, Boss clears, Gold Cards &amp; Mutation Loadouts.</p>
+        </div>
+        <button type="button" id="close-gr-auth-btn" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-1 rounded-xl bg-obsidian p-1 border border-slate-800 font-bold">
+          <button type="button" id="gr-tab-login" class="rounded-lg py-1.5 bg-lime-400 text-obsidian transition">Log In</button>
+          <button type="button" id="gr-tab-signup" class="rounded-lg py-1.5 text-slate-400 hover:text-white transition">Sign Up</button>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-300 mb-1" for="gr-auth-username">Username</label>
+          <input id="gr-auth-username" type="text" maxlength="28" placeholder="Your Type 1 J username" class="w-full rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-lime-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-300 mb-1" for="gr-auth-password">Password / PIN</label>
+          <input id="gr-auth-password" type="password" maxlength="64" placeholder="Enter password" class="w-full rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-lime-400 focus:outline-none" />
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+          <input id="gr-auth-remember" type="checkbox" checked class="h-3.5 w-3.5 accent-lime-400 rounded" />
+          <span>Keep me logged in across Type 1 J on this device</span>
+        </label>
+        <p id="gr-auth-error" class="hidden text-rose-400 font-semibold"></p>
+      </div>
+      <div class="p-4 border-t border-slate-800 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-500">Same login across all Type 1 J apps</span>
+        <div class="flex gap-2">
+          <button type="button" id="cancel-gr-auth-btn" class="rounded-lg bg-slatecard border border-slate-700 px-3 py-1.5 text-xs text-slate-300">Cancel</button>
+          <button type="button" id="submit-gr-auth-btn" class="rounded-lg bg-lime-400 hover:bg-lime-300 px-4 py-1.5 text-xs font-bold text-obsidian transition">Log In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gr-toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-slatepanel border border-lime-500/50 px-4 py-2.5 text-xs font-semibold text-lime-200 shadow-2xl"></div>
+
+  <!-- FOOTER -->
+  
+  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
+  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
+        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+          <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
+        </a>
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+          <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
+  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
+    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
+      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
+      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
+    </div>
+    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
+    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
+      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
+    </a>
+    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
+      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
+    </a>
+    <!-- Ready for Google AdSense Display Unit once site is approved -->
+    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
+      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
+    </div>
+    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
+      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var rail = document.getElementById('t1j-partner-rail');
+        var hideBtn = document.getElementById('t1j-hide-rail-btn');
+        if (!rail) return;
+        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
+        if (hideBtn) hideBtn.addEventListener('click', function () {
+          rail.style.display = 'none';
+          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
+        });
+      } catch (e) {}
+    })();
+  </script>
+
+  <footer class="border-t border-slate-800/80 bg-obsidian/90 py-5 mt-8">
+    <div class="mx-auto max-w-[1440px] px-4 space-y-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.type1j.com/" class="font-display font-bold text-slate-300 hover:text-lime-300 transition">TYPE 1 J</a>
+          <span>&bull;</span>
+          <span>Grounded 1.4 Survival Hub</span>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/bg3builds/" class="text-amber-400 hover:underline">BG3 Builds</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld 1.0</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/deadbydaylight/" class="text-rose-400 hover:underline">Dead by Daylight</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/satisfactory/" class="text-orange-400 hover:underline">Satisfactory 1.0</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/phasmophobia/" class="text-teal-400 hover:underline">Phasmophobia</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/7daystodie/" class="text-red-400 hover:underline">7 Days to Die</a>
+          <span>&bull;</span>
+          <span>Data: <a href="https://grounded.wiki.gg" target="_blank" rel="noopener noreferrer" class="text-lime-400 hover:underline">Grounded Wiki</a></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.youtube.com/@type1j" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition">YouTube</a>
+          <a href="https://www.twitch.tv/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition">Twitch</a>
+          <a href="https://www.tiktok.com/@type1j?lang=en" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
+          <a href="https://www.instagram.com/type_1_j/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Instagram</a>
+          <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">X</a>
+        <a href="https://www.type1j.com/guides/" class="hover:text-cyan-300 transition">Guides</a>
+        <a href="https://www.type1j.com/about/" class="hover:text-slate-200 transition">About</a>
+        <a href="https://www.type1j.com/privacy/" class="hover:text-slate-200 transition">Privacy</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-800/60 pt-3 text-[11px] text-slate-500 leading-relaxed space-y-1">
+        <p><strong class="text-slate-400">Credits &amp; Data Sources:</strong> Boss weaknesses, candy flavor affinities, weapon/armor perks, smoothie recipes, and NG+ mechanics reference Obsidian Entertainment patch notes and the community <a href="https://grounded.wiki.gg" target="_blank" rel="noopener noreferrer" class="text-lime-400/90 hover:underline">Grounded Wiki (wiki.gg)</a>. Need a credit added or updated? Reach out to <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="text-sky-400/90 hover:underline">@Type_1_J</a>.</p>
+        <p><strong class="text-slate-400">Fan-Made Tool Disclaimer:</strong> Unofficial community companion created by Type 1 J. Not affiliated with, endorsed, or sponsored by Obsidian Entertainment or Xbox Game Studios. <em>Grounded</em> and all related trademarks belong to their respective owners.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbxdVibNixxs8utARGVo92RyTC20KYFI8BtVBSzgeHT3MagS0nKJzv8g5W3EMr9kQ4UW/exec";
+    const SITE_USER_STORAGE_KEY = 't1j_site_user_v1';
+    const LOCAL_KEY = 't1j_grounded_data_v1';
+
+    const CREATURES = [{"id":"hedge-broodmother","name":"Hedge Broodmother","zone":"Boss","tier":"Tier 3 Boss","icon":"🕷️","weakElem":["Spicy"],"weakDmg":["Slashing"],"resist":["Fresh","Salty","Sour","Stabbing","Busting","Chopping","Poison (Immune)"],"bestCounter":"Spicy Coaltana (or Spicy Tick Macuahuitl) + Mithridatism","summon":"Broodmother BLT (2x Bombardier Part, 2x Ladybug Head, 1x Thistle Needle) at the Hedge Frisbee Cave.","drops":"Broodmother Chunk, Broodmother Fang, Broodmother Venom, unlocks Club of the Mother Demon & Mask of the Mother Demon.","tip":"Phase 2 & 3 spawn Spiderlings & Orb Weaver Jrs — swing Spicy Coaltana wide to cleave adds and watch for her delayed scream (blocks attack speed if unparried)."},{"id":"orchid-mantis","name":"Orchid Mantis","zone":"Boss","tier":"Tier 3 Boss","icon":"🦗","weakElem":["Salty"],"weakDmg":[],"resist":["Slashing","Stabbing","Chopping","Busting","Poison (50%)"],"bestCounter":"Salty Club of the Mother Demon or Salt Morning Star + Fire Ant Armor","summon":"Orchid Mantis Kebab (2x Crow Feather, 2x Antlion Part, 2x Green Shield Bug Part) inside the Flowerpot on the Shed Deck.","drops":"Mantis Chunk, Mantis Claw, unlocks Scythe of Blossoms & Assassin Armor set.","tip":"Resists ALL physical damage types, so Salty element + Generic/Club damage is king! Use the central branch as cover from her shockwave scream & bleed jumps."},{"id":"wasp-queen","name":"Wasp Queen","zone":"Boss","tier":"Tier 3 Boss","icon":"🐝","weakElem":["Salty"],"weakDmg":["Generic"],"resist":["Spicy (-25%)","Chopping (-25%)","Slashing (-25%)","Stabbing (-50%)","Explosive (-50%)"],"bestCounter":"Salty Club of the Mother Demon + Salt Arrows (Black Ox Crossbow) + Mithridatism","summon":"Beehive Bomb / Wasp Queen Lure (Brawny Boy Bin — unlocked by angering Wasps around the yard).","drops":"Wasp Queen Parts, unlocks Bard's Bow, Bard's Tudor & Apex Predator synergy.","tip":"Focus down summoned Wasp Drones IMMEDIATELY when they spawn or they heal the Queen! Pack plenty of Salt Arrows and Gas/Poison resistance."},{"id":"infected-broodmother","name":"Infected Broodmother","zone":"Boss","tier":"Endgame Boss (3 Phases)","icon":"☣️","weakElem":["Fresh"],"weakDmg":["Generic","Stabbing"],"resist":["Spicy (75%)","Salty (50%)","Poison (90%)","Bleed (60%)","Venom/Gas (Immune)","62.5% Flat Dmg Res"],"bestCounter":"Fresh Toenail Scimitar + Fire Ant Shield + Corporate Kickback + Fungal Charm","summon":"Moldy Hoagie (Haze Trench Cave — recipe found inside Castle Moldorc). Requires plugging the Haze canister first!","drops":"Moldy Matriarch Parts, unlocks Moldy Matriarch Armor & Blaster of the Moldy Matriarch.","tip":"3 full health-bar phases! Keep her OUT of the glowing puddle (it massively buffs her), avoid explosives (her bombs heal her!), and parry her 5-hit combo in Phase 3 to avoid permanent healing-reduction stacks."},{"id":"assistant-manager","name":"Assistant Manager","zone":"Boss","tier":"Story Boss (Black Ant Lab)","icon":"🤖","weakElem":["Sour"],"weakDmg":["Busting"],"resist":["Stabbing","Slashing","Fresh","Spicy"],"bestCounter":"Insect Hammer / Black Ox Hammer (or Sour/Busting club) + Fuzz on the Rocks","summon":"Story encounter at the end of the Black Ant Hill Lab.","drops":"Assistant Manager Keycard (unlocks Sandbox, Woodpile & Pond secret doors) + Super BURG.L Chip.","tip":"Hug the middle pillar during rotating laser phases (crouch under the top beam, jump over the low beam) and avoid touching the electrified outer pylons."},{"id":"mant","name":"Mant","zone":"Boss","tier":"Story Boss (Undershed)","icon":"🐜","weakElem":["Fresh","Spicy"],"weakDmg":["Generic"],"resist":["Busting","Explosive"],"bestCounter":"Mint Mace or Spicy Coaltana + Fire Ant Armor","summon":"Story boss encountered inside the Undershed Lab.","drops":"Unlocks the Mantsterious Stranger mutation & grants access to Dr. Wendell Tully.","tip":"Dodge his leaping ground slam (spawns shockwaves + Fire Ant adds) and melt him fast with Fresh or Spicy combos between slams."},{"id":"director-schmector","name":"Director Schmector","zone":"Boss","tier":"Secret Story Boss (Castle Moldorc)","icon":"🦾","weakElem":["Sour"],"weakDmg":["Busting"],"resist":["Slashing","Stabbing","Spicy","Fresh"],"bestCounter":"Sour Battle-Axe or Sour Black Ox Hammer + Compliance Badge / Ladybug Armor","summon":"Hidden lab beneath Castle Moldorc in the Upper Yard Pond.","drops":"Unlocks Sour Battle-Axe recipe & the True Ending!","tip":"Bring a Sour weapon — melts both Schmector AND his summoned O.R.C. Weaver Jrs! Watch for the green orb waves and red laser grids."},{"id":"black-widow","name":"Black Widow","zone":"Upper Yard","tier":"Tier 3 Apex","icon":"🕸️","weakElem":["Sour"],"weakDmg":[],"resist":["Spicy (50%)","Fresh (50%)","Salty (50%)","Stabbing (50%)","Slashing (50%)","Venom/Poison"],"bestCounter":"Sour Battle-Axe + Ladybug/Roly Poly Armor + Mithridatism","summon":"Spawns in Undershed, Moldorc Highlands, Toolbox cave, and Brawny Boy Bin.","drops":"Super Spider Venom (required for Widow Dagger & Tier 3 Pond/Upper Yard gear), Widow Fang.","tip":"Kill her summoned Widowlings fast — if she eats a Widowling she gains a massive attack-speed & heal frenzy! Sour is her ONLY weakness."},{"id":"wolf-spider","name":"Wolf Spider","zone":"Lower Yard","tier":"Tier 2 Predator","icon":"🕷️","weakElem":["Spicy"],"weakDmg":["Slashing","Chopping"],"resist":["Stabbing","Fresh","Poison"],"bestCounter":"Spicy Coaltana or Larva Blade / Axe + Mithridatism","summon":"Patrols under the Oak Tree, Plank Cliff, and dark crevices at night.","drops":"Spider Fang, Spider Venom — killing 1 / 5 / 10 unlocks Mithridatism (essential poison resist!).","tip":"Learn its 4-hit lunge rhythm to perfect-parry — once you parry the poison bite, Wolf Spiders become easy farm targets."},{"id":"infected-wolf-spider","name":"Infected Wolf Spider","zone":"Lower Yard","tier":"Tier 3 Hazard","icon":"☣️","weakElem":["Fresh"],"weakDmg":["Slashing"],"resist":["Spicy","Explosive","Poison"],"bestCounter":"Fresh Toenail Scimitar or Mint Mace + Fungal Charm + Mithridatism","summon":"Spawns under the Oak Tree & Berry Monster area AFTER plugging the Haze Canister.","drops":"Fungal Growth, Spider Fang, Spider Venom.","tip":"Combines Wolf Spider venom with explosive spore blasts — keep Fungal Charm handy and burst it down with Fresh damage."},{"id":"black-ox-beetle","name":"Black Ox Beetle","zone":"Upper Yard","tier":"Tier 3 Tank","icon":"🪲","weakElem":["Salty"],"weakDmg":["Busting"],"resist":["Slashing","Stabbing","Spicy"],"bestCounter":"Salty Black Ox Hammer or Salt Morning Star","summon":"Upper Yard canyons, Moldorc Highlands, and near the Undershed.","drops":"Black Ox Horn (required for Tier 3 Hammer & Supreme Whetstone/Plating!), Black Ox Part.","tip":"Sidestep its boulder toss and horn charge — smack it with Salty Busting damage right after it whiffs."},{"id":"ladybird","name":"Ladybird","zone":"Upper Yard","tier":"Tier 3 Tank","icon":"🐞","weakElem":["Fresh"],"weakDmg":["Busting"],"resist":["Slashing","Stabbing","Spicy"],"bestCounter":"Mint Mace (Fresh Busting/Generic)","summon":"Upper Yard grasslands and around the Shed.","drops":"Ladybird Shell (required for Tier 3 Armor & Ladybird Shield!), Tough Gunk.","tip":"Aggressive red cousin of the Ladybug — Mint Mace stuns and shreds it in seconds."},{"id":"roly-poly","name":"Roly Poly","zone":"Upper Yard","tier":"Tier 3 Tank","icon":"🛡️","weakElem":["Spicy"],"weakDmg":["Busting"],"resist":["Slashing","Stabbing","Fresh","Salty"],"bestCounter":"Spicy Black Ox Hammer or Spicy Staff","summon":"Upper Yard near Sandbox, Woodpile, and Shed Porch.","drops":"Roly Poly Part & Shell (crafts the best Heavy Tank Armor in the game!).","tip":"When it curls into a ball it heals rapidly — interrupt the curl with heavy Busting hits or wait out the roll."},{"id":"antlion","name":"Antlion","zone":"Pond/Haze/Sandbox","tier":"Tier 3 Predator","icon":"🦂","weakElem":["Salty"],"weakDmg":["Slashing"],"resist":["Spicy"],"bestCounter":"Salty Antlion Greatsword or Salt Morning Star + Fresh Defense","summon":"Sandbox pits (wear Antlion Armor or explore at night to avoid Sizzle!).","drops":"Antlion Pincers & Parts (crafts Sizzle-proof Antlion Armor & Greatsword!).","tip":"Pit Antlions fling ants at you — block the projectile, jump in, and punish with Salty Slashing!"},{"id":"fire-ant","name":"Fire Worker / Soldier Ant","zone":"Upper Yard","tier":"Tier 3 Swarm","icon":"🐜","weakElem":["Fresh"],"weakDmg":["Stabbing"],"resist":["Spicy"],"bestCounter":"Fresh Rusty Spear or Mint Mace","summon":"Everywhere across the Upper Yard and Lawn Mower Anthill.","drops":"Fire Ant Parts & Mandibles (crafts the #1 DPS Fire Ant Armor & Fire Ant Shield!).","tip":"Watch for Soldier Ants spitting acid globs — strafe sideways and poke with Fresh Stabbing."},{"id":"termite-king","name":"Termite King & Soldiers","zone":"Upper Yard","tier":"Tier 3 Mini-Boss","icon":"👑","weakElem":["Salty"],"weakDmg":["Stabbing"],"resist":["Chopping","Busting"],"bestCounter":"Salty Rusty Spear or Salt Morning Star + Dust Guard","summon":"Deep inside the Woodpile (Upper West Yard).","drops":"Termite King Carapace (Termite Armor — top dust-cloud slow chestpiece!), Termite Parts (Tier 3 Axe!).","tip":"Bring a Gas Mask or Gastro Goo for the Termite King's dust cloud that slows your attack speed."},{"id":"tiger-mosquito","name":"Tiger Mosquito","zone":"Upper Yard","tier":"Tier 3 Flyer","icon":"🦟","weakElem":["Fresh"],"weakDmg":["Slashing"],"resist":["Stabbing","Busting"],"bestCounter":"Fresh Toenail Scimitar or Mint Mace","summon":"Castle Moldorc Pond & Upper Yard water edges.","drops":"Tiger Mosquito Beak (crafts the Tiger Mosquito Rapier — awesome life-steal weapon!).","tip":"Heals itself if its thrust connects — hold block or parry the dash, then counter with Fresh Slashing."},{"id":"wasp","name":"Wasp & Wasp Drone","zone":"Upper Yard","tier":"Tier 3 Flyer","icon":"🐝","weakElem":["Salty"],"weakDmg":["Generic"],"resist":["Spicy","Stabbing"],"bestCounter":"Salt Arrows (Bow/Crossbow) + Salty Club when grounded","summon":"Upper Yard paper wasp nests & Brawny Boy Bin.","drops":"Wasp Paper & Legs (crafts Wasp Armor & Arrow upgrades).","tip":"Shoot Wasp Drones first — their screech heals and buffs nearby Wasps!"},{"id":"green-shield-bug","name":"Green Shield Bug","zone":"Upper Yard","tier":"Tier 3 Hazard","icon":"💨","weakElem":["Fresh"],"weakDmg":["Stabbing"],"resist":["Gas (Immune)","Spicy"],"bestCounter":"Fresh Rusty Spear + Gas Mask / Gastro Goo","summon":"Under the Shed Porch & atop the Brawny Boy Bin.","drops":"Green Shield Bug Part (needed for Orchid Mantis Kebab & high-tier upgrades).","tip":"Its toxic green cloud destroys armor durability fast — always pop Gastro Goo or wear a Gas Mask!"},{"id":"stinkbug","name":"Stinkbug","zone":"Lower Yard","tier":"Tier 2 Hazard","icon":"🦨","weakElem":["Fresh"],"weakDmg":["Stabbing"],"resist":["Gas (Immune)"],"bestCounter":"Gas Mask + Spear / Bow","summon":"Dry grass near the Red Anthill & Haze border.","drops":"Stinkbug Part & Gas Sack (essential for Gas Mask, Tier 2 Insect Hammer, and Gastro Goo!).","tip":"Early game: kite them with arrows or lure Red Soldier Ants to fight them for easy early parts."},{"id":"bombardier","name":"Bombardier Beetle","zone":"Lower Yard","tier":"Tier 2","icon":"💥","weakElem":["Fresh"],"weakDmg":["Chopping"],"resist":["Spicy"],"bestCounter":"Insect Axe / Fresh Axe — circle-strafe its boiling acid!","summon":"Near the Hedge, Rake Rock, and Oak Tree perimeter.","drops":"Boiling Gland (required for Jerky Rack, Insect Axe, and Broodmother BLT!).","tip":"Circle closely around its sides — when it lifts its abdomen, dodge back so you don't stand in boiling acid pools."},{"id":"ladybug","name":"Ladybug","zone":"Lower Yard","tier":"Tier 2 Tank","icon":"🐞","weakElem":["Fresh"],"weakDmg":["Busting"],"resist":["Slashing","Stabbing"],"bestCounter":"Red Ant Club or Insect Hammer","summon":"Neutral — roams the Oak Tree and Flower Bed.","drops":"Ladybug Head & Parts (crafts Sleek Ladybug Armor — arguably the best sustain armor all the way through endgame!).","tip":"Watch its telegraph: low head = charge (parry!), raised legs = heavy slam."},{"id":"orb-weaver","name":"Orb Weaver","zone":"Lower Yard","tier":"Tier 2","icon":"🕸️","weakElem":["Spicy"],"weakDmg":["Slashing","Chopping"],"resist":["Stabbing"],"bestCounter":"Spicy Coaltana / Insect Axe","summon":"Hedge, Oak Tree fence, and Flower Bed.","drops":"Web Fiber (Ziplines & Silk Rope!), Spider Chunks.","tip":"No poison bite (unlike Wolf Spiders) — great early enemy for practicing perfect parry timing."},{"id":"orc-bots","name":"TAYZ.T / ARC.R / O.R.C. Bugs","zone":"Pond/Haze/Sandbox","tier":"Lab / Story","icon":"🤖","weakElem":["Sour"],"weakDmg":["Busting"],"resist":["Stabbing","Slashing","Fresh","Spicy"],"bestCounter":"Sour Battle-Axe or Busting Hammer","summon":"Inside Labs, Undershed, and Javamatic final defense.","drops":"Raw Science & Repair Glue components.","tip":"Every single O.R.C.-controlled bug in the Javamatic defense is weak to Sour — the Sour Battle-Axe solos the entire final defense!"}];
+    const GEAR_ITEMS = [{"id":"coaltana","name":"Spicy Coaltana","type":"Weapon","tier":"Tier 3","flavor":"🌶️ Spicy","icon":"🗡️","summary":"Slashing + Spicy 2H katana; shreds Spiders & Hedge Broodmother.","details":"Unlocked by defending the Coaltana inside the Charcoal Bag (bring Fresh Defense + Antlion Armor!). Deals massive Spicy Slashing damage and auto-cooks edible bugs into Roast on kill!"},{"id":"mint-mace","name":"Mint Mace","type":"Weapon","tier":"Tier 3","flavor":"❄️ Fresh","icon":"🔨","summary":"Fresh Generic 2H club; crushes Infected bugs, Fire Ants & Ladybirds.","details":"Recipe unlocked in the Sandbox Picnic/Minotaur Chest chip. Massive stun + Fresh damage makes it a top Upper Yard daily driver."},{"id":"sour-axe","name":"Sour Battle-Axe","type":"Weapon","tier":"Tier 3","flavor":"🍋 Sour","icon":"🪓","summary":"Chopping + Sour 2H axe; #1 all-purpose weapon vs Black Widows & O.R.C.","details":"Unlocked after defeating Director Schmector. Almost zero late-game bugs resist Sour, and Chopper mutation stacks stagger + defense reduction!"},{"id":"scimitar","name":"Toenail Scimitar","type":"Weapon","tier":"Tier 3","flavor":"❄️ Fresh (Best)","icon":"⚔️","summary":"Fast 1H Slashing sword + Infection debuff; #1 Infected Broodmother weapon!","details":"Applies Infection (reduces enemy attack speed & damage by 10%). Upgrade Fresh for IBM & Infected Wolf Spiders, letting you run a shield safely."},{"id":"salt-star","name":"Salt Morning Star","type":"Weapon","tier":"Tier 3","flavor":"🧂 Salty","icon":"⭐","summary":"1H Salty Generic mace; wrecks Antlions, Termites & Mantis.","details":"Found via the Sandbox sunken chest key! Lets you hold a Fire Ant Shield while dealing pure Salty damage and auto-drying meat into Jerky."},{"id":"mother-club","name":"Club of the Mother Demon","type":"Weapon","tier":"Tier 3 Boss","flavor":"🧂 Salty / 🍋 Sour","icon":"🦴","summary":"Highest raw 2H club damage + Poison Coating (Apex Predator synergy!).","details":"Crafted from Hedge Broodmother drops. Paired with Apex Predator, it inflicts deadly Venom on top of Poison — unstoppable with Salty vs Mantis/Wasp Queen!"},{"id":"rusty-spear","name":"Rusty Spear","type":"Weapon","tier":"Tier 3","flavor":"❄️ Fresh / 🧂 Salty","icon":"🔱","summary":"Fast 1H Stabbing + Infection debuff; melts Fire Ants & Termites.","details":"Crafted from Upper Yard Rust & Dust Mite Fuzz. Applies Infection to slow enemies while keeping your shield hand free."},{"id":"ox-crossbow","name":"Black Ox Crossbow","type":"Weapon","tier":"Tier 3","flavor":"🏹 Candy Arrows","icon":"🏹","summary":"Highest single-shot ranged damage; essential for Wasp Queen & Scarabs.","details":"Load Salt Arrows for Wasp Queen / Termites or Sour/Spicy arrows for sniping flying threats safely."},{"id":"fire-ant-armor","name":"Fire Ant Armor","type":"Armor","tier":"Tier 3 Medium","flavor":"DPS Meta","icon":"🐜","summary":"Best overall DPS set: Acidic Corrosion debuffs enemy defense by +15%!","details":"Piece Perk: Corrosion (+15% extra damage taken by target) & Acid Splash. Sleek Bonus: +Acid Damage. Mix Fire Ant Chest/Legs with Sleek Mask of the Mother Demon for insane endgame DPS!"},{"id":"roly-poly-armor","name":"Roly Poly Armor","type":"Armor","tier":"Tier 3 Heavy","flavor":"Tank Meta","icon":"🛡️","summary":"Highest defense Heavy armor; built for tanking & blocking.","details":"Piece Perk: Block Strength. Sleek Bonus: Block Stun. Set Bonus: Terrifying Charge (draws co-op aggro + staggers attackers)."},{"id":"ladybug-armor","name":"Ladybug Armor (Sleek)","type":"Armor","tier":"Tier 2→Endgame","flavor":"Sustain Meta","icon":"🐞","summary":"Sleek path boosts ALL healing by +36% — viable even against IBM!","details":"Sleek Bonus: +Increased Healing (stacks with smoothies, bandages & Corporate Kickback!). Set Bonus: Scarlet Embrace (chance for health regen on block)."},{"id":"broodmother-armor","name":"Mask/Armor of the Mother Demon","type":"Armor","tier":"Tier 3 Heavy","flavor":"Poison/Venom","icon":"🕷️","summary":"Inflicts Poison + Venom Nova; top helmet in hybrid DPS builds!","details":"Piece Perk: Poison Coating. Sleek Bonus: Venom Coating (bypasses poison resistance!). Set Bonus: Poison Nova AoE blast."},{"id":"antlion-armor","name":"Antlion Armor","type":"Armor","tier":"Tier 3 Medium","flavor":"Sizzle / Bow","icon":"🦂","summary":"Mandatory Sizzle Protection for Sandbox & BBQ Spill + faster bow reload!","details":"Set Bonus: Quickdraw (faster Crossbow/Bow reload speed!). Essential to survive the Charcoal Bag Coaltana fight."},{"id":"thors-pendant","name":"Thor's Pendant","type":"Trinket","tier":"Endgame Trinket","flavor":"All-Rounder","icon":"⚡","summary":"Best general trinket: +10% Crit, +Stamina, +Healing, +Sizzle/Drain resist!","details":"Hidden inside the fallen stump in the Upper East Yard (parkour jump inside the hollow log near the Stump Lab)."},{"id":"shield-solidifier","name":"Shield Solidifier","type":"Trinket","tier":"Tank Trinket","flavor":"Block Gauge","icon":"🛡️","summary":"Massively expands your Shield Block Gauge — lifesaver vs IBM & Black Widows!","details":"Found inside the Brawny Boy Bin! Keeps your guard from ever breaking during multi-hit boss combos."}];
+    const MUTATIONS = [{"id":"parry-master","name":"Parry Master","cat":"Combat","unlock":"Perform 20 / 60 / 100 perfect blocks","effect":"Perfect parries refund stamina instantly — staple on almost every build."},{"id":"mithridatism","name":"Mithridatism","cat":"Resistance","unlock":"Kill 1 / 5 / 10 Wolf Spiders","effect":"Up to +75% Poison resistance — mandatory vs Broodmother, Wolf Spiders & Wasps."},{"id":"coup-de-grass","name":"Coup de Grass","cat":"Combat","unlock":"Find Four-Leaf Clover Cave (Lvl 1) + Roll 20 on D20 at Picnic Table (Lvl 2)","effect":"Adds +5% / +25% Critical Hit Chance to all attacks!"},{"id":"trapper-peepr","name":"Trapper PEEP.R","cat":"Combat","unlock":"Collect 20 / 40 / 60 Gold Creature Cards","effect":"Boosts Critical Hit Damage by +20% / +40% / +60%!"},{"id":"corporate-kickback","name":"Corporate Kickback","cat":"Boss/Special","unlock":"Defeat the Assistant Manager (Black Ant Lab)","effect":"Blocking attacks can grant temporary Lifesteal — #1 survival mutation vs Infected Broodmother!"},{"id":"spicy-safety","name":"Spicy Safety","cat":"Resistance","unlock":"Eat 1 / 4 Spicy Shards","effect":"Reduces Smashing & Stabbing damage taken by 50% (huge vs Bosses!)."},{"id":"fresh-defense","name":"Fresh Defense","cat":"Resistance","unlock":"Eat 1 / 5 / 10 Mint Shards","effect":"Up to +50% Gas/Burn resist & +75% Sizzle resist — essential for Sandbox & Charcoal Bag!"},{"id":"blade-master","name":"Blade Master","cat":"Weapon","unlock":"Kill 40 / 100 / 200 creatures with Swords","effect":"Reduces enemy damage by -30% & eliminates sword exhaustion timer!"},{"id":"chopper","name":"Chopper","cat":"Weapon","unlock":"Kill 40 / 100 / 200 creatures with Axes","effect":"Boosts stagger, lowers enemy resistance, and removes exhaustion — amazing with Sour Battle-Axe!"},{"id":"barbarian","name":"Barbarian","cat":"Weapon","unlock":"Kill 40 / 100 / 200 creatures with Clubs","effect":"+25% Club damage + Rage regen (note: shrinks perfect-block window!)."},{"id":"apex-predator","name":"Apex Predator","cat":"Boss/Special","unlock":"Defeat the Mantis (level up via Boss weapons)","effect":"Gives Boss weapons (Club of Mother Demon, Scythe, Bard's Bow) massive extra Venom/Speed/Wasp procs!"},{"id":"cardio-fan","name":"Cardio Fan","cat":"Survival","unlock":"Exhaust stamina 100 / 250 / 500 times","effect":"Faster stamina regen & shorter exhaustion penalty."},{"id":"meat-shield","name":"Meat Shield","cat":"Survival","unlock":"Buy from BURG.L Science Shop","effect":"+50 flat Max Health."},{"id":"buff-lungs","name":"Buff Lungs","cat":"Survival","unlock":"Buy from BURG.L Science Shop","effect":"+50 flat Max Stamina."},{"id":"natural-explorer","name":"Natural Explorer","cat":"Survival","unlock":"Discover 20 / 50 / 80 yard landmarks","effect":"Up to +50% movement speed out of combat — never leave base without it!"},{"id":"hauling-hero","name":"Hauling Hero","cat":"Survival","unlock":"Reach Cozy Level 3 / 4 / 5 at your base","effect":"+5 / +10 / +15 Grass Plank & Weed Stem carry capacity!"},{"id":"guard-dog","name":"Guard Dog","cat":"Boss/Special","unlock":"Complete 1 / 4 / 9 MIX.R Defenses","effect":"+10% / +25% / +50% damage during MIX.R, Javamatic & Raid defenses!"},{"id":"dissection-expert","name":"Dissection Expert","cat":"Survival","unlock":"Find Secret Stump Lab / Unlock via BURG.L","effect":"+10% rare loot drops when harvesting bosses & Black Widows!"}];
+    const PROGRESSION = {"labs":[{"id":"lab-hedge","name":"Hedge Lab Super Chip","note":"Southeast Hedge — unlocks Smoothie Station upgrades & Zipline anchors."},{"id":"lab-pond","name":"Pond Lab Super Chip","note":"Underwater Depths — craft Bubble Helmet + Fin Flops first!"},{"id":"lab-haze","name":"Haze Lab Super Chip","note":"Southwest Toxic Haze — bring Gas Mask; watch for Infected Ladybug!"},{"id":"lab-blackant","name":"Black Ant Lab Super Chip","note":"Under Sandbox — defeat Assistant Manager for Keycard!"}],"antQueens":[{"id":"aq-red","name":"Red Ant Queen (Red Anthill)","tip":"Befriend (Juicy Mushroom Sandwich) = Baby Red Ant Pet (+15 hauling!) + Antbassador! Poison/Infect only in later NG+ runs for loot."},{"id":"aq-black","name":"Black Ant Queen (Black Anthill)","tip":"Befriend (Yummy Gum Sandwich) = Baby Black Ant Pet (+50% dmg resist!) + Black Ant Ambassador!"},{"id":"aq-fire","name":"Fire Ant Queen (Fire Anthill)","tip":"Befriend (Delicious Billy Hog Sandwich) = Baby Fire Ant Pet (+25% dmg!) + Fire Ant Ambassador! Note: Infecting unlocks Moldy gear in NG+1!"}],"ngPlusNotes":["Unlock NG+ (REMIX.R) by defeating the Hedge Broodmother, Orchid Mantis, Wasp Queen, and completing the Javamatic — then visit the secret lab cave east of the Pond/Flower Bed.","Every NG+ cycle resets story labs & Milk Molars (with brand-new randomized Molar spawns!) while keeping your bases, gear, and recipes.","Infused Creatures spawn with glowing purple aura buffs (Explosive, Sour, Fresh, Spicy, Lifesteal) and drop Raw Science + Infused Ooze for upgrading weapons past Level 9 (up to Level 15!).","Pro Tip: Befriend all 3 Ant Queens on your Base playthrough first to lock in Antbassador Lv.3 & all 3 Baby Ant Pets before infecting/poisoning them in NG+!"]};
+
+    const CR_MAP = new Map(CREATURES.map(c => [c.id, c]));
+    const GEAR_MAP = new Map(GEAR_ITEMS.map(g => [g.id, g]));
+    const MUT_MAP = new Map(MUTATIONS.map(m => [m.id, m]));
+
+    const state = {
+      activeTab: 'creatures',
+      elemFilter: 'All',
+      zoneFilter: 'All',
+      search: '',
+      gearType: 'All',
+      currentUser: null,
+      authMode: 'login',
+      save: {
+        ngPlus: 0,
+        molars: 0,
+        defeated: {},
+        goldCards: {},
+        activeMuts: ['parry-master', 'coup-de-grass', 'mithridatism', 'cardio-fan', 'natural-explorer'],
+        labs: {},
+        queens: {}
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('gr-toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function elemBadge(el) {
+      const map = {
+        Fresh: 'bg-cyan-500/15 border-cyan-400/50 text-cyan-200',
+        Spicy: 'bg-orange-500/15 border-orange-400/50 text-orange-200',
+        Salty: 'bg-amber-400/15 border-amber-400/50 text-amber-200',
+        Sour: 'bg-lime-500/15 border-lime-400/50 text-lime-200'
+      };
+      const icon = { Fresh: '❄️', Spicy: '🌶️', Salty: '🧂', Sour: '🍋' }[el] || '✦';
+      return `<span class="inline-flex items-center gap-0.5 rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${map[el] || 'bg-slate-800 border-slate-700 text-slate-200'}">${icon} ${el}</span>`;
+    }
+
+    function updateSummaryCounts() {
+      const bosses = CREATURES.filter(c => c.zone === 'Boss');
+      const doneBosses = bosses.filter(b => state.save.defeated && state.save.defeated[b.id]).length;
+      const goldCount = Object.values(state.save.goldCards || {}).filter(Boolean).length;
+      document.getElementById('gr-boss-summary').textContent = `${doneBosses} / ${bosses.length} Bosses Defeated`;
+      document.getElementById('gr-gold-summary').textContent = `${goldCount} Gold Cards`;
+    }
+
+    function renderCreatures() {
+      const grid = document.getElementById('creatures-grid');
+      const q = state.search.trim().toLowerCase();
+      const list = CREATURES.filter(c => {
+        if (state.elemFilter !== 'All' && !c.weakElem.includes(state.elemFilter)) return false;
+        if (state.zoneFilter !== 'All' && c.zone !== state.zoneFilter) return false;
+        if (q && !`${c.name} ${c.zone} ${c.weakElem.join(' ')} ${c.weakDmg.join(' ')} ${c.bestCounter} ${c.drops}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      grid.innerHTML = list.map(c => {
+        const isBoss = c.zone === 'Boss';
+        const isDef = !!(state.save.defeated && state.save.defeated[c.id]);
+        const isGold = !!(state.save.goldCards && state.save.goldCards[c.id]);
+        return `
+          <article class="rounded-2xl bg-slatepanel border ${isBoss ? 'border-rose-500/40' : 'border-slate-800'} hover:border-lime-400/60 p-3.5 flex flex-col justify-between gap-2.5 transition group">
+            <div data-open-cr="${c.id}" class="cursor-pointer space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xl shrink-0">${c.icon}</span>
+                  <div class="min-w-0">
+                    <h3 class="font-display text-xs sm:text-sm font-extrabold text-white group-hover:text-lime-300 truncate transition">${escapeHtml(c.name)}</h3>
+                    <div class="text-[10px] ${isBoss ? 'text-rose-300 font-bold' : 'text-slate-400'}">${escapeHtml(c.tier)}</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold text-cyan-400 shrink-0">Info &nearr;</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                ${c.weakElem.map(elemBadge).join('')}
+                ${c.weakDmg.map(d => `<span class="rounded-md border border-slate-700 bg-obsidian px-1.5 py-0.5 text-[10px] font-bold text-slate-200">${d}</span>`).join('')}
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
+              <label class="inline-flex items-center gap-1 cursor-pointer text-slate-300"><input type="checkbox" data-crtrack="defeated:${c.id}" class="cr-track-cb accent-lime-400" ${isDef ? 'checked' : ''} /> ${isBoss ? 'Defeated' : 'Scanned'}</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer text-amber-300"><input type="checkbox" data-crtrack="goldCards:${c.id}" class="cr-track-cb accent-amber-400" ${isGold ? 'checked' : ''} /> ⭐ Gold Card</label>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function openCreatureModal(id) {
+      const c = CR_MAP.get(id);
+      if (!c) return;
+      document.getElementById('gr-modal-body').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-3xl">${c.icon}</span>
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-lime-400">${escapeHtml(c.tier)} &bull; ${escapeHtml(c.zone)}</div>
+              <h3 class="font-display text-xl font-black text-white">${escapeHtml(c.name)}</h3>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${c.weakElem.map(elemBadge).join('')}
+          ${c.weakDmg.map(d => `<span class="rounded-md border border-slate-700 bg-obsidian px-2 py-0.5 text-[11px] font-bold text-slate-200">Weak: ${d}</span>`).join('')}
+        </div>
+        <div class="space-y-2.5 text-xs leading-relaxed">
+          <div class="rounded-xl bg-lime-950/30 border border-lime-500/35 p-3"><div class="text-[10px] font-bold uppercase text-lime-300 mb-0.5">⚔️ Best Weapon &amp; Counter</div><p class="text-slate-100 font-semibold">${escapeHtml(c.bestCounter)}</p></div>
+          <div class="rounded-xl bg-obsidian border border-rose-500/30 p-3"><div class="text-[10px] font-bold uppercase text-rose-400 mb-0.5">🛡️ Resistances / Immunities</div><p class="text-slate-300">${escapeHtml(c.resist.join(', '))}</p></div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3"><div class="text-[10px] font-bold uppercase text-cyan-300 mb-0.5">📍 Location / Summon Recipe</div><p class="text-slate-300">${escapeHtml(c.summon)}</p></div>
+          <div class="rounded-xl bg-obsidian border border-slate-800 p-3"><div class="text-[10px] font-bold uppercase text-amber-300 mb-0.5">💎 Key Drops &amp; Unlocks</div><p class="text-slate-300">${escapeHtml(c.drops)}</p></div>
+          <div class="rounded-xl bg-obsidian border border-emerald-500/30 p-3"><div class="text-[10px] font-bold uppercase text-emerald-300 mb-0.5">💡 Combat &amp; Parry Tip</div><p class="text-slate-200">${escapeHtml(c.tip)}</p></div>
+        </div>`;
+      const m = document.getElementById('gr-detail-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function renderGear() {
+      const grid = document.getElementById('gr-gear-grid');
+      const list = GEAR_ITEMS.filter(g => state.gearType === 'All' || g.type === state.gearType);
+      grid.innerHTML = list.map(g => `
+        <button type="button" data-open-gear="${g.id}" class="text-left rounded-xl bg-obsidian hover:bg-slatecard/80 border border-slate-800 hover:border-lime-400/50 p-3 space-y-2 transition group">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${g.icon}</span>
+            <div class="min-w-0">
+              <div class="font-display text-xs font-extrabold text-white group-hover:text-lime-300 truncate">${escapeHtml(g.name)}</div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(g.tier)} &bull; ${escapeHtml(g.flavor)}</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-300 line-clamp-2">${escapeHtml(g.summary)}</p>
+        </button>`).join('');
+    }
+
+    function openGearModal(id) {
+      const g = GEAR_MAP.get(id);
+      if (!g) return;
+      document.getElementById('gr-modal-body').innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">${g.icon}</span>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-lime-400">${escapeHtml(g.type)} &bull; ${escapeHtml(g.tier)} &bull; ${escapeHtml(g.flavor)}</div>
+            <h3 class="font-display text-xl font-black text-white">${escapeHtml(g.name)}</h3>
+          </div>
+        </div>
+        <div class="rounded-xl bg-obsidian border border-slate-800 p-3.5 text-xs text-slate-200 leading-relaxed">${escapeHtml(g.summary)}</div>
+        <div class="rounded-xl bg-lime-950/25 border border-lime-500/35 p-3.5 text-xs text-slate-200 leading-relaxed">
+          <div class="text-[10px] font-bold uppercase text-lime-300 mb-1">Upgrade &amp; Unlock Notes</div>
+          ${escapeHtml(g.details)}
+        </div>`;
+      const m = document.getElementById('gr-detail-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function renderMutations() {
+      const slotsEl = document.getElementById('active-mutation-slots');
+      const active = state.save.activeMuts || [];
+      slotsEl.innerHTML = [0, 1, 2, 3, 4].map(i => {
+        const mid = active[i];
+        const m = mid ? MUT_MAP.get(mid) : null;
+        return m ? `
+          <button type="button" data-toggle-mut="${m.id}" class="rounded-xl bg-lime-500/15 border border-lime-400/60 p-2.5 text-left transition hover:bg-rose-500/15 hover:border-rose-400/50">
+            <div class="text-[9px] font-bold uppercase text-lime-300">Slot ${i + 1} (Click to remove)</div>
+            <div class="font-display text-xs font-extrabold text-white truncate mt-0.5">${escapeHtml(m.name)}</div>
+          </button>` : `
+          <div class="rounded-xl bg-obsidian border border-dashed border-slate-700 p-2.5 text-center flex flex-col justify-center">
+            <div class="text-[10px] font-mono text-slate-500">Slot ${i + 1} Empty</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('mutations-grid').innerHTML = MUTATIONS.map(m => {
+        const eq = active.includes(m.id);
+        return `
+          <button type="button" data-toggle-mut="${m.id}" class="text-left rounded-xl p-3 border transition space-y-1 ${eq ? 'bg-lime-500/15 border-lime-400' : 'bg-slatepanel border-slate-800 hover:border-slate-600'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-xs font-extrabold text-white">${escapeHtml(m.name)}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${eq ? 'bg-lime-400 text-obsidian' : 'bg-obsidian text-slate-400'}">${eq ? '✓ Equipped' : m.cat}</span>
+            </div>
+            <p class="text-[11px] text-slate-300">${escapeHtml(m.effect)}</p>
+            <div class="text-[10px] text-slate-500">Unlock: ${escapeHtml(m.unlock)}</div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderProgression() {
+      document.getElementById('gr-labs-list').innerHTML = PROGRESSION.labs.map(l => `
+        <label class="flex items-start gap-2.5 rounded-xl bg-obsidian border border-slate-800 p-3 cursor-pointer">
+          <input type="checkbox" data-prog="labs:${l.id}" class="prog-cb mt-0.5 accent-lime-400" ${state.save.labs && state.save.labs[l.id] ? 'checked' : ''} />
+          <div><div class="font-bold text-white">${escapeHtml(l.name)}</div><div class="text-[11px] text-slate-400">${escapeHtml(l.note)}</div></div>
+        </label>`).join('');
+
+      document.getElementById('gr-queens-list').innerHTML = PROGRESSION.antQueens.map(q => `
+        <label class="flex items-start gap-2.5 rounded-xl bg-obsidian border border-slate-800 p-3 cursor-pointer">
+          <input type="checkbox" data-prog="queens:${q.id}" class="prog-cb mt-0.5 accent-amber-400" ${state.save.queens && state.save.queens[q.id] ? 'checked' : ''} />
+          <div><div class="font-bold text-amber-200">${escapeHtml(q.name)}</div><div class="text-[11px] text-slate-300 mt-0.5">${escapeHtml(q.tip)}</div></div>
+        </label>`).join('');
+    }
+
+    // Cloud Sync & Local Persistence
+    function saveLocal() { try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state.save)); } catch (e) {} }
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) state.save = Object.assign(state.save, JSON.parse(raw));
+      } catch (e) {}
+      document.getElementById('gr-ngplus').value = state.save.ngPlus || 0;
+      document.getElementById('gr-molars').value = state.save.molars || 0;
+    }
+
+    async function callCloudApi(payload) {
+      const res = await fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+      return res.json();
+    }
+
+    async function pushCloud(silent) {
+      saveLocal();
+      if (!state.currentUser || !state.currentUser.sessionToken) return;
+      try {
+        const resp = await callCloudApi({ action: 'saveUserData', username: state.currentUser.username, sessionToken: state.currentUser.sessionToken, appKey: 'groundedData', appData: state.save });
+        if (resp && resp.status === 'ok' && !silent) showToast('☁️ Grounded progress synced!');
+      } catch (e) { if (!silent) showToast('⚠️ Could not reach cloud sync.'); }
+    }
+
+    function renderAuthUI() {
+      const openBtn = document.getElementById('gr-auth-open-btn');
+      const pill = document.getElementById('gr-auth-user-pill');
+      const lbl = document.getElementById('gr-auth-username-label');
+      if (state.currentUser && state.currentUser.username) {
+        openBtn.classList.add('hidden'); pill.classList.remove('hidden'); pill.classList.add('flex');
+        lbl.textContent = state.currentUser.username;
+      } else {
+        openBtn.classList.remove('hidden'); pill.classList.add('hidden'); pill.classList.remove('flex');
+      }
+    }
+
+    async function restoreSession() {
+      try {
+        const raw = localStorage.getItem(SITE_USER_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.username && parsed.sessionToken) {
+          state.currentUser = parsed; renderAuthUI();
+          const resp = await callCloudApi({ action: 'getUserData', username: parsed.username, sessionToken: parsed.sessionToken });
+          if (resp && resp.status === 'ok' && resp.userData && resp.userData.groundedData) {
+            state.save = Object.assign(state.save, resp.userData.groundedData);
+            saveLocal();
+            document.getElementById('gr-ngplus').value = state.save.ngPlus || 0;
+            document.getElementById('gr-molars').value = state.save.molars || 0;
+            updateSummaryCounts(); renderCreatures(); renderMutations(); renderProgression();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Event bindings
+    document.querySelectorAll('.gr-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        ['creatures', 'gear', 'mutations', 'progression'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== t));
+        document.querySelectorAll('.gr-tab-btn').forEach(b => {
+          b.className = b.dataset.tab === t
+            ? 'gr-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-lime-400 text-obsidian shadow transition'
+            : 'gr-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition';
+        });
+      });
+    });
+
+    document.querySelectorAll('.cr-elem-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.elemFilter = btn.dataset.elem;
+        document.querySelectorAll('.cr-elem-btn').forEach(b => {
+          b.className = b.dataset.elem === state.elemFilter
+            ? 'cr-elem-btn rounded-lg px-2.5 py-1 bg-lime-400 text-obsidian'
+            : 'cr-elem-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300';
+        });
+        renderCreatures();
+      });
+    });
+    document.querySelectorAll('.cr-zone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.zoneFilter = btn.dataset.zone;
+        document.querySelectorAll('.cr-zone-btn').forEach(b => {
+          b.className = b.dataset.zone === state.zoneFilter
+            ? 'cr-zone-btn rounded-lg px-2.5 py-1 bg-emerald-500/25 border border-emerald-400 text-emerald-200'
+            : 'cr-zone-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300';
+        });
+        renderCreatures();
+      });
+    });
+    document.getElementById('cr-search').addEventListener('input', e => { state.search = e.target.value; renderCreatures(); });
+
+    document.getElementById('creatures-grid').addEventListener('click', e => {
+      const op = e.target.closest('[data-open-cr]');
+      if (op) openCreatureModal(op.dataset.openCr);
+    });
+    document.getElementById('creatures-grid').addEventListener('change', e => {
+      const cb = e.target.closest('.cr-track-cb');
+      if (!cb) return;
+      const [bucket, cid] = cb.dataset.crtrack.split(':');
+      if (!state.save[bucket]) state.save[bucket] = {};
+      state.save[bucket][cid] = cb.checked;
+      updateSummaryCounts(); pushCloud(true);
+    });
+
+    document.querySelectorAll('.gr-gtype-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gearType = btn.dataset.gtype;
+        document.querySelectorAll('.gr-gtype-btn').forEach(b => {
+          b.className = b.dataset.gtype === state.gearType
+            ? 'gr-gtype-btn rounded-lg px-2.5 py-1 bg-lime-400 text-obsidian'
+            : 'gr-gtype-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300';
+        });
+        renderGear();
+      });
+    });
+    document.getElementById('gr-gear-grid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-gear]');
+      if (btn) openGearModal(btn.dataset.openGear);
+    });
+
+    function toggleMutation(mid) {
+      const arr = state.save.activeMuts || [];
+      const idx = arr.indexOf(mid);
+      if (idx >= 0) arr.splice(idx, 1);
+      else if (arr.length < 5) arr.push(mid);
+      else showToast('All 5 mutation slots are full — remove one first!');
+      state.save.activeMuts = arr;
+      renderMutations(); pushCloud(true);
+    }
+    document.getElementById('active-mutation-slots').addEventListener('click', e => { const b = e.target.closest('[data-toggle-mut]'); if (b) toggleMutation(b.dataset.toggleMut); });
+    document.getElementById('mutations-grid').addEventListener('click', e => { const b = e.target.closest('[data-toggle-mut]'); if (b) toggleMutation(b.dataset.toggleMut); });
+    document.getElementById('clear-mut-slots-btn').addEventListener('click', () => { state.save.activeMuts = []; renderMutations(); pushCloud(true); });
+    const MUT_PRESETS = {
+      boss: ['parry-master', 'coup-de-grass', 'trapper-peepr', 'mithridatism', 'apex-predator'],
+      ibm: ['blade-master', 'corporate-kickback', 'spicy-safety', 'meat-shield', 'cardio-fan'],
+      explore: ['natural-explorer', 'cardio-fan', 'hauling-hero', 'parry-master', 'dissection-expert']
+    };
+    document.querySelectorAll('.mut-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.save.activeMuts = [...(MUT_PRESETS[btn.dataset.preset] || [])];
+        renderMutations(); pushCloud(true);
+        showToast('Loaded mutation preset!');
+      });
+    });
+
+    document.getElementById('tab-progression').addEventListener('change', e => {
+      const cb = e.target.closest('.prog-cb');
+      if (!cb) return;
+      const [bucket, id] = cb.dataset.prog.split(':');
+      if (!state.save[bucket]) state.save[bucket] = {};
+      state.save[bucket][id] = cb.checked;
+      pushCloud(true);
+    });
+
+    ['gr-ngplus', 'gr-molars'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        state.save.ngPlus = parseInt(document.getElementById('gr-ngplus').value || '0', 10);
+        state.save.molars = parseInt(document.getElementById('gr-molars').value || '0', 10);
+        pushCloud(true);
+      });
+    });
+
+    document.addEventListener('click', e => {
+      if (e.target.closest('.close-detail-modal-btn') || e.target.classList.contains('detail-modal')) {
+        document.getElementById('gr-detail-modal').classList.add('hidden');
+        document.getElementById('gr-detail-modal').classList.remove('flex');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('gr-detail-modal').classList.add('hidden');
+        document.getElementById('gr-detail-modal').classList.remove('flex');
+      }
+    });
+
+    // Auth Modal
+    const authModal = document.getElementById('gr-auth-modal');
+    document.getElementById('gr-auth-open-btn').addEventListener('click', () => { authModal.classList.remove('hidden'); authModal.classList.add('flex'); });
+    const closeAuth = () => { authModal.classList.add('hidden'); authModal.classList.remove('flex'); document.getElementById('gr-auth-error').classList.add('hidden'); };
+    document.getElementById('close-gr-auth-btn').addEventListener('click', closeAuth);
+    document.getElementById('cancel-gr-auth-btn').addEventListener('click', closeAuth);
+    document.getElementById('gr-sync-btn').addEventListener('click', () => pushCloud(false));
+    document.getElementById('gr-logout-btn').addEventListener('click', () => { state.currentUser = null; try { localStorage.removeItem(SITE_USER_STORAGE_KEY); } catch (e) {} renderAuthUI(); showToast('Logged out.'); });
+    const setAuthMode = m => {
+      state.authMode = m;
+      document.getElementById('gr-tab-login').className = m === 'login' ? 'rounded-lg py-1.5 bg-lime-400 text-obsidian transition' : 'rounded-lg py-1.5 text-slate-400 hover:text-white transition';
+      document.getElementById('gr-tab-signup').className = m === 'signup' ? 'rounded-lg py-1.5 bg-lime-400 text-obsidian transition' : 'rounded-lg py-1.5 text-slate-400 hover:text-white transition';
+      document.getElementById('submit-gr-auth-btn').textContent = m === 'login' ? 'Log In' : 'Create Account';
+    };
+    document.getElementById('gr-tab-login').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('gr-tab-signup').addEventListener('click', () => setAuthMode('signup'));
+    document.getElementById('submit-gr-auth-btn').addEventListener('click', async () => {
+      const username = document.getElementById('gr-auth-username').value.trim();
+      const password = document.getElementById('gr-auth-password').value;
+      const errEl = document.getElementById('gr-auth-error');
+      errEl.classList.add('hidden');
+      if (!username || !password) { errEl.textContent = 'Enter both username and password.'; errEl.classList.remove('hidden'); return; }
+      const btn = document.getElementById('submit-gr-auth-btn');
+      btn.disabled = true; btn.textContent = 'Connecting...';
+      try {
+        const resp = await callCloudApi({ action: state.authMode === 'signup' ? 'signup' : 'login', username, password, persistSession: document.getElementById('gr-auth-remember').checked, appKey: 'groundedData', appData: state.save });
+        if (resp && resp.status === 'ok') {
+          state.currentUser = { username: resp.username, sessionToken: resp.sessionToken };
+          if (document.getElementById('gr-auth-remember').checked) try { localStorage.setItem(SITE_USER_STORAGE_KEY, JSON.stringify(state.currentUser)); } catch (e) {}
+          if (resp.userData && resp.userData.groundedData) {
+            state.save = Object.assign(state.save, resp.userData.groundedData);
+            saveLocal();
+            document.getElementById('gr-ngplus').value = state.save.ngPlus || 0;
+            document.getElementById('gr-molars').value = state.save.molars || 0;
+            updateSummaryCounts(); renderCreatures(); renderMutations(); renderProgression();
+          }
+          renderAuthUI(); closeAuth(); showToast(`Welcome back, ${resp.username}!`);
+        } else { errEl.textContent = (resp && resp.message) || 'Auth failed.'; errEl.classList.remove('hidden'); }
+      } catch (e) { errEl.textContent = 'Network error.'; errEl.classList.remove('hidden'); }
+      finally { btn.disabled = false; btn.textContent = state.authMode === 'login' ? 'Log In' : 'Create Account'; }
+    });
+
+    loadLocal();
+    updateSummaryCounts();
+    renderCreatures();
+    renderGear();
+    renderMutations();
+    renderProgression();
+    restoreSession();
+  </script>
+</body>
+</html>

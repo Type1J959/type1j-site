@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <!-- Google tag (gtag.js) — Type 1 J Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-73E704E8KT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-73E704E8KT');
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (typeof window.gtag !== 'function') return;
+        var page = window.location.pathname || '/';
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) {
+          var href = a.getAttribute('href') || '';
+          var affPartner = a.getAttribute('data-ga-affiliate');
+          if (affPartner) {
+            gtag('event', 'affiliate_click', {
+              partner: affPartner,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+            return;
+          }
+          var plGame = a.getAttribute('data-ga-playlist');
+          if (plGame) {
+            gtag('event', 'youtube_playlist_click', {
+              game: plGame,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+          }
+          var low = href.toLowerCase();
+          var plat = low.includes('youtube.com') || low.includes('youtu.be') ? 'youtube'
+            : low.includes('twitch.tv') ? 'twitch'
+            : low.includes('tiktok.com') ? 'tiktok'
+            : low.includes('instagram.com') ? 'instagram'
+            : (low.includes('x.com/') || low.includes('twitter.com/')) ? 'x'
+            : '';
+          if (plat) {
+            gtag('event', 'channel_click', {
+              platform: plat,
+              source_page: page,
+              link_text: (a.textContent || '').trim().slice(0, 60),
+              link_url: href
+            });
+            return;
+          }
+          if (low.indexOf('https://www.type1j.com') === 0) {
+            gtag('event', 'hub_switch', {
+              source_page: page,
+              target_hub: href.replace('https://www.type1j.com', '') || '/'
+            });
+            return;
+          }
+        }
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var bid = btn.id || '';
+        var act = bid === 'open-flow-blueprint-btn' ? 'open_flow_blueprint'
+          : bid === 'save-factory-btn' ? 'save_satisfactory_factory'
+          : bid === 'an-add-expansion-btn' ? 'add_full_expansion'
+          : bid === 'b-save-build-btn' ? 'save_dbd_loadout'
+          : bid === 'b-copy-build-btn' ? 'copy_dbd_chat_build'
+          : bid === 'copy-md-btn' ? 'copy_bg3_build_summary'
+          : bid === 'pal-save-btn' ? 'save_palworld_progress'
+          : bid === 'dbd-save-btn' ? 'save_dbd_progress'
+          : btn.classList.contains('an-add-step-btn') ? 'add_expansion_step'
+          : btn.classList.contains('nav-sec-btn') ? ('tab_' + (btn.getAttribute('data-section') || 'section'))
+          : '';
+        if (act) {
+          gtag('event', 'tool_action', { action_name: act, source_page: page });
+        }
+      }, true);
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Days to Die V2.0 Biome Progression, Best Armor Sets & Blood Moon Guide | Type 1 J</title>
+  <meta name="description" content="Survive 7 Days to Die 1.0 & V2.0 Storm's Brewing: follow the exact 5-Trader Biome route, mix best-in-slot Armor Set pieces (Nerd Outfit + Preacher Gloves), survive dynamic storms, and stop Demolishers on Blood Moon." />
+  <meta name="author" content="Type 1 J" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Type 1 J" />
+  <meta property="og:title" content="7 Days to Die V2.0 Biome Progression, Best Armor Sets & Blood Moon Guide | Type 1 J" />
+  <meta property="og:description" content="Survive 7 Days to Die 1.0 & V2.0 Storm's Brewing: follow the exact 5-Trader Biome route, mix best-in-slot Armor Set pieces (Nerd Outfit + Preacher Gloves), survive dynamic storms, and stop Demolishers on Blood Moon." />
+  <meta property="og:url" content="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { obsidian: '#080a0f', slatepanel: '#10141f', slatecard: '#161c2b' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Orbitron', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"7 Days to Die V2.0 Biome Progression, Best Armor Sets & Blood Moon Guide","description":"Survive 7 Days to Die 1.0 & V2.0 Storm's Brewing: follow the exact 5-Trader Biome route, mix best-in-slot Armor Set pieces (Nerd Outfit + Preacher Gloves), survive dynamic storms, and stop Demolishers on Blood Moon.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/about/"},"publisher":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/"},"mainEntityOfPage":"https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Type 1 J","item":"https://www.type1j.com/"},{"@type":"ListItem","position":2,"name":"Strategy Guides","item":"https://www.type1j.com/guides/"},{"@type":"ListItem","position":3,"name":"7 Days to Die V2.0 Horde & Trader Guide","item":"https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/"}]}]}</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen bg-[#080a0f] text-slate-200 font-sans antialiased flex flex-col justify-between">
+  <header class="border-b border-slate-800 bg-[#080a0f]/95 sticky top-0 z-30 backdrop-blur">
+    <div class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <a href="https://www.type1j.com/" class="font-display font-extrabold tracking-wider text-white hover:text-cyan-300 transition">TYPE 1 J</a>
+        <span class="text-slate-700">|</span>
+        <nav class="flex flex-wrap items-center gap-2 font-semibold">
+          <a href="https://www.type1j.com/" class="text-slate-300 hover:text-white transition">Home</a>
+          <a href="https://www.type1j.com/guides/" class="text-cyan-300 font-bold transition">Strategy Guides</a>
+          <a href="https://www.type1j.com/about/" class="text-slate-300 hover:text-white transition">About</a>
+        </nav>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 font-semibold text-slate-300">
+        <a href="https://www.type1j.com/bg3builds/" class="hover:text-amber-300 transition">⚔️ BG3</a>
+        <a href="https://www.type1j.com/palworld/" class="hover:text-emerald-300 transition">🐾 Palworld</a>
+        <a href="https://www.type1j.com/deadbydaylight/" class="hover:text-rose-300 transition">🩸 DbD</a>
+        <a href="https://www.type1j.com/satisfactory/" class="hover:text-orange-300 transition">🏭 Satisfactory</a>
+        <a href="https://www.type1j.com/phasmophobia/" class="hover:text-teal-300 transition">👻 Phasmo</a>
+        <a href="https://www.type1j.com/grounded/" class="hover:text-lime-300 transition">🐜 Grounded</a>
+        <a href="https://www.type1j.com/7daystodie/" class="hover:text-red-400 transition">🧟 7DTD</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl w-full flex-1 px-4 py-8 sm:py-10 space-y-8">
+    <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb">
+      <a href="https://www.type1j.com/" class="hover:text-white">Home</a>
+      <span>/</span>
+      <a href="https://www.type1j.com/guides/" class="hover:text-white">Guides</a>
+      <span>/</span>
+      <span class="text-rose-300 font-semibold">7 Days to Die V2.0 Horde & Trader Guide</span>
+    </nav>
+
+    <article class="rounded-2xl bg-slatepanel border border-rose-500/40 p-6 sm:p-8 space-y-6">
+      <header class="space-y-3 border-b border-slate-800 pb-5">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-bold uppercase px-2.5 py-0.5 rounded-md border bg-rose-500/15 text-rose-300 border-rose-500/40">7 Days to Die V2.0</span>
+          <span class="text-slate-400 font-semibold">Storm's Brewing • Traders • Blood Moon</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="font-mono text-slate-400">6 min read</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="text-slate-400">Updated 2026-12-07</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">7 Days to Die V2.0 Biome Progression, Best Armor Sets & Blood Moon Guide</h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Survive 7 Days to Die 1.0 & V2.0 Storm's Brewing: follow the exact 5-Trader Biome route, mix best-in-slot Armor Set pieces (Nerd Outfit + Preacher Gloves), survive dynamic storms, and stop Demolishers on Blood Moon.</p>
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="https://www.type1j.com/7daystodie/" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open 7 Days to Die V2.0 Hub →</a>
+          <span class="text-xs text-slate-400">Written by <a href="https://www.type1j.com/about/" class="text-slate-200 hover:underline font-semibold">Type 1 J</a></span>
+        </div>
+      </header>
+
+      <div class="space-y-6 text-sm leading-relaxed text-slate-300">
+        
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">The V2.0 Storm's Brewing Biome & Trader Progression Order</h2>
+          <div class="space-y-3">
+          <p>In 7 Days to Die 1.0 and V2.0, vanilla map progression guides you outward through five increasingly lethal biomes — each paired with a specialized Trader, higher Loot Stage bonuses, and hazardous V2.0 environmental storms that damage players caught outside shelter:</p>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>Pine Forest → Trader Rekt (Tier 1):</strong> Safe starting zone. Stock food/seeds and rush Tier 1 quests for your free Bicycle.</li>
+            <li><strong>Burnt Forest → Trader Jen (Tier 2, +50% Loot):</strong> Medical supplies &amp; antibiotics. Duck indoors when smoke/ember storm warnings sound!</li>
+            <li><strong>Desert → Trader Bob (Tier 3, +100% Loot):</strong> Tools, Vehicle parts, and early <strong>Crucibles</strong>! Also the ONLY biome with <strong>Oil Shale</strong> for unlimited Gasoline.</li>
+            <li><strong>Snow Biome → Trader Hugh (Tier 4, +150% Loot):</strong> Military hardware, guns &amp; ammo — watch out for blizzards and Mountain Lions.</li>
+            <li><strong>Wasteland → Trader Joel (Tier 5, +200% Loot):</strong> Books, magazines, Quality 6 endgame loot, landmines, Dire Wolves, and V2.0 Charged/Infernal threats.</li>
+          </ol>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Best Mixed Armor Set Combos (Never Skip the Nerd Outfit Trick!)</h2>
+          <div class="space-y-3">
+          <p>While wearing a matching 4-piece Armor Set grants a Set Bonus, the strongest late-game survivors mix best-in-slot pieces AND keep swap-pieces at base:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Nerd Outfit (Keep in a Box Next to Your Books!):</strong> Grants up to a <strong>50% chance to earn +2 skill points per magazine read</strong>. Never read rare <em>Forge Ahead</em> or <em>Vehicle Adventures</em> magazines without equipping it first!</li>
+            <li><strong>Preacher Gloves (Best DPS Gloves in Game):</strong> Up to +60% flat damage against ALL undead — outperforms nearly every other glove slot for Blood Moon combat.</li>
+            <li><strong>Rogue Hood (Best Loot Helmet):</strong> Up to +20% Loot Stage bonus when opening Tier 4–5 final loot chests.</li>
+            <li><strong>Enforcer Shades / Ranger Hat at Traders + Farmer Outfit for Crops:</strong> Free extra cash on every trader run and double Super Corn / crop harvests!</li>
+          </ul>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Blood Moon Horde Survival Rules (Day 7 Through Endgame Demolishers)</h2>
+          <div class="space-y-3">
+          <p>Blood Moon hordes run from <strong>22:00 to 04:00</strong> every 7 days and scale directly off your <strong>Game Stage</strong>. Keep four golden rules in mind when building your Horde Base:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Always Build a Caged Roof:</strong> Iron bars or Scaffolding Ladders overhead stop Zombie Vultures and Radiated spitters from diving onto your head.</li>
+            <li><strong>Use Scaffolding Ladders at Your Fighting Window:</strong> You can shoot and melee straight through rotated Scaffolding Ladders while blocking Spider Zombie leaps and Cop acid spit!</li>
+            <li><strong>Radiated Zombies (GS 70+):</strong> Slot a <strong>Rad Remover Mod</strong> on your main weapon immediately so green zombies stop out-healing your DPS.</li>
+            <li><strong>Demolishers (GS 140+):</strong> Aim strictly for the <strong>head</strong> — shooting the blinking green chest button detonates C4 that shreds Concrete and damages Steel!</li>
+          </ul>
+          <p>Forecast your exact Game Stage, track Days until next Blood Moon, and log your Forge Ahead &amp; Vehicle magazines inside our <a href="https://www.type1j.com/7daystodie/" class="text-rose-300 font-semibold hover:underline">7 Days to Die V2.0 Hub</a>.</p>
+        </div>
+        </section>
+      </div>
+
+      <div class="rounded-xl bg-obsidian border border-rose-500/40 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-display text-sm font-bold text-white">Put This Guide Into Action Live</div>
+          <p class="text-xs text-slate-400">Launch our 100% free interactive companion app with cloud save sync.</p>
+        </div>
+        <a href="https://www.type1j.com/7daystodie/" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open 7 Days to Die V2.0 Hub →</a>
+      </div>
+    </article>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-base font-bold text-white">More Strategy Guides on Type 1 J</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        
+        <a href="https://www.type1j.com/guides/phasmophobia-zero-evidence-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Phasmophobia &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Phasmophobia 0-Evidence Ghost Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/bg3-honour-mode-party-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Baldur's Gate 3 &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">BG3 Honour Mode Party & Gear Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Satisfactory 1.0+ &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Satisfactory 1.0 Byproducts & Power Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/palworld-breeding-combirank-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Palworld 1.0 &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Palworld 1.0 Breeding & Boss Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/dead-by-daylight-killer-synergy-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Dead by Daylight &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Dead by Daylight Perk Synergy Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/grounded-boss-weaknesses-ng-plus-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Grounded 1.4 &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Grounded 1.4 Boss & NG+ Guide &rarr;</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
+  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
+        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+          <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
+        </a>
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+          <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
+  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
+    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
+      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
+      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
+    </div>
+    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
+    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
+      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
+    </a>
+    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
+      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
+    </a>
+    <!-- Ready for Google AdSense Display Unit once site is approved -->
+    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
+      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
+    </div>
+    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
+      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var rail = document.getElementById('t1j-partner-rail');
+        var hideBtn = document.getElementById('t1j-hide-rail-btn');
+        if (!rail) return;
+        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
+        if (hideBtn) hideBtn.addEventListener('click', function () {
+          rail.style.display = 'none';
+          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <footer class="border-t border-slate-800 bg-[#080a0f] py-6 mt-10">
+    <div class="mx-auto max-w-5xl px-4 space-y-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.type1j.com/" class="font-display font-bold text-slate-300 hover:text-cyan-300 transition">TYPE 1 J</a>
+          <span>&bull;</span>
+          <span>&copy; 2026 www.type1j.com</span>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/guides/" class="hover:text-cyan-300 transition">Guides</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/about/" class="hover:text-cyan-300 transition">About</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/privacy/" class="hover:text-slate-200 transition">Privacy</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.youtube.com/@type1j" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition">YouTube</a>
+          <a href="https://www.twitch.tv/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition">Twitch</a>
+          <a href="https://www.tiktok.com/@type1j?lang=en" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
+          <a href="https://www.instagram.com/type_1_j/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Instagram</a>
+          <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">X</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-800/70 pt-3 text-[11px] text-slate-500 leading-relaxed">
+        All strategy guides and interactive tools on type1j.com are original unofficial fan resources created by Type 1 J. All game titles and trademarks belong to their respective owners.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
