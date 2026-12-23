@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <!-- Google tag (gtag.js) — Type 1 J Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-73E704E8KT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-73E704E8KT');
+    (function () {
+      document.addEventListener('click', function (e) {
+        if (typeof window.gtag !== 'function') return;
+        var page = window.location.pathname || '/';
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a) {
+          var href = a.getAttribute('href') || '';
+          var affPartner = a.getAttribute('data-ga-affiliate');
+          if (affPartner) {
+            gtag('event', 'affiliate_click', {
+              partner: affPartner,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+            return;
+          }
+          var plGame = a.getAttribute('data-ga-playlist');
+          if (plGame) {
+            gtag('event', 'youtube_playlist_click', {
+              game: plGame,
+              placement: a.getAttribute('data-ga-placement') || 'page',
+              source_page: page,
+              link_url: href
+            });
+          }
+          var low = href.toLowerCase();
+          var plat = low.includes('youtube.com') || low.includes('youtu.be') ? 'youtube'
+            : low.includes('twitch.tv') ? 'twitch'
+            : low.includes('tiktok.com') ? 'tiktok'
+            : low.includes('instagram.com') ? 'instagram'
+            : (low.includes('x.com/') || low.includes('twitter.com/')) ? 'x'
+            : '';
+          if (plat) {
+            gtag('event', 'channel_click', {
+              platform: plat,
+              source_page: page,
+              link_text: (a.textContent || '').trim().slice(0, 60),
+              link_url: href
+            });
+            return;
+          }
+          if (low.indexOf('https://www.type1j.com') === 0) {
+            gtag('event', 'hub_switch', {
+              source_page: page,
+              target_hub: href.replace('https://www.type1j.com', '') || '/',
+              placement: a.getAttribute('data-ga-placement') || 'page'
+            });
+            return;
+          }
+        }
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn) return;
+        var bid = btn.id || '';
+        var act = bid === 'open-flow-blueprint-btn' ? 'open_flow_blueprint'
+          : bid === 'save-factory-btn' ? 'save_satisfactory_factory'
+          : bid === 'an-add-expansion-btn' ? 'add_full_expansion'
+          : bid === 'b-save-build-btn' ? 'save_dbd_loadout'
+          : bid === 'b-copy-build-btn' ? 'copy_dbd_chat_build'
+          : bid === 'copy-md-btn' ? 'copy_bg3_build_summary'
+          : bid === 'pal-save-btn' ? 'save_palworld_progress'
+          : bid === 'dbd-save-btn' ? 'save_dbd_progress'
+          : btn.classList.contains('an-add-step-btn') ? 'add_expansion_step'
+          : btn.classList.contains('nav-sec-btn') ? ('tab_' + (btn.getAttribute('data-section') || 'section'))
+          : '';
+        if (act) {
+          gtag('event', 'tool_action', { action_name: act, source_page: page });
+        }
+      }, true);
+    })();
+  </script>
+  <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=1" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palworld v1.1 (SIDE BY SIDE) Guide: Unlocking Astralym, Radiant Mutated Eggs & Extreme Bosses | Type 1 J</title>
+  <meta name="description" content="Complete Palworld v1.1 SIDE BY SIDE endgame walkthrough: how to trigger Forgotten Memories and hatch Astralym (#204), farm 4-Star 100-IV Radiant Mutated Eggs, unlock Extreme Panthalus & World Tree Boss, recruit every Tower Boss, and automate Coralum Ore." />
+  <meta name="author" content="Type 1 J" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.type1j.com/guides/palworld-v1-1-astralym-radiant-eggs-extreme-bosses-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Type 1 J" />
+  <meta property="og:title" content="Palworld v1.1 (SIDE BY SIDE) Guide: Unlocking Astralym, Radiant Mutated Eggs & Extreme Bosses | Type 1 J" />
+  <meta property="og:description" content="Complete Palworld v1.1 SIDE BY SIDE endgame walkthrough: how to trigger Forgotten Memories and hatch Astralym (#204), farm 4-Star 100-IV Radiant Mutated Eggs, unlock Extreme Panthalus & World Tree Boss, recruit every Tower Boss, and automate Coralum Ore." />
+  <meta property="og:url" content="https://www.type1j.com/guides/palworld-v1-1-astralym-radiant-eggs-extreme-bosses-guide/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { obsidian: '#080a0f', slatepanel: '#10141f', slatecard: '#161c2b' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Orbitron', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Palworld v1.1 (SIDE BY SIDE) Guide: Unlocking Astralym, Radiant Mutated Eggs & Extreme Bosses","description":"Complete Palworld v1.1 SIDE BY SIDE endgame walkthrough: how to trigger Forgotten Memories and hatch Astralym (#204), farm 4-Star 100-IV Radiant Mutated Eggs, unlock Extreme Panthalus & World Tree Boss, recruit every Tower Boss, and automate Coralum Ore.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/about/"},"publisher":{"@type":"Person","name":"Type 1 J","url":"https://www.type1j.com/"},"mainEntityOfPage":"https://www.type1j.com/guides/palworld-v1-1-astralym-radiant-eggs-extreme-bosses-guide/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Type 1 J","item":"https://www.type1j.com/"},{"@type":"ListItem","position":2,"name":"Strategy Guides","item":"https://www.type1j.com/guides/"},{"@type":"ListItem","position":3,"name":"Palworld v1.1: Astralym, Radiant Eggs & Extreme Bosses","item":"https://www.type1j.com/guides/palworld-v1-1-astralym-radiant-eggs-extreme-bosses-guide/"}]}]}</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
+</head>
+<body class="min-h-screen bg-[#080a0f] text-slate-200 font-sans antialiased flex flex-col justify-between">
+  <header class="border-b border-slate-800 bg-[#080a0f]/95 sticky top-0 z-30 backdrop-blur">
+    <div class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-3">
+        <a href="https://www.type1j.com/" class="font-display font-extrabold tracking-wider text-white hover:text-cyan-300 transition">TYPE 1 J</a>
+        <span class="text-slate-700">|</span>
+        <nav class="flex flex-wrap items-center gap-2 font-semibold">
+          <a href="https://www.type1j.com/" class="text-slate-300 hover:text-white transition">Home</a>
+          <a href="https://www.type1j.com/guides/" class="text-cyan-300 font-bold transition">Strategy Guides</a>
+          <a href="https://www.type1j.com/about/" class="text-slate-300 hover:text-white transition">About</a>
+        </nav>
+      </div>
+      <nav class="flex flex-wrap items-center gap-2 font-semibold text-slate-300">
+        <a href="https://www.type1j.com/bg3builds/" class="hover:text-amber-300 transition">⚔️ BG3</a>
+        <a href="https://www.type1j.com/palworld/" class="hover:text-emerald-300 transition">🐾 Palworld</a>
+        <a href="https://www.type1j.com/deadbydaylight/" class="hover:text-rose-300 transition">🩸 DbD</a>
+        <a href="https://www.type1j.com/satisfactory/" class="hover:text-orange-300 transition">🏭 Satisfactory</a>
+        <a href="https://www.type1j.com/phasmophobia/" class="hover:text-teal-300 transition">👻 Phasmo</a>
+        <a href="https://www.type1j.com/grounded/" class="hover:text-lime-300 transition">🐜 Grounded</a>
+        <a href="https://www.type1j.com/7daystodie/" class="hover:text-red-400 transition">🧟 7DTD</a>
+      </nav>
+    </div>
+  </header>
+  <main class="mx-auto max-w-5xl w-full flex-1 px-4 py-8 sm:py-10 space-y-8">
+    <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5" aria-label="Breadcrumb">
+      <a href="https://www.type1j.com/" class="hover:text-white">Home</a>
+      <span>/</span>
+      <a href="https://www.type1j.com/guides/" class="hover:text-white">Guides</a>
+      <span>/</span>
+      <span class="text-cyan-300 font-semibold">Palworld v1.1: Astralym, Radiant Eggs & Extreme Bosses</span>
+    </nav>
+
+    <article class="rounded-2xl bg-slatepanel border border-cyan-500/40 p-6 sm:p-8 space-y-6">
+      <header class="space-y-3 border-b border-slate-800 pb-5">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-bold uppercase px-2.5 py-0.5 rounded-md border bg-cyan-500/15 text-cyan-300 border-cyan-500/40">Palworld v1.1</span>
+          <span class="text-slate-400 font-semibold">v1.1 SIDE BY SIDE • Astralym • Radiant Eggs • Extreme</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="font-mono text-slate-400">6 min read</span>
+          <span class="text-slate-600">&bull;</span>
+          <span class="text-slate-400">Updated 2026-12-23</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">Palworld v1.1 (SIDE BY SIDE) Guide: Unlocking Astralym, Radiant Mutated Eggs & Extreme Bosses</h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Complete Palworld v1.1 SIDE BY SIDE endgame walkthrough: how to trigger Forgotten Memories and hatch Astralym (#204), farm 4-Star 100-IV Radiant Mutated Eggs, unlock Extreme Panthalus & World Tree Boss, recruit every Tower Boss, and automate Coralum Ore.</p>
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="https://www.type1j.com/palworld/" data-ga-placement="guide_header" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#080a0f] px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Palworld v1.1 Interactive Hub →</a>
+          <span class="text-xs text-slate-400">Written by <a href="https://www.type1j.com/about/" class="text-slate-200 hover:underline font-semibold">Type 1 J</a></span>
+        </div>
+      </header>
+
+      <div class="space-y-6 text-sm leading-relaxed text-slate-300">
+        
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">How to Unlock Astralym (#204) via "Forgotten Memories"</h2>
+          <div class="space-y-3">
+          <p>Prior to <strong>Palworld v1.1: SIDE BY SIDE</strong>, the World Tree final boss <strong>Astralym</strong> was strictly uncatchable. Now you can legitimately obtain your own one-of-a-kind <strong>Astralym Egg</strong> through a post-game questline:</p>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>Clear the World Tree Boss (Normal Is Enough):</strong> Defeat Zenara &amp; Astralym at the Sealed Sanctum Core <code>(-82, 759)</code>. You do <em>not</em> need Hard or Extreme mode to trigger the egg quest.</li>
+            <li><strong>Meet Zenara on the Starting Beach:</strong> Upon clearing, the <strong>Forgotten Memories</strong> mission triggers automatically. Head to the beach behind the starting area (Hill of Beginnings) and speak with Zenara by the wooden crates.</li>
+            <li><strong>Retrace Her Memories:</strong> Bring your fastest flying mount (like Jetragon or Shaolong) and follow Zenara's mission markers across the Palpagos Islands and the World Tree.</li>
+            <li><strong>Claim &amp; Incubate the Astralym Egg:</strong> Finishing the arc awards the unique <strong>Astralym Egg</strong> and <em>Astralym Egg Model Schematics</em>.</li>
+          </ol>
+          <p><strong>Why Astralym Is Game-Changing:</strong> Its Partner Skill <strong>Anagenesis</strong> lets you merge with Astralym to fly with full status immunity and unleash <em>Earthgrazer</em> (+50%–250% Atk/Def scaling while aiming), while its unique World Tree passive <strong>Homeostasis</strong> grants <strong>+1000% Pal Auto-HP Regen</strong>, nullifies player damage from enemy attacks while mounted, and stops World Tree resources from vanishing.</p>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Farming Radiant Mutated Eggs at the Ancient Hatchery</h2>
+          <div class="space-y-3">
+          <p>v1.1 introduces an ultra-rare golden egg tier above standard Mutated Eggs: the <strong>Radiant Mutated Egg</strong> (glowing golden shell with white circuit patterns). Unlike wild eggs, it can <strong>only</strong> be produced by breeding at the <strong>Ancient Hatchery</strong> (~1% base rate).</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>What Hatches Inside:</strong> A pre-conditioned endgame monster — <strong>4-Star Condensed</strong>, maxed <strong>100/100/100 IVs</strong>, and <strong>Awakened</strong> straight out of the incubator!</li>
+            <li><strong>How to Boost Your Odds:</strong> Always feed <strong>Extravagant Vegetable Cake</strong> (3% mutation rate) and assign recruited Tower Boss companions (such as <strong>Victor</strong>) to your breeding base.</li>
+            <li><strong>Bonus v1.1 Breeding QoL:</strong> Eggs stored in base chests can now be loaded directly into incubators without filling your personal inventory, and <strong>Tower Boss Pals</strong> can now hatch from Pal Eggs.</li>
+          </ul>
+        </div>
+        </section>
+        <aside aria-label="Interactive Planner Shortcut" class="my-6 rounded-2xl bg-gradient-to-r from-[#0c1220] via-[#101829] to-[#0c1220] border border-cyan-500/40 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+          <div class="space-y-1 max-w-xl">
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-cyan-300">
+              <span>⚡</span><span>Try It Live &bull; Free Second-Monitor Companion</span>
+            </div>
+            <div class="font-display text-sm sm:text-base font-extrabold text-white">Track Astralym, Radiant Eggs, Tower Companions & All 22 New Skins</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Use our free Palworld v1.1 Hub to calculate CombiRank breeding, check Extreme Boss counter teams, pin Forgotten Memories & Coralum Quarry locations, and check off all 22 new Pal skins.</p>
+          </div>
+          <a href="https://www.type1j.com/palworld/" data-ga-placement="guide_mid_funnel" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#080a0f] px-4 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Palworld v1.1 Interactive Hub →</a>
+        </aside>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Extreme Difficulty Unlock Chain (Panthalus → World Tree Boss)</h2>
+          <div class="space-y-3">
+          <p>There is no level cap increase in v1.1 — instead, Pocketpair added a brutal <strong>Extreme Difficulty</strong> tier above Hard Mode with a strict two-step unlock sequence:</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Step 1 — Beat World Tree Boss (Hard):</strong> Clearing Zenara &amp; Astralym on Hard difficulty unlocks <strong>Panthalus [EXTREME]</strong> at Deserted Islet <code>(-174, 34)</code>.</li>
+            <li><strong>Step 2 — Beat Panthalus [EXTREME]:</strong> Pack 4★ Awakened Electric carries (Orserk, Prixter Lux, Azurmane) + <em>Fenglope Lux Ring</em>. Defeating Extreme Panthalus unlocks <strong>Zenara &amp; Astralym [EXTREME]</strong>!</li>
+            <li><strong>Gear Prep Shortcut (v1.1):</strong> Defeating <strong>Axel &amp; Orserk on Hard</strong> now awards <strong>Ancient Helm Schematic 4</strong> (Legendary) — pair it with Lightweight Ancient Armor (Bjorn Hard) and Astralym's <em>Homeostasis</em> mount immunity for Extreme pushes.</li>
+          </ul>
+        </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-white">Recruiting Every Tower Boss, Coralum Quarry & Best v1.1 Base QoL</h2>
+          <div class="space-y-3">
+          <p>Completing any Tower Boss's main mission now automatically starts a lore-expanding side-mission chain to <strong>recruit them as a companion</strong> (Lily, Axel, Marcus, Victor, Saya, Bjorn, and Auri joining Zoe!). Reaching the World Tree unlocks a second tier of missions for <strong>significantly stronger World Tree versions</strong>, and defeating each boss unlocks their <strong>Outfit</strong> for stat-free transmog at the Antique Dresser (plus Zoe gained <strong>Kindling</strong> work suitability and better aim, and all Tower Boss battles now have a generous <strong>10-minute timer</strong>).</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Coralum Quarry (Ancient Tech Lv. 64):</strong> Costs 100 Coralum Ore to build and passively mines Coralum Ore at your base — solving one of 1.0's biggest bottlenecks.</li>
+            <li><strong>Pal Expedition Station (Transmission Type):</strong> Much smaller base footprint so compact bases can keep farming Slabs and Ancient Civ Parts.</li>
+            <li><strong>Zero-Tedium Base &amp; Training Loops:</strong> Use <strong>Production Queue</strong> to queue crafts before all materials arrive, <strong>Batch Change Base Pals</strong> to swap between production and raid presets from the Palbox, set <strong>Individual Item Filters</strong> on chests, and apply items/Surgery Table/Statue of Power <strong>directly to Pals inside your Palbox</strong>.</li>
+            <li><strong>Traversal &amp; Cosmetics:</strong> The <strong>Wing Pack</strong> now glides freely even at 0 energy, regular swimming uses 0 stamina (and never drains HP), and the <strong>Pal Dressing Facility</strong> (Tech Lv. 2, intro quest at Small Settlement) unlocks <strong>22 new Pal Skins</strong>.</li>
+          </ul>
+          <p>Check off your 22 new Pal Skins, inspect all 115 Passives (including <em>Homeostasis</em>), and plan Extreme Boss teams in our <a href="https://www.type1j.com/palworld/" class="text-cyan-300 font-semibold hover:underline">Palworld v1.1 Interactive Hub</a>.</p>
+        </div>
+        </section>
+      </div>
+
+      <div class="rounded-xl bg-obsidian border border-cyan-500/40 p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-display text-sm font-bold text-white">Put This Guide Into Action Live</div>
+          <p class="text-xs text-slate-400">Launch our 100% free interactive companion app with cloud save sync.</p>
+        </div>
+        <a href="https://www.type1j.com/palworld/" data-ga-placement="guide_footer" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 text-[#080a0f] px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">Open Palworld v1.1 Interactive Hub →</a>
+      </div>
+    </article>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-base font-bold text-white">More Strategy Guides on Type 1 J</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        
+        <a href="https://www.type1j.com/guides/phasmophobia-zero-evidence-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Phasmophobia &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Phasmophobia 0-Evidence Ghost Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/bg3-honour-mode-party-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Baldur's Gate 3 &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">BG3 Honour Mode Party & Gear Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/satisfactory-oil-byproducts-power-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Satisfactory 1.0+ &bull; 7 min read</div>
+          <div class="font-display text-sm font-bold text-white">Satisfactory 1.0 Byproducts & Power Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/palworld-breeding-combirank-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Palworld v1.1 &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Palworld v1.1 Breeding & Boss Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/dead-by-daylight-killer-synergy-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Dead by Daylight &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Dead by Daylight Perk Synergy Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/grounded-boss-weaknesses-ng-plus-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Grounded 1.4 &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">Grounded 1.4 Boss & NG+ Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">7 Days to Die V2.0 &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">7 Days to Die V2.0 Horde & Trader Guide &rarr;</div>
+        </a>
+
+        <a href="https://www.type1j.com/guides/dbd-terrifier-sienna-shaw-perks-builds-counterplay-guide/" class="rounded-xl bg-slatepanel border border-slate-800 hover:border-cyan-500/50 p-4 space-y-1 transition">
+          <div class="font-bold text-cyan-300">Dead by Daylight &bull; 6 min read</div>
+          <div class="font-display text-sm font-bold text-white">DbD Terrifier Guide: Art the Clown & Sienna Shaw &rarr;</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
+  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
+        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+          <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
+        </a>
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+          <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
+  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
+    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
+      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
+      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
+    </div>
+    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
+    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
+      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
+    </a>
+    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
+      <div class="flex items-center justify-between">
+        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
+        <span class="text-[9px] text-slate-500">↗</span>
+      </div>
+      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
+      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
+    </a>
+    <!-- Ready for Google AdSense Display Unit once site is approved -->
+    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
+      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
+    </div>
+    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
+      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
+    </div>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var rail = document.getElementById('t1j-partner-rail');
+        var hideBtn = document.getElementById('t1j-hide-rail-btn');
+        if (!rail) return;
+        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
+        if (hideBtn) hideBtn.addEventListener('click', function () {
+          rail.style.display = 'none';
+          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
+        });
+      } catch (e) {}
+    })();
+  </script>
+  <footer class="border-t border-slate-800 bg-[#080a0f] py-6 mt-10">
+    <div class="mx-auto max-w-5xl px-4 space-y-3 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.type1j.com/" class="font-display font-bold text-slate-300 hover:text-cyan-300 transition">TYPE 1 J</a>
+          <span>&bull;</span>
+          <span>&copy; 2026 www.type1j.com</span>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/guides/" class="hover:text-cyan-300 transition">Guides</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/about/" class="hover:text-cyan-300 transition">About</a>
+          <span>&bull;</span>
+          <a href="https://www.type1j.com/privacy/" class="hover:text-slate-200 transition">Privacy</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://www.youtube.com/@type1j" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition">YouTube</a>
+          <a href="https://www.twitch.tv/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-purple-400 transition">Twitch</a>
+          <a href="https://www.tiktok.com/@type1j?lang=en" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition">TikTok</a>
+          <a href="https://www.instagram.com/type_1_j/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition">Instagram</a>
+          <a href="https://x.com/Type_1_J" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">X</a>
+        </div>
+      </div>
+      <div class="border-t border-slate-800/70 pt-3 text-[11px] text-slate-500 leading-relaxed">
+        All strategy guides and interactive tools on type1j.com are original unofficial fan resources created by Type 1 J. All game titles and trademarks belong to their respective owners.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

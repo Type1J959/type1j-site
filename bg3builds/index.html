@@ -53,7 +53,8 @@
           if (low.indexOf('https://www.type1j.com') === 0) {
             gtag('event', 'hub_switch', {
               source_page: page,
-              target_hub: href.replace('https://www.type1j.com', '') || '/'
+              target_hub: href.replace('https://www.type1j.com', '') || '/',
+              placement: a.getAttribute('data-ga-placement') || 'page'
             });
             return;
           }
