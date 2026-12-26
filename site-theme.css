@@ -1,0 +1,376 @@
+/* ==========================================================================
+   Type 1 J — Obsidian Glass Design System (Shared Tokens & Surfaces)
+   Inspired by modern dark gaming & product craft (Mobalytics / Maxroll / Linear)
+   ========================================================================== */
+
+:root {
+  --t1j-bg: #07090e;
+  --t1j-surface-1: #0f131c;
+  --t1j-surface-2: #161c29;
+  --t1j-surface-3: #1d2536;
+  --t1j-glass: rgba(15, 19, 28, 0.72);
+  --t1j-header-glass: rgba(7, 9, 14, 0.80);
+
+  --t1j-hairline: rgba(255, 255, 255, 0.065);
+  --t1j-hairline-strong: rgba(255, 255, 255, 0.12);
+  --t1j-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --t1j-specular-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+
+  --t1j-text-primary: #f3f6fc;
+  --t1j-text-secondary: #9aa6bc;
+  --t1j-text-muted: #647189;
+
+  --t1j-accent-cyan: #22d3ee;
+  --t1j-accent-amber: #f59e0b;
+
+  --hub-accent: #22d3ee;
+  --hub-accent-rgb: 34, 211, 238;
+  --hub-accent-secondary-rgb: 245, 158, 11;
+}
+
+/* Signature Per-Hub Accent Tokens */
+body[data-t1j-hub="bg3builds"]      { --hub-accent: #f59e0b; --hub-accent-rgb: 245, 158, 11; --hub-accent-secondary-rgb: 168, 85, 247; }
+body[data-t1j-hub="palworld"]       { --hub-accent: #22d3ee; --hub-accent-rgb: 34, 211, 238; --hub-accent-secondary-rgb: 52, 211, 153; }
+body[data-t1j-hub="deadbydaylight"] { --hub-accent: #fb7185; --hub-accent-rgb: 251, 113, 133; --hub-accent-secondary-rgb: 220, 38, 38; }
+body[data-t1j-hub="satisfactory"]   { --hub-accent: #fb923c; --hub-accent-rgb: 251, 146, 60;  --hub-accent-secondary-rgb: 245, 158, 11; }
+body[data-t1j-hub="phasmophobia"]   { --hub-accent: #2dd4bf; --hub-accent-rgb: 45, 212, 191;  --hub-accent-secondary-rgb: 16, 185, 129; }
+body[data-t1j-hub="grounded"]       { --hub-accent: #a3e635; --hub-accent-rgb: 163, 230, 53;  --hub-accent-secondary-rgb: 34, 211, 238; }
+body[data-t1j-hub="7daystodie"]     { --hub-accent: #f87171; --hub-accent-rgb: 248, 113, 113; --hub-accent-secondary-rgb: 245, 158, 11; }
+body[data-t1j-hub="arcraiders"]     { --hub-accent: #22d3ee; --hub-accent-rgb: 34, 211, 238;  --hub-accent-secondary-rgb: 245, 158, 11; }
+body[data-t1j-hub="guides"],
+body[data-t1j-hub="about"],
+body[data-t1j-hub="privacy"]        { --hub-accent: #22d3ee; --hub-accent-rgb: 34, 211, 238;  --hub-accent-secondary-rgb: 245, 158, 11; }
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--t1j-bg);
+}
+
+/* Homepage Canvas */
+body.t1j-obsidian {
+  background-color: var(--t1j-bg);
+  color: var(--t1j-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(ellipse 75% 46% at 50% -10%, rgba(34, 211, 238, 0.11), transparent 65%),
+    radial-gradient(ellipse 48% 36% at 86% 6%, rgba(245, 158, 11, 0.075), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 12% 18%, rgba(99, 102, 241, 0.06), transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+/* Shared Hub & Editorial Canvas with Restrained Accent Spotlight */
+body.t1j-hub,
+body.t1j-editorial {
+  background-color: var(--t1j-bg) !important;
+  color: var(--t1j-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(ellipse 74% 38% at 50% -10%, rgba(var(--hub-accent-rgb), 0.12), transparent 64%),
+    radial-gradient(ellipse 44% 30% at 88% 4%, rgba(var(--hub-accent-secondary-rgb), 0.065), transparent 60%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll;
+}
+
+.font-wordmark {
+  font-family: 'Orbitron', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Frosted obsidian sticky header */
+.t1j-glass-header {
+  background-color: var(--t1j-header-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--t1j-hairline);
+}
+
+/* Tonal elevated surface (no harsh Tailwind slate-700 box cages) */
+.t1j-surface {
+  background: linear-gradient(180deg, rgba(22, 28, 41, 0.62) 0%, rgba(15, 19, 28, 0.92) 100%);
+  border: 1px solid var(--t1j-hairline);
+  box-shadow:
+    var(--t1j-specular),
+    0 18px 40px -24px rgba(0, 0, 0, 0.9);
+}
+
+.t1j-surface-flat {
+  background-color: var(--t1j-surface-1);
+  border: 1px solid var(--t1j-hairline);
+  box-shadow: var(--t1j-specular-subtle);
+}
+
+/* Interactive obsidian glass card with restrained accent hover */
+.t1j-card-interactive {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 28, 41, 0.56) 0%, rgba(15, 19, 28, 0.94) 100%);
+  border: 1px solid var(--t1j-hairline);
+  box-shadow:
+    var(--t1j-specular),
+    0 14px 32px -22px rgba(0, 0, 0, 0.92);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.t1j-card-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 55%, transparent) 50%,
+    transparent 94%
+  );
+  opacity: 0.45;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.t1j-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 36%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 22px 44px -22px rgba(0, 0, 0, 0.95),
+    0 0 36px -18px color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 48%, transparent);
+}
+
+.t1j-card-interactive:hover::before {
+  opacity: 1;
+}
+
+/* Quiet monochrome dark-glass pills & secondary controls (80/15/5 rule) */
+.t1j-pill {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  color: #cbd5e1;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.t1j-pill:hover {
+  background-color: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Hub card action button: quiet monochrome at rest, accent-tinted on card hover */
+.t1j-hub-cta {
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f1f5f9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.t1j-card-interactive:hover .t1j-hub-cta,
+.t1j-hub-cta:hover {
+  background-color: color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 18%, rgba(255, 255, 255, 0.04));
+  border-color: color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 48%, transparent);
+  color: #ffffff;
+}
+
+/* Subtle avatar aura without neon clutter */
+.t1j-avatar-aura {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    -12px 0 36px -10px rgba(34, 211, 238, 0.34),
+    12px 0 36px -10px rgba(245, 158, 11, 0.30);
+}
+
+/* Modal container surface */
+.t1j-modal-panel {
+  background: linear-gradient(180deg, #131824 0%, #0d111a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 32px 64px -20px rgba(0, 0, 0, 0.92);
+}
+
+/* ==========================================================================
+   HUB-WIDE OBSIDIAN GLASS VISUAL LAYER (body.t1j-hub & body.t1j-editorial)
+   Elevates surface hierarchy, typography, hairlines, and hover polish across
+   all 8 interactive hubs without altering any core layout, logic, or sprites.
+   ========================================================================== */
+
+/* 1. Crisp Plus Jakarta Sans UI headings inside main (keep display font in header/wordmarks) */
+body.t1j-hub main h1,
+body.t1j-hub main h2,
+body.t1j-hub main h3,
+body.t1j-hub main h4,
+body.t1j-hub main .font-display,
+body.t1j-editorial main h1,
+body.t1j-editorial main h2,
+body.t1j-editorial main h3,
+body.t1j-editorial main h4,
+body.t1j-editorial main .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* 2. Frosted obsidian glass hub headers & slim sticky tab navs */
+body.t1j-hub > header {
+  background-color: rgba(7, 9, 14, 0.72) !important;
+  border-bottom-color: var(--t1j-hairline) !important;
+}
+
+body.t1j-hub > nav[id$="-sticky-nav"],
+body.t1j-hub nav.sticky {
+  background-color: rgba(7, 9, 14, 0.84) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: var(--t1j-hairline) !important;
+  box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.85);
+}
+
+/* 3. Soften heavy neutral slate/stone/zinc box borders to whisper-thin glass hairlines */
+body.t1j-hub .border-slate-800,
+body.t1j-hub .border-slate-800\/90,
+body.t1j-hub .border-slate-800\/80,
+body.t1j-hub .border-slate-800\/70,
+body.t1j-hub .border-slate-700,
+body.t1j-hub .border-slate-700\/80,
+body.t1j-hub .border-stone-800,
+body.t1j-hub .border-stone-800\/90,
+body.t1j-hub .border-stone-800\/80,
+body.t1j-hub .border-stone-700,
+body.t1j-hub .border-zinc-800,
+body.t1j-hub .border-zinc-700,
+body.t1j-editorial .border-slate-800,
+body.t1j-editorial .border-slate-700 {
+  border-color: var(--t1j-hairline) !important;
+}
+
+/* 4. Elevate tonal primary panels & cards (#0f131c + top-edge specular gleam) */
+body.t1j-hub main .bg-slatepanel,
+body.t1j-hub main .bg-slatepanel\/95,
+body.t1j-hub main .bg-slatepanel\/90,
+body.t1j-hub main .bg-slatepanel\/80,
+body.t1j-hub main .bg-slate-900,
+body.t1j-hub main .bg-slate-900\/90,
+body.t1j-hub main .bg-slate-900\/80,
+body.t1j-hub main .bg-\[\#10141f\],
+body.t1j-hub main .bg-\[\#111827\],
+body.t1j-hub main .bg-zinc-900,
+body.t1j-hub main .bg-stone-900,
+body.t1j-editorial main .bg-slatepanel,
+body.t1j-editorial main .bg-\[\#10141f\] {
+  background-color: var(--t1j-surface-1) !important;
+  box-shadow: var(--t1j-specular-subtle);
+}
+
+/* Secondary / elevated interactive cards (#161c29) */
+body.t1j-hub main .bg-slatecard,
+body.t1j-hub main .bg-slatecard\/80,
+body.t1j-hub main .bg-slate-800\/80,
+body.t1j-hub main .bg-\[\#161c2b\],
+body.t1j-editorial main .bg-slatecard {
+  background-color: var(--t1j-surface-2) !important;
+}
+
+/* Soften inner nested obsidian wells (kill double-boxed cages) */
+body.t1j-hub main .bg-obsidian,
+body.t1j-hub main .bg-obsidian\/90,
+body.t1j-hub main .bg-obsidian\/85,
+body.t1j-hub main .bg-obsidian\/80,
+body.t1j-hub main .bg-obsidian\/70,
+body.t1j-editorial main .bg-obsidian {
+  background-color: rgba(255, 255, 255, 0.028) !important;
+}
+
+/* 5. Interactive card hover elevation & restrained hub-accent rim glow */
+body.t1j-hub main article,
+body.t1j-hub main .q-card,
+body.t1j-hub main .bp-card,
+body.t1j-hub main .wep-card,
+body.t1j-hub main .item-card,
+body.t1j-hub main .arc-enemy-card,
+body.t1j-hub main .pal-card,
+body.t1j-hub main .dbd-card,
+body.t1j-hub main .build-card,
+body.t1j-hub main .ghost-card,
+body.t1j-hub main .creature-card,
+body.t1j-hub main button.rounded-2xl.text-left,
+body.t1j-hub main button.rounded-xl.text-left {
+  transition:
+    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 170ms ease,
+    background-color 170ms ease,
+    box-shadow 200ms ease;
+}
+
+body.t1j-hub main article:hover,
+body.t1j-hub main .q-card:hover,
+body.t1j-hub main .bp-card:hover,
+body.t1j-hub main .wep-card:hover,
+body.t1j-hub main .item-card:hover,
+body.t1j-hub main .arc-enemy-card:hover,
+body.t1j-hub main .pal-card:hover,
+body.t1j-hub main .dbd-card:hover,
+body.t1j-hub main .build-card:hover,
+body.t1j-hub main .ghost-card:hover,
+body.t1j-hub main .creature-card:hover,
+body.t1j-hub main button.rounded-2xl.text-left:hover,
+body.t1j-hub main button.rounded-xl.text-left:hover {
+  border-color: rgba(var(--hub-accent-rgb), 0.36) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 16px 34px -22px rgba(0, 0, 0, 0.92),
+    0 0 28px -16px rgba(var(--hub-accent-rgb), 0.42);
+}
+
+/* 6. Sleek obsidian glass inputs, textareas & selects */
+body.t1j-hub main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.t1j-hub main select,
+body.t1j-hub main textarea {
+  background-color: #0b0e15 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+body.t1j-hub main select option {
+  background-color: #0f131c;
+  color: #f1f5f9;
+}
+
+body.t1j-hub main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+body.t1j-hub main select:focus,
+body.t1j-hub main textarea:focus {
+  border-color: rgba(var(--hub-accent-rgb), 0.62) !important;
+  box-shadow: 0 0 0 2px rgba(var(--hub-accent-rgb), 0.14);
+}
+
+/* 7. Obsidian glass modals across all hubs */
+body.t1j-hub [role="dialog"] > div,
+body.t1j-hub .detail-modal > div,
+body.t1j-hub [id$="-auth-modal"] > div,
+body.t1j-hub #auth-modal > div {
+  background: linear-gradient(180deg, #131824 0%, #0d111a 100%) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 32px 64px -20px rgba(0, 0, 0, 0.92) !important;
+}
+
+/* 8. Grounded deep footer */
+body.t1j-hub > footer,
+body.t1j-editorial > footer {
+  background-color: #06080c !important;
+  border-top-color: var(--t1j-hairline) !important;
+}
+
+/* Clean scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #07090e; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
