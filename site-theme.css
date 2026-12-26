@@ -22,6 +22,7 @@
 
   --t1j-accent-cyan: #22d3ee;
   --t1j-accent-amber: #f59e0b;
+  --t1j-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --hub-accent: #22d3ee;
   --hub-accent-rgb: 34, 211, 238;
@@ -95,13 +96,16 @@ body.t1j-editorial {
   border: 1px solid var(--t1j-hairline);
   box-shadow:
     var(--t1j-specular),
-    0 18px 40px -24px rgba(0, 0, 0, 0.9);
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 4px 12px -4px rgba(0, 0, 0, 0.45);
 }
 
 .t1j-surface-flat {
   background-color: var(--t1j-surface-1);
   border: 1px solid var(--t1j-hairline);
-  box-shadow: var(--t1j-specular-subtle);
+  box-shadow:
+    var(--t1j-specular-subtle),
+    0 10px 26px -14px rgba(0, 0, 0, 0.6);
 }
 
 /* Interactive obsidian glass card with restrained accent hover */
@@ -111,12 +115,13 @@ body.t1j-editorial {
   border: 1px solid var(--t1j-hairline);
   box-shadow:
     var(--t1j-specular),
-    0 14px 32px -22px rgba(0, 0, 0, 0.92);
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 4px 12px -4px rgba(0, 0, 0, 0.45);
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 220ms ease;
+    transform 180ms var(--t1j-ease-out),
+    border-color 180ms var(--t1j-ease-out),
+    background-color 180ms var(--t1j-ease-out),
+    box-shadow 180ms var(--t1j-ease-out);
 }
 
 .t1j-card-interactive::before {
@@ -132,7 +137,7 @@ body.t1j-editorial {
     transparent 94%
   );
   opacity: 0.45;
-  transition: opacity 180ms ease;
+  transition: opacity 180ms var(--t1j-ease-out);
   pointer-events: none;
 }
 
@@ -141,7 +146,8 @@ body.t1j-editorial {
   border-color: color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 36%, rgba(255, 255, 255, 0.12));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 22px 44px -22px rgba(0, 0, 0, 0.95),
+    0 16px 38px -12px rgba(0, 0, 0, 0.72),
+    0 6px 16px -6px rgba(0, 0, 0, 0.50),
     0 0 36px -18px color-mix(in srgb, var(--card-accent, var(--hub-accent, #22d3ee)) 48%, transparent);
 }
 
@@ -154,7 +160,11 @@ body.t1j-editorial {
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.065);
   color: #cbd5e1;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition:
+    transform 180ms var(--t1j-ease-out),
+    background-color 180ms var(--t1j-ease-out),
+    border-color 180ms var(--t1j-ease-out),
+    color 180ms var(--t1j-ease-out);
 }
 
 .t1j-pill:hover {
@@ -169,7 +179,12 @@ body.t1j-editorial {
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: #f1f5f9;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  transition:
+    transform 180ms var(--t1j-ease-out),
+    background-color 180ms var(--t1j-ease-out),
+    border-color 180ms var(--t1j-ease-out),
+    color 180ms var(--t1j-ease-out),
+    box-shadow 180ms var(--t1j-ease-out);
 }
 
 .t1j-card-interactive:hover .t1j-hub-cta,
@@ -193,7 +208,11 @@ body.t1j-editorial {
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 32px 64px -20px rgba(0, 0, 0, 0.92);
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 28px 60px -18px rgba(0, 0, 0, 0.85);
+  transition:
+    transform 180ms var(--t1j-ease-out),
+    opacity 180ms var(--t1j-ease-out);
 }
 
 /* ==========================================================================
@@ -250,7 +269,7 @@ body.t1j-editorial .border-slate-700 {
   border-color: var(--t1j-hairline) !important;
 }
 
-/* 4. Elevate tonal primary panels & cards (#0f131c + top-edge specular gleam) */
+/* 4. Elevate tonal primary panels & cards (#0f131c + top-edge specular gleam + soft depth) */
 body.t1j-hub main .bg-slatepanel,
 body.t1j-hub main .bg-slatepanel\/95,
 body.t1j-hub main .bg-slatepanel\/90,
@@ -265,7 +284,9 @@ body.t1j-hub main .bg-stone-900,
 body.t1j-editorial main .bg-slatepanel,
 body.t1j-editorial main .bg-\[\#10141f\] {
   background-color: var(--t1j-surface-1) !important;
-  box-shadow: var(--t1j-specular-subtle);
+  box-shadow:
+    var(--t1j-specular-subtle),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65);
 }
 
 /* Secondary / elevated interactive cards (#161c29) */
@@ -302,10 +323,10 @@ body.t1j-hub main .creature-card,
 body.t1j-hub main button.rounded-2xl.text-left,
 body.t1j-hub main button.rounded-xl.text-left {
   transition:
-    transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 170ms ease,
-    background-color 170ms ease,
-    box-shadow 200ms ease;
+    transform 180ms var(--t1j-ease-out),
+    border-color 180ms var(--t1j-ease-out),
+    background-color 180ms var(--t1j-ease-out),
+    box-shadow 180ms var(--t1j-ease-out);
 }
 
 body.t1j-hub main article:hover,
@@ -324,7 +345,8 @@ body.t1j-hub main button.rounded-xl.text-left:hover {
   border-color: rgba(var(--hub-accent-rgb), 0.36) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 16px 34px -22px rgba(0, 0, 0, 0.92),
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 4px 14px -4px rgba(0, 0, 0, 0.45),
     0 0 28px -16px rgba(var(--hub-accent-rgb), 0.42);
 }
 
@@ -348,7 +370,7 @@ body.t1j-hub main textarea:focus {
   box-shadow: 0 0 0 2px rgba(var(--hub-accent-rgb), 0.14);
 }
 
-/* 7. Obsidian glass modals across all hubs */
+/* 7. Obsidian glass modals & drawers across all hubs */
 body.t1j-hub [role="dialog"] > div,
 body.t1j-hub .detail-modal > div,
 body.t1j-hub [id$="-auth-modal"] > div,
@@ -357,7 +379,18 @@ body.t1j-hub #auth-modal > div {
   border-color: rgba(255, 255, 255, 0.10) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 32px 64px -20px rgba(0, 0, 0, 0.92) !important;
+    0 12px 32px -12px rgba(0, 0, 0, 0.65),
+    0 28px 60px -18px rgba(0, 0, 0, 0.85) !important;
+  transition:
+    transform 180ms var(--t1j-ease-out),
+    opacity 180ms var(--t1j-ease-out);
+}
+
+#t1j-chrome-drawer,
+#mobile-nav-drawer {
+  transition:
+    transform 180ms var(--t1j-ease-out),
+    opacity 180ms var(--t1j-ease-out);
 }
 
 /* 8. Grounded deep footer */
@@ -365,6 +398,76 @@ body.t1j-hub > footer,
 body.t1j-editorial > footer {
   background-color: #06080c !important;
   border-top-color: var(--t1j-hairline) !important;
+}
+
+/* ==========================================================================
+   TACTILE MICRO-POLISH (Pure CSS — Balanced Headings, Tactile Press, Optics)
+   ========================================================================== */
+
+/* Balanced headlines so titles never strand a single orphan word */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Snappy ease-out curve on buttons, tabs & filter pills */
+button:not(:disabled),
+.t1j-hub-cta,
+a.t1j-pill {
+  transition-timing-function: var(--t1j-ease-out);
+}
+
+/* Tactile button press (scale 0.97 on :active, 100ms) */
+button:not(:disabled):not(.rounded-2xl):not(.text-left),
+.t1j-hub-cta,
+a.t1j-pill,
+nav a[data-ga-placement] {
+  transition:
+    transform 180ms var(--t1j-ease-out),
+    background-color 180ms var(--t1j-ease-out),
+    border-color 180ms var(--t1j-ease-out),
+    color 180ms var(--t1j-ease-out),
+    box-shadow 180ms var(--t1j-ease-out);
+}
+
+button:not(:disabled):not(.rounded-2xl):not(.text-left):active,
+.t1j-hub-cta:active,
+a.t1j-pill:active,
+nav a[data-ga-placement]:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+/* Optical icon alignment inside buttons & pills */
+button svg,
+a svg,
+.t1j-pill svg,
+.t1j-hub-cta svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Optical 1px right nudge on play-triangle SVGs so they look visually centered */
+svg.t1j-icon-play,
+svg[data-icon="play"],
+[aria-label*="play" i] > svg,
+[data-icon="play"] > svg {
+  transform: translateX(1px);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .t1j-card-interactive,
+  .t1j-card-interactive:hover,
+  .t1j-pill,
+  .t1j-hub-cta,
+  button,
+  nav a[data-ga-placement],
+  #t1j-chrome-drawer,
+  #mobile-nav-drawer,
+  .t1j-modal-panel {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* Clean scrollbars */
