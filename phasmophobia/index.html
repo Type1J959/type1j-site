@@ -126,7 +126,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -170,6 +170,8 @@
       50% { border-color: rgba(251, 191, 36, 0.95); }
     }
     .hunt-active-pulse { animation: pulseBorder 1.1s infinite; }
+    .phasmo-scroll-strip { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+    .phasmo-scroll-strip::-webkit-scrollbar { display: none; }
   </style>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
@@ -243,84 +245,104 @@
   </aside>
 
 
-  <!-- COMPACT SECOND-MONITOR STICKY HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur-md">
+  <!-- NON-STICKY HUB INTRO & UTILITY BAR -->
+  <header class="border-b border-slate-800/80 bg-obsidian/95">
     <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5">
-        <a href="https://www.type1j.com/" class="flex items-center gap-2 group">
-          <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-500/25 to-cyan-500/20 border border-emerald-500/50 flex items-center justify-center text-base shadow">👻</div>
-          <div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="https://www.type1j.com/" class="flex items-center gap-2 group min-w-0">
+          <div class="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-emerald-500/25 to-cyan-500/20 border border-emerald-500/50 flex items-center justify-center text-base shadow">👻</div>
+          <div class="min-w-0">
             <div class="font-display text-xs sm:text-sm font-black tracking-wide text-white leading-none group-hover:text-emerald-300 transition">
               PHASMOPHOBIA <span class="text-emerald-400">HUB</span>
             </div>
-            <div class="text-[10px] text-slate-400 mt-0.5">Type 1 J &bull; 27 Ghosts &bull; Patch V0.21.1.0 &bull; Second-Monitor Companion</div>
+            <div class="text-[10px] text-slate-400 mt-0.5 truncate">Type 1 J &bull; 27 Ghosts &bull; Patch V0.21.1.0 &bull; Second-Monitor Companion</div>
           </div>
         </a>
       </div>
 
-      <!-- Primary Section Tabs -->
-      <nav class="flex flex-wrap items-center gap-1 bg-slatepanel border border-slate-800 rounded-xl p-1" aria-label="Phasmophobia sections">
-        <button type="button" data-tab="journal" class="phasmo-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-emerald-500 text-obsidian shadow transition">👻 Ghost Hunt</button>
-        <button type="button" data-tab="items" class="phasmo-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🛠️ Items &amp; Cursed</button>
-        <button type="button" data-tab="maps" class="phasmo-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🗺️ Maps</button>
-        <button type="button" data-tab="lore" class="phasmo-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">📜 Lore &amp; Secrets</button>
-      </nav>
-
-      <!-- Right Controls: Patch Notes + Quick Reset + Audio Toggle + Auth + Home -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" id="open-patch-notes-btn" class="inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition cursor-pointer" title="View Phasmophobia Patch V0.21.1.0 (Winter's Jest) notes">
+      <!-- Right Controls: Patch Notes + Audio Toggle + Auth -->
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button type="button" id="open-patch-notes-btn" class="inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition cursor-pointer whitespace-nowrap shrink-0" title="View Phasmophobia Patch V0.21.1.0 (Winter's Jest) notes">
           <span>❄️ V0.21.1.0</span>
         </button>
-        <button type="button" id="reset-contract-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/45 px-2.5 py-1.5 text-xs font-bold text-amber-300 transition cursor-pointer" title="Reset evidence, crossed-off ghosts, timers, BPM & scratchpad for a new contract">
-          <span>↺ New Contract</span>
-        </button>
-        <button type="button" id="toggle-audio-btn" class="inline-flex items-center gap-1 rounded-lg bg-slatepanel hover:bg-slatecard border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition cursor-pointer" title="Toggle soft timer audio chimes">
+        <button type="button" id="toggle-audio-btn" class="inline-flex items-center gap-1 rounded-lg bg-slatepanel hover:bg-slatecard border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition cursor-pointer whitespace-nowrap shrink-0" title="Toggle soft timer audio chimes">
           <span id="audio-icon">🔇</span>
           <span class="hidden sm:inline" id="audio-label">Chimes Off</span>
         </button>
-        <div id="phasmo-auth-wrap" class="flex items-center gap-1.5">
-          <button type="button" id="phasmo-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+        <div id="phasmo-auth-wrap" class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="phasmo-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition cursor-pointer whitespace-nowrap shrink-0">
             <span>👤 Log In</span>
           </button>
-          <div id="phasmo-auth-user-pill" class="hidden items-center gap-1.5 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs">
+          <div id="phasmo-auth-user-pill" class="hidden items-center gap-1.5 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs whitespace-nowrap shrink-0">
             <span class="text-emerald-300 font-semibold">👤 <span id="phasmo-auth-username-label"></span></span>
-            <button type="button" id="phasmo-sync-btn" class="rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200 transition">☁️ Sync</button>
-            <button type="button" id="phasmo-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-rose-300 transition">Out</button>
+            <button type="button" id="phasmo-sync-btn" class="rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200 transition whitespace-nowrap">☁️ Sync</button>
+            <button type="button" id="phasmo-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-rose-300 transition whitespace-nowrap">Out</button>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-4 space-y-4">
+  <!-- SLIM 1-ROW STICKY TAB NAV + QUICK NEW CONTRACT RESET -->
+  <nav id="phasmo-sticky-nav" aria-label="Phasmophobia sections" class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur-md">
+    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+      <div class="relative flex-1 min-w-0">
+        <div id="phasmo-nav-scroll" class="flex items-center gap-1 overflow-x-auto phasmo-scroll-strip pr-7 md:pr-0">
+          <button type="button" data-tab="journal" class="phasmo-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold bg-emerald-500 text-obsidian shadow transition">👻 Ghost Hunt</button>
+          <button type="button" data-tab="items" class="phasmo-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🛠️ Items &amp; Cursed</button>
+          <button type="button" data-tab="maps" class="phasmo-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🗺️ Maps</button>
+          <button type="button" data-tab="lore" class="phasmo-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">📜 Lore &amp; Secrets</button>
+        </div>
+        <div id="phasmo-nav-fade" class="md:hidden pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-obsidian via-obsidian/85 to-transparent transition-opacity duration-200" aria-hidden="true"></div>
+      </div>
+      <button type="button" id="reset-contract-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/45 px-2.5 py-1.5 text-xs font-bold text-amber-300 transition cursor-pointer whitespace-nowrap shrink-0 touch-manipulation" title="Reset evidence, crossed-off ghosts, timers, BPM & scratchpad for a new contract">
+        <span>↺</span><span class="hidden sm:inline">New Contract</span><span class="sm:hidden">Reset</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-3.5 sm:py-4 space-y-3.5 sm:space-y-4">
 
     <!-- =================================================================== -->
     <!-- TAB 1: GHOST HUNT (TOP COMMAND STRIP + CLEAN CLICKABLE GHOST GRID)  -->
     <!-- =================================================================== -->
-    <section id="tab-journal" class="space-y-4">
+    <section id="tab-journal" class="space-y-3.5 sm:space-y-4">
 
-      <!-- COMPACT INVESTIGATOR PROFILE BAR (PRESTIGE, LEVEL & APOCALYPSE ON MAIN PAGE) -->
-      <div class="rounded-2xl bg-slatepanel/90 border border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">🪪 Investigator Profile</span>
-          <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1">
-            <span class="text-slate-400 font-semibold">Prestige:</span>
-            <input id="career-prestige" type="number" min="0" max="20" value="0" class="w-11 rounded bg-slatepanel border border-slate-700 px-1 py-0.5 text-center font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
-            <span class="text-slate-400 font-semibold ml-1">Lvl:</span>
-            <input id="career-level" type="number" min="1" max="9999" value="1" class="w-14 rounded bg-slatepanel border border-slate-700 px-1 py-0.5 text-center font-mono font-bold text-cyan-300 focus:border-cyan-400 focus:outline-none" />
-          </div>
-          <div class="flex items-center gap-2.5 rounded-lg bg-obsidian border border-amber-500/30 px-2.5 py-1">
-            <span class="text-[10px] font-bold uppercase text-amber-400">Apocalypse:</span>
-            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200"><input id="apoc-bronze" type="checkbox" class="accent-amber-600" /> 🥉 6x</label>
-            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200"><input id="apoc-silver" type="checkbox" class="accent-slate-300" /> 🥈 10x</label>
-            <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200"><input id="apoc-gold" type="checkbox" class="accent-amber-400" /> 🥇 15x</label>
-          </div>
+      <!-- COMPACT INVESTIGATOR PROFILE BAR (Collapsible on <640px, Always Open on sm+) -->
+      <div class="rounded-2xl bg-slatepanel/90 border border-slate-800 px-3 sm:px-4 py-2 sm:py-2.5 space-y-2 text-xs">
+        <div class="flex sm:hidden items-center justify-between gap-2">
+          <button type="button" id="profile-toggle-btn" aria-expanded="false" aria-controls="profile-panel" class="flex-1 flex items-center justify-between gap-2 rounded-xl bg-obsidian border border-slate-800 px-3 py-1.5 text-left">
+            <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">🪪 Profile</span>
+            <span class="flex items-center gap-1.5 text-[11px] text-slate-300">
+              <span id="profile-mobile-summary" class="font-mono text-emerald-300">P0 &middot; Lvl 1 &middot; 0/14</span>
+              <span id="profile-caret" class="text-slate-400 transition-transform">▾</span>
+            </span>
+          </button>
+          <button type="button" id="toggle-scratchpad-mobile-btn" class="rounded-xl bg-obsidian hover:bg-slatecard border border-slate-700 px-2.5 py-1.5 text-[11px] font-bold text-slate-200 transition whitespace-nowrap shrink-0">📝 Notes</button>
         </div>
-        <div class="flex items-center gap-2 text-[11px] text-slate-400">
-          <span id="career-map-summary" class="font-mono text-emerald-300 font-semibold">0 / 14 Maps Cleared</span>
-          <span>&bull;</span>
-          <button type="button" id="toggle-scratchpad-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-slate-700 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition">📝 Contract Notes</button>
+
+        <div id="profile-panel" class="hidden sm:flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span class="hidden sm:inline font-display text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">🪪 Investigator Profile</span>
+            <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1">
+              <span class="text-slate-400 font-semibold">Prestige:</span>
+              <input id="career-prestige" type="number" min="0" max="20" value="0" class="w-11 rounded bg-slatepanel border border-slate-700 px-1 py-0.5 text-center font-mono font-bold text-amber-300 focus:border-amber-400 focus:outline-none" />
+              <span class="text-slate-400 font-semibold ml-1">Lvl:</span>
+              <input id="career-level" type="number" min="1" max="9999" value="1" class="w-14 rounded bg-slatepanel border border-slate-700 px-1 py-0.5 text-center font-mono font-bold text-cyan-300 focus:border-cyan-400 focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-2.5 rounded-lg bg-obsidian border border-amber-500/30 px-2.5 py-1">
+              <span class="text-[10px] font-bold uppercase text-amber-400">Apocalypse:</span>
+              <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200"><input id="apoc-bronze" type="checkbox" class="accent-amber-600" /> 🥉 6x</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200"><input id="apoc-silver" type="checkbox" class="accent-slate-300" /> 🥈 10x</label>
+              <label class="inline-flex items-center gap-1 cursor-pointer text-slate-200"><input id="apoc-gold" type="checkbox" class="accent-amber-400" /> 🥇 15x</label>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <span id="career-map-summary" class="font-mono text-emerald-300 font-semibold">0 / 14 Maps Cleared</span>
+            <span class="hidden sm:inline">&bull;</span>
+            <button type="button" id="toggle-scratchpad-btn" class="hidden sm:inline-block rounded-lg bg-obsidian hover:bg-slatecard border border-slate-700 px-2.5 py-1 text-[11px] font-bold text-slate-200 transition">📝 Contract Notes</button>
+          </div>
         </div>
       </div>
 
@@ -354,14 +376,14 @@
                 <h1 class="font-display text-xs font-extrabold uppercase tracking-wider text-emerald-400">Evidence Filter</h1>
                 <p class="text-[11px] text-slate-400">1st click = <span class="text-emerald-300 font-semibold">✓ Found</span> &bull; 2nd = <span class="text-rose-400 font-semibold">✕ Ruled Out</span></p>
               </div>
-              <div class="flex items-center gap-1.5">
-                <div class="grid grid-cols-4 gap-0.5 rounded-lg bg-obsidian p-0.5 border border-slate-800 text-[10px] font-bold">
-                  <button type="button" data-evmode="3" class="ev-mode-btn rounded px-2 py-1 bg-emerald-500 text-obsidian transition">3 Ev</button>
-                  <button type="button" data-evmode="2" class="ev-mode-btn rounded px-2 py-1 text-slate-400 hover:text-white transition" title="Nightmare">2 Ev</button>
-                  <button type="button" data-evmode="1" class="ev-mode-btn rounded px-2 py-1 text-slate-400 hover:text-white transition" title="Insanity">1 Ev</button>
-                  <button type="button" data-evmode="0" class="ev-mode-btn rounded px-2 py-1 text-slate-400 hover:text-white transition" title="0 Evidence">0 Ev</button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="inline-flex items-center gap-0.5 rounded-lg bg-obsidian p-0.5 border border-slate-800 text-[10px] font-bold">
+                  <button type="button" data-evmode="3" class="ev-mode-btn whitespace-nowrap rounded px-2 py-1 bg-emerald-500 text-obsidian transition touch-manipulation">3 Ev</button>
+                  <button type="button" data-evmode="2" class="ev-mode-btn whitespace-nowrap rounded px-2 py-1 text-slate-400 hover:text-white transition touch-manipulation" title="Nightmare">2 Ev</button>
+                  <button type="button" data-evmode="1" class="ev-mode-btn whitespace-nowrap rounded px-2 py-1 text-slate-400 hover:text-white transition touch-manipulation" title="Insanity">1 Ev</button>
+                  <button type="button" data-evmode="0" class="ev-mode-btn whitespace-nowrap rounded px-2 py-1 text-slate-400 hover:text-white transition touch-manipulation" title="0 Evidence">0 Ev</button>
                 </div>
-                <button type="button" id="clear-evidence-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-slate-700 px-2 py-1 text-[10px] font-bold text-slate-300 transition">Clear</button>
+                <button type="button" id="clear-evidence-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-slate-700 px-2 py-1 text-[10px] font-bold text-slate-300 transition whitespace-nowrap touch-manipulation">Clear</button>
               </div>
             </div>
 
@@ -389,8 +411,8 @@
               <div class="absolute top-0 bottom-0 w-0.5 bg-amber-300/80" style="left:50%"></div>
             </div>
             <div class="flex gap-1.5">
-              <button type="button" id="smudge-start-btn" class="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 py-1 text-[11px] font-bold text-white transition">▶ Start Smudge</button>
-              <button type="button" id="smudge-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition">Reset</button>
+              <button type="button" id="smudge-start-btn" class="flex-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 py-1 text-[11px] font-bold text-white transition touch-manipulation">▶ Start Smudge</button>
+              <button type="button" id="smudge-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-300 transition touch-manipulation">Reset</button>
             </div>
           </div>
 
@@ -411,9 +433,9 @@
                 <label class="inline-flex items-center gap-0.5 text-amber-300 cursor-pointer shrink-0"><input id="hunt-cursed-cb" type="checkbox" class="accent-amber-500" />+20s</label>
               </div>
               <div class="flex gap-1">
-                <button type="button" id="hunt-start-btn" class="flex-1 rounded-lg bg-rose-600 hover:bg-rose-500 py-1 text-[10px] font-bold text-white transition">Start</button>
-                <button type="button" id="hunt-cooldown-btn" class="rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/50 px-2 py-1 text-[10px] font-bold text-purple-200 transition">25s</button>
-                <button type="button" id="hunt-reset-btn" class="rounded-lg bg-slatecard border border-slate-700 px-1.5 py-1 text-[10px] text-slate-300 transition">↺</button>
+                <button type="button" id="hunt-start-btn" class="flex-1 rounded-lg bg-rose-600 hover:bg-rose-500 py-1 text-[10px] font-bold text-white transition touch-manipulation">Start</button>
+                <button type="button" id="hunt-cooldown-btn" class="rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/50 px-2 py-1 text-[10px] font-bold text-purple-200 transition touch-manipulation">25s</button>
+                <button type="button" id="hunt-reset-btn" class="rounded-lg bg-slatecard border border-slate-700 px-1.5 py-1 text-[10px] text-slate-300 transition touch-manipulation">↺</button>
               </div>
             </div>
 
@@ -422,8 +444,8 @@
               <div id="onryo-count-badge" class="font-mono text-lg font-black text-white">0 / 3</div>
               <div id="onryo-note" class="text-[9px] text-slate-400 leading-tight">Flames out</div>
               <div class="flex gap-1 pt-1">
-                <button type="button" id="onryo-plus-btn" class="flex-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/50 py-1 text-[11px] font-bold text-amber-200 transition">+1</button>
-                <button type="button" id="onryo-reset-btn" class="rounded-lg bg-slatecard border border-slate-700 px-1.5 py-1 text-[10px] text-slate-400 transition">↺</button>
+                <button type="button" id="onryo-plus-btn" class="flex-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/50 py-1 text-[11px] font-bold text-amber-200 transition touch-manipulation">+1</button>
+                <button type="button" id="onryo-reset-btn" class="rounded-lg bg-slatecard border border-slate-700 px-1.5 py-1 text-[10px] text-slate-400 transition touch-manipulation">↺</button>
               </div>
             </div>
           </div>
@@ -443,7 +465,7 @@
           </div>
 
           <div class="grid grid-cols-12 gap-1.5 items-center">
-            <button type="button" id="bpm-tap-btn" class="col-span-7 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 active:scale-[0.98] py-2.5 px-2 text-xs font-black text-white shadow transition select-none">
+            <button type="button" id="bpm-tap-btn" class="col-span-7 rounded-xl bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 active:scale-[0.98] py-2.5 px-2 text-xs font-black text-white shadow transition select-none touch-manipulation">
               👟 TAP STEP
             </button>
             <div class="col-span-5 rounded-xl bg-obsidian border border-slate-800 py-1.5 px-1 text-center">
@@ -463,12 +485,12 @@
               <span id="metro-playing-lbl" class="text-cyan-400 font-mono"></span>
             </div>
             <div class="grid grid-cols-3 gap-1 text-[10px] font-bold">
-              <button type="button" data-refspeed="1.0" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-sky-300">1.0</button>
-              <button type="button" data-refspeed="1.45" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-cyan-300">1.45</button>
-              <button type="button" data-refspeed="1.7" class="metro-ref-btn rounded bg-obsidian hover:bg-emerald-500/15 border border-emerald-500/40 py-1 text-emerald-300">1.7 Std</button>
-              <button type="button" data-refspeed="1.96" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-amber-300">1.96</button>
-              <button type="button" data-refspeed="2.5" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-orange-300">2.5</button>
-              <button type="button" data-refspeed="3.0" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-rose-300">3.0</button>
+              <button type="button" data-refspeed="1.0" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-sky-300 touch-manipulation">1.0</button>
+              <button type="button" data-refspeed="1.45" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-cyan-300 touch-manipulation">1.45</button>
+              <button type="button" data-refspeed="1.7" class="metro-ref-btn rounded bg-obsidian hover:bg-emerald-500/15 border border-emerald-500/40 py-1 text-emerald-300 touch-manipulation">1.7 Std</button>
+              <button type="button" data-refspeed="1.96" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-amber-300 touch-manipulation">1.96</button>
+              <button type="button" data-refspeed="2.5" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-orange-300 touch-manipulation">2.5</button>
+              <button type="button" data-refspeed="3.0" class="metro-ref-btn rounded bg-obsidian hover:bg-slatecard border border-slate-800 py-1 text-rose-300 touch-manipulation">3.0</button>
             </div>
           </div>
         </div>
@@ -481,7 +503,7 @@
           <span class="text-[11px] text-slate-400 hidden md:inline">&bull; Click any ghost for full tells &amp; 0-Evidence guide</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5 flex-1 justify-end">
+        <div class="flex flex-wrap items-center gap-1.5 w-full lg:w-auto lg:flex-1 lg:justify-end">
           <input id="ghost-search-input" type="text" placeholder="Search ghost or tell (salt, breaker, blink...)" class="w-full sm:w-56 rounded-xl bg-obsidian border border-slate-700 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
           <div class="flex flex-wrap items-center gap-1 text-[11px] font-bold">
             <button type="button" data-speedf="all" class="speed-f-btn rounded-lg px-2 py-1 bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 transition">All Speeds</button>
@@ -503,6 +525,7 @@
             <input id="hide-crossed-cb" type="checkbox" class="accent-emerald-500" />
             <span>Hide Crossed</span>
           </label>
+          <button type="button" id="ghost-filter-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2 py-1 text-[11px] font-semibold text-slate-200 transition whitespace-nowrap" title="Reset search, speed, sanity & sort filters (keeps Evidence & Timers)">Reset Filters</button>
         </div>
       </div>
 
@@ -530,6 +553,7 @@
               <button type="button" data-itemcat="Protection" class="item-cat-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Protection</button>
               <button type="button" data-itemcat="Detection & Media" class="item-cat-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Detection &amp; Media</button>
               <button type="button" data-itemcat="Utility" class="item-cat-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300">Utility</button>
+              <button type="button" id="item-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-slate-200 transition whitespace-nowrap">Reset</button>
             </div>
           </div>
         </div>
@@ -758,6 +782,7 @@
             <button type="button" data-mapsize="Large" class="map-size-btn rounded-lg px-2.5 py-1.5 bg-obsidian border border-slate-700 text-slate-300 hover:text-white">Large (2)</button>
           </div>
           <input id="map-search-input" type="text" placeholder="Search map or secret..." class="rounded-xl bg-obsidian border border-slate-700 px-3 py-1.5 text-xs text-slate-100 focus:border-emerald-500 focus:outline-none w-full sm:w-52" />
+          <button type="button" id="map-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition whitespace-nowrap">Reset</button>
         </div>
       </div>
 
@@ -877,7 +902,7 @@
   <!-- =================================================================== -->
 
   <!-- 1. GHOST DETAIL POP-OUT MODAL -->
-  <div id="ghost-detail-modal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+  <div id="ghost-detail-modal" class="detail-modal fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
     <div class="w-full max-w-2xl rounded-2xl bg-slatepanel border border-emerald-500/40 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
       <div id="ghost-modal-body" class="overflow-y-auto flex-1"></div>
       <div id="ghost-modal-footer" class="p-3.5 border-t border-slate-800 bg-obsidian/90 flex flex-wrap items-center justify-between gap-2"></div>
@@ -885,7 +910,7 @@
   </div>
 
   <!-- 2. ITEM / CURSED DETAIL POP-OUT MODAL -->
-  <div id="item-detail-modal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+  <div id="item-detail-modal" class="detail-modal fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
     <div class="w-full max-w-xl rounded-2xl bg-slatepanel border border-cyan-500/40 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div id="item-modal-body" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
       <div class="px-5 py-3 border-t border-slate-800 bg-obsidian/90 flex justify-end">
@@ -895,7 +920,7 @@
   </div>
 
   <!-- 3. MAP DETAIL POP-OUT MODAL -->
-  <div id="map-detail-modal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+  <div id="map-detail-modal" class="detail-modal fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
     <div class="w-full max-w-xl rounded-2xl bg-slatepanel border border-emerald-500/40 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
       <div id="map-modal-body" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
       <div class="px-5 py-3 border-t border-slate-800 bg-obsidian/90 flex justify-end">
@@ -979,7 +1004,7 @@
           <span>&bull;</span>
           <a href="https://www.type1j.com/bg3builds/" class="text-amber-400 hover:underline">BG3 Builds</a>
           <span>&bull;</span>
-          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld 1.0</a>
+          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld v1.1</a>
           <span>&bull;</span>
           <a href="https://www.type1j.com/deadbydaylight/" class="text-rose-400 hover:underline">Dead by Daylight</a>
           <span>&bull;</span>
@@ -1223,7 +1248,7 @@
           cls = 'bg-obsidian/40 border-slate-800/70 text-slate-600';
         }
         return `
-          <button type="button" data-evid="${ev.id}" class="ev-toggle-btn rounded-xl border px-2.5 py-2 text-xs font-bold flex items-center justify-between gap-1.5 transition ${cls}">
+          <button type="button" data-evid="${ev.id}" class="ev-toggle-btn rounded-xl border px-2.5 py-2 text-xs font-bold flex items-center justify-between gap-1.5 transition touch-manipulation ${cls}">
             <span class="flex items-center gap-1.5 truncate"><span>${ev.icon}</span><span class="truncate">${ev.short}</span></span>
             ${badge}
           </button>`;
@@ -1445,6 +1470,7 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      phasmoLockDetailScroll(true);
     }
 
     function openItemModal(itemId) {
@@ -1473,6 +1499,7 @@
       const modal = document.getElementById('item-detail-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      phasmoLockDetailScroll(true);
     }
 
     function openCursedModal(cid) {
@@ -1505,6 +1532,7 @@
       const modal = document.getElementById('item-detail-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      phasmoLockDetailScroll(true);
     }
 
     function openMapModal(mid) {
@@ -1553,6 +1581,35 @@
       const modal = document.getElementById('map-detail-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      phasmoLockDetailScroll(true);
+    }
+
+    const PHASMO_VALID_TABS = new Set(['journal', 'items', 'maps', 'lore']);
+
+    function phasmoIsElVisible(el) {
+      if (!el || el.classList.contains('hidden') || el.style.display === 'none') return false;
+      try { return window.getComputedStyle(el).display !== 'none'; } catch (e) { return true; }
+    }
+
+    function phasmoLockDetailScroll(locked) {
+      if (window.__t1jScrollLock) window.__t1jScrollLock.set('phasmo-detail', !!locked);
+    }
+
+    function updatePhasmoNavFade() {
+      const scroller = document.getElementById('phasmo-nav-scroll');
+      const fade = document.getElementById('phasmo-nav-fade');
+      if (!scroller || !fade) return;
+      const canScrollRight = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 8;
+      fade.style.opacity = canScrollRight ? '1' : '0';
+    }
+
+    function scrollActivePhasmoNavIntoView() {
+      if (window.innerWidth >= 768) return;
+      const activeBtn = document.querySelector(`.phasmo-tab-btn[data-tab="${state.activeTab}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+      setTimeout(updatePhasmoNavFade, 160);
     }
 
     function closeAllDetailModals() {
@@ -1561,6 +1618,7 @@
         m.classList.remove('flex');
       });
       state.openGhostModalId = null;
+      phasmoLockDetailScroll(false);
     }
 
     // =========================================================================
@@ -1614,12 +1672,13 @@
 
     function updateCareerMapSummary() {
       const el = document.getElementById('career-map-summary');
-      if (!el) return;
       const cleared = MAPS.filter(m => {
         const p = state.career.maps && state.career.maps[m.id];
         return p && (p.nightmare || p.insanity || p.zeroEv);
       }).length;
-      el.textContent = `${cleared} / ${MAPS.length} Maps Cleared`;
+      if (el) el.textContent = `${cleared} / ${MAPS.length} Maps Cleared`;
+      const mob = document.getElementById('profile-mobile-summary');
+      if (mob) mob.textContent = `P${state.career.prestige || 0} · Lvl ${state.career.level || 1} · ${cleared}/${MAPS.length}`;
     }
 
     function setMapProgress(mid, tier, checked) {
@@ -1964,20 +2023,35 @@
     }
 
     // =========================================================================
-    // TAB SWITCHING & CONTRACT RESET
+    // TAB SWITCHING, URL HASH ROUTING & CONTRACT RESET
     // =========================================================================
-    function switchTab(tabId) {
-      state.activeTab = tabId;
+    function parsePhasmoHashRoute(hashStr) {
+      const raw = String(hashStr || '').trim().replace(/^#/, '').toLowerCase();
+      if (!raw) return null;
+      return PHASMO_VALID_TABS.has(raw) ? raw : 'journal';
+    }
+
+    function switchTab(tabId, options = {}) {
+      const validTab = PHASMO_VALID_TABS.has(tabId) ? tabId : 'journal';
+      state.activeTab = validTab;
       ['journal', 'items', 'maps', 'lore'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
-        if (sec) sec.classList.toggle('hidden', t !== tabId);
+        if (sec) sec.classList.toggle('hidden', t !== validTab);
       });
       document.querySelectorAll('.phasmo-tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabId;
+        const active = btn.dataset.tab === validTab;
         btn.className = active
-          ? 'phasmo-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-emerald-500 text-obsidian shadow transition'
-          : 'phasmo-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition';
+          ? 'phasmo-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold bg-emerald-500 text-obsidian shadow transition'
+          : 'phasmo-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition';
       });
+      if (!options.skipHash) {
+        const nextHash = '#' + validTab;
+        if (window.location.hash !== nextHash) {
+          try { history.replaceState(null, '', nextHash); } catch (e) {}
+        }
+      }
+      scrollActivePhasmoNavIntoView();
+      updatePhasmoNavFade();
     }
 
     function resetContract() {
@@ -2033,6 +2107,33 @@
     document.getElementById('toggle-scratchpad-btn').addEventListener('click', () => {
       document.getElementById('contract-scratchpad-drawer').classList.toggle('hidden');
     });
+    const mobNotesBtn = document.getElementById('toggle-scratchpad-mobile-btn');
+    if (mobNotesBtn) {
+      mobNotesBtn.addEventListener('click', () => {
+        document.getElementById('contract-scratchpad-drawer').classList.toggle('hidden');
+      });
+    }
+    const profileToggleBtn = document.getElementById('profile-toggle-btn');
+    const profilePanel = document.getElementById('profile-panel');
+    const profileCaret = document.getElementById('profile-caret');
+    if (profileToggleBtn && profilePanel) {
+      profileToggleBtn.addEventListener('click', () => {
+        const opening = profilePanel.classList.contains('hidden');
+        profilePanel.classList.toggle('hidden', !opening);
+        profilePanel.classList.toggle('flex', opening);
+        profileToggleBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        if (profileCaret) profileCaret.style.transform = opening ? 'rotate(180deg)' : '';
+      });
+    }
+    const phasmoNavScroller = document.getElementById('phasmo-nav-scroll');
+    if (phasmoNavScroller) {
+      phasmoNavScroller.addEventListener('scroll', updatePhasmoNavFade, { passive: true });
+    }
+    window.addEventListener('resize', updatePhasmoNavFade);
+    window.addEventListener('hashchange', () => {
+      const target = parsePhasmoHashRoute(window.location.hash);
+      if (target) switchTab(target, { skipHash: true });
+    });
 
     document.getElementById('toggle-audio-btn').addEventListener('click', () => {
       state.audioEnabled = !state.audioEnabled;
@@ -2047,8 +2148,8 @@
         document.querySelectorAll('.ev-mode-btn').forEach(b => {
           const active = parseInt(b.dataset.evmode, 10) === state.evMode;
           b.className = active
-            ? 'ev-mode-btn rounded px-2 py-1 bg-emerald-500 text-obsidian transition'
-            : 'ev-mode-btn rounded px-2 py-1 text-slate-400 hover:text-white transition';
+            ? 'ev-mode-btn whitespace-nowrap rounded px-2 py-1 bg-emerald-500 text-obsidian transition touch-manipulation'
+            : 'ev-mode-btn whitespace-nowrap rounded px-2 py-1 text-slate-400 hover:text-white transition touch-manipulation';
         });
         renderEvidenceButtons();
         renderGhostCards();
@@ -2109,14 +2210,18 @@
       renderGhostCards();
     });
 
-    // Close modals (buttons, backdrop click, Escape key)
+    // Close modals (buttons, backdrop click, topmost Escape coordinated with site_chrome.js)
     document.addEventListener('click', (e) => {
       if (e.target.closest('.close-detail-modal-btn') || e.target.classList.contains('detail-modal')) {
         closeAllDetailModals();
       }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllDetailModals();
+      if (e.key !== 'Escape') return;
+      if (phasmoIsElVisible(document.getElementById('t1j-chrome-drawer')) || phasmoIsElVisible(document.getElementById('phasmo-auth-modal'))) {
+        return;
+      }
+      closeAllDetailModals();
     });
 
     // Search, Speed, Sanity, Sort, Hide Crossed
@@ -2144,6 +2249,18 @@
     });
     document.getElementById('hide-crossed-cb').addEventListener('change', (e) => {
       state.hideCrossed = e.target.checked;
+      renderGhostCards();
+    });
+    document.getElementById('ghost-filter-reset-btn').addEventListener('click', () => {
+      state.searchQuery = '';
+      state.speedFilter = 'all';
+      state.sanityFilter = 'all';
+      state.sortBy = 'alpha';
+      state.hideCrossed = false;
+      document.getElementById('ghost-search-input').value = '';
+      document.getElementById('ghost-sort-select').value = 'alpha';
+      document.getElementById('hide-crossed-cb').checked = false;
+      updateFilterPillStyles();
       renderGhostCards();
     });
 
@@ -2220,6 +2337,18 @@
       state.itemSearch = e.target.value;
       renderEquipment();
     });
+    document.getElementById('item-reset-btn').addEventListener('click', () => {
+      state.itemSearch = '';
+      state.itemCategory = 'All';
+      document.getElementById('item-search-input').value = '';
+      document.querySelectorAll('.item-cat-btn').forEach(b => {
+        const active = b.dataset.itemcat === 'All';
+        b.className = active
+          ? 'item-cat-btn rounded-lg px-2.5 py-1 bg-emerald-500 text-obsidian'
+          : 'item-cat-btn rounded-lg px-2.5 py-1 bg-obsidian border border-slate-700 text-slate-300';
+      });
+      renderEquipment();
+    });
 
     // Maps click-to-open pop-out modal & checkbox progress
     document.getElementById('maps-grid').addEventListener('click', (e) => {
@@ -2248,6 +2377,18 @@
       state.mapSearch = e.target.value;
       renderMaps();
     });
+    document.getElementById('map-reset-btn').addEventListener('click', () => {
+      state.mapSearch = '';
+      state.mapSizeFilter = 'All';
+      document.getElementById('map-search-input').value = '';
+      document.querySelectorAll('.map-size-btn').forEach(b => {
+        const active = b.dataset.mapsize === 'All';
+        b.className = active
+          ? 'map-size-btn rounded-lg px-2.5 py-1.5 bg-emerald-500 text-obsidian'
+          : 'map-size-btn rounded-lg px-2.5 py-1.5 bg-obsidian border border-slate-700 text-slate-300 hover:text-white';
+      });
+      renderMaps();
+    });
 
     // Prestige / Level / Apocalypse persistence (Main Page)
     ['career-prestige', 'career-level', 'apoc-bronze', 'apoc-silver', 'apoc-gold'].forEach(id => {
@@ -2259,6 +2400,7 @@
         state.career.apocBronze = document.getElementById('apoc-bronze').checked;
         state.career.apocSilver = document.getElementById('apoc-silver').checked;
         state.career.apocGold = document.getElementById('apoc-gold').checked;
+        updateCareerMapSummary();
         pushCloudCareer(true);
       });
     });
@@ -2402,6 +2544,7 @@
       const modal = document.getElementById('item-detail-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      phasmoLockDetailScroll(true);
     }
 
     document.getElementById('open-patch-notes-btn').addEventListener('click', openPatchNotesModal);
@@ -2410,6 +2553,8 @@
     // INIT
     // =========================================================================
     loadCareerLocal();
+    const initialPhasmoTab = parsePhasmoHashRoute(window.location.hash);
+    switchTab(initialPhasmoTab || 'journal', { skipHash: !initialPhasmoTab });
     renderEvidenceButtons();
     renderGhostCards();
     renderEquipment();
