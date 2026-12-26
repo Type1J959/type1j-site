@@ -217,6 +217,8 @@
     ::-webkit-scrollbar-track { background: #080a0f; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .dbd-scroll-strip { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+    .dbd-scroll-strip::-webkit-scrollbar { display: none; }
   </style>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
@@ -290,84 +292,89 @@
   </aside>
 
 
-  <!-- STICKY TOP HEADER -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur">
-    <div class="mx-auto max-w-7xl px-3 sm:px-5 py-3 flex flex-col gap-2.5">
-      <!-- App Title + Site-Wide Account Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-3">
-          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-rose-600/30 to-amber-500/20 border border-rose-500/50 flex items-center justify-center font-horror text-lg font-extrabold text-rose-400 shadow">
-            DBD
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="font-display text-sm sm:text-lg font-black tracking-wide text-white">DEAD BY DAYLIGHT BUILD PLANNER &amp; HUB</h1>
-              <span class="rounded-md bg-rose-500/20 border border-rose-500/40 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">100 Roster &bull; 327 Perks</span>
-            </div>
-            <p class="text-[11px] text-slate-400 hidden sm:block">Killers &amp; Survivors &bull; Shared Perks &amp; Lore &bull; Realms &amp; Maps &bull; NightLight Meta &bull; Synergies &amp; Custom Loadout Planner</p>
-          </div>
+  <!-- NON-STICKY HUB INTRO & ACCOUNT BAR -->
+  <header class="border-b border-slate-800/80 bg-obsidian/95">
+    <div class="mx-auto max-w-7xl px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-xl bg-gradient-to-br from-rose-600/30 to-amber-500/20 border border-rose-500/50 flex items-center justify-center font-horror text-base sm:text-lg font-extrabold text-rose-400 shadow">
+          DBD
         </div>
-
-        <!-- Site-Wide Account Controls + Stream Archive -->
-        <div class="flex flex-wrap items-center gap-2">
-          <a href="https://youtube.com/playlist?list=PLTBsJOLpAvkjpDwViJELhlJganeMo7-ry&amp;si=BSCaZIedCT11_iD0" target="_blank" rel="noopener noreferrer" data-ga-playlist="deadbydaylight" data-ga-placement="header" class="inline-flex items-center gap-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1.5 text-[11px] font-bold text-red-200 transition" title="Watch Type 1 J Dead by Daylight Live Stream Archives on YouTube">
-            <span>▶ Stream Archive</span>
-          </a>
-          <span id="dbd-sync-pill" class="hidden sm:inline-block rounded-lg bg-slatepanel border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">Ready</span>
-          <button type="button" id="dbd-save-btn" class="hidden items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 text-xs font-bold text-obsidian transition shadow">
-            <span>💾 Save Progress</span>
-          </button>
-          <button type="button" id="dbd-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition">
-            <span>👤 Log In</span>
-          </button>
-          <div id="dbd-auth-user-pill" class="hidden items-center gap-2 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs">
-            <span class="text-emerald-300 font-semibold">👤 <span id="dbd-auth-username-label"></span></span>
-            <button type="button" id="dbd-auth-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:text-rose-300 transition">Log Out</button>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h1 class="font-display text-sm sm:text-lg font-black tracking-wide text-white leading-tight">DEAD BY DAYLIGHT BUILD PLANNER &amp; HUB</h1>
+            <span class="rounded-md bg-rose-500/20 border border-rose-500/40 px-1.5 py-0.5 text-[10px] font-bold text-rose-300 whitespace-nowrap">100 Roster &bull; 327 Perks</span>
           </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Killers &amp; Survivors &bull; Shared Perks &amp; Lore &bull; Realms &amp; Maps &bull; NightLight Meta &bull; Synergies &amp; Custom Loadout Planner</p>
         </div>
       </div>
 
-      <!-- 7 Top-Level Navigation Tabs -->
-      <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5" aria-label="Dead by Daylight Sections">
-        <button type="button" data-section="killers" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🔪 Killers</span>
-          <span id="nav-count-killers" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+      <!-- Site-Wide Account Controls + Stream Archive -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="https://youtube.com/playlist?list=PLTBsJOLpAvkjpDwViJELhlJganeMo7-ry&amp;si=BSCaZIedCT11_iD0" target="_blank" rel="noopener noreferrer" data-ga-playlist="deadbydaylight" data-ga-placement="header" class="inline-flex items-center gap-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1.5 text-[11px] font-bold text-red-200 transition whitespace-nowrap shrink-0" title="Watch Type 1 J Dead by Daylight Live Stream Archives on YouTube">
+          <span>▶ Stream Archive</span>
+        </a>
+        <span id="dbd-sync-pill" class="hidden rounded-lg bg-slatepanel border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400 whitespace-nowrap shrink-0">Synced ✓</span>
+        <button type="button" id="dbd-save-btn" class="hidden items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 text-xs font-bold text-obsidian transition shadow whitespace-nowrap shrink-0">
+          <span>💾 Save Progress</span>
         </button>
-        <button type="button" data-section="survivors" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🔦 Survivors</span>
-          <span id="nav-count-survivors" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        <button type="button" id="dbd-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition whitespace-nowrap shrink-0">
+          <span>👤 Log In</span>
         </button>
-        <button type="button" data-section="perks" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🧩 Perks</span>
-          <span id="nav-count-perks" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
-        </button>
-        <button type="button" data-section="maps" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🗺️ Maps</span>
-          <span id="nav-count-maps" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
-        </button>
-        <button type="button" data-section="meta" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">📊 NightLight</span>
-          <span class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">LIVE</span>
-        </button>
-        <button type="button" data-section="synergies" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">⚡ Synergies</span>
-          <span id="nav-count-synergies" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
-        </button>
-        <button type="button" data-section="builder" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition col-span-2 sm:col-span-1">
-          <span class="font-display text-[11px] font-bold truncate">🛠️ Loadouts</span>
-          <span id="nav-count-builds" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
-        </button>
-      </nav>
+        <div id="dbd-auth-user-pill" class="hidden items-center gap-2 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs whitespace-nowrap shrink-0">
+          <span class="text-emerald-300 font-semibold">👤 <span id="dbd-auth-username-label"></span></span>
+          <button type="button" id="dbd-auth-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:text-rose-300 transition whitespace-nowrap">Log Out</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl w-full flex-1 px-3 sm:px-5 py-5 space-y-5">
-    <!-- Guest Banner -->
-    <div id="dbd-guest-banner" class="rounded-xl bg-amber-500/10 border border-amber-500/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="text-slate-200">
-        <strong class="text-amber-300">Guest Mode:</strong> Browse all 45 Killers, 55 Survivors, 327 Perks, 59 Maps, NightLight Meta, and Synergies freely. Log in to track Owned &amp; Level 0–100 Prestige, unlock warnings, &amp; save custom 4-perk Loadouts across devices.
+  <!-- SLIM 1-ROW STICKY SECTION TAB STRIP -->
+  <nav id="dbd-sticky-nav" aria-label="Dead by Daylight Sections" class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur">
+    <div class="relative mx-auto max-w-7xl px-3 sm:px-5">
+      <div id="dbd-nav-scroll" class="py-1.5 flex lg:grid lg:grid-cols-7 items-center gap-1.5 overflow-x-auto dbd-scroll-strip pr-7 lg:pr-0">
+        <button type="button" data-section="killers" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🔪 Killers</span>
+          <span id="nav-count-killers" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-section="survivors" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🔦 Survivors</span>
+          <span id="nav-count-survivors" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-section="perks" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🧩 Perks</span>
+          <span id="nav-count-perks" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-section="maps" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🗺️ Maps</span>
+          <span id="nav-count-maps" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-section="meta" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">📊 NightLight</span>
+          <span class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold text-rose-300">LIVE</span>
+        </button>
+        <button type="button" data-section="synergies" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">⚡ Synergies</span>
+          <span id="nav-count-synergies" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" data-section="builder" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🛠️ Loadouts</span>
+          <span id="nav-count-builds" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
+        </button>
       </div>
-      <button type="button" id="dbd-banner-login-btn" class="rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1 font-bold text-obsidian transition shrink-0">Log In / Create Account</button>
+      <div id="dbd-nav-fade" class="lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-obsidian via-obsidian/85 to-transparent transition-opacity duration-200" aria-hidden="true"></div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-7xl w-full flex-1 px-3 sm:px-5 py-4 sm:py-5 space-y-4 sm:space-y-5">
+    <!-- Guest Banner -->
+    <div id="dbd-guest-banner" class="rounded-xl bg-amber-500/10 border border-amber-500/35 px-3.5 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
+      <div class="text-slate-200 leading-snug">
+        <strong class="text-amber-300">Guest Mode:</strong> Browse all 45 Killers, 55 Survivors, 327 Perks &amp; Meta freely. Log in to track 0–100 Prestige &amp; save loadouts.
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="dbd-banner-login-btn" class="rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1 text-xs font-bold text-obsidian transition whitespace-nowrap">Log In / Sign Up</button>
+        <button type="button" id="dbd-banner-dismiss-btn" class="rounded-lg p-1 text-slate-400 hover:text-white hover:bg-slate-800/80 transition leading-none" aria-label="Dismiss guest notice" title="Dismiss for this session">✕</button>
+      </div>
     </div>
 
     <!-- ================= 1. KILLERS SECTION ================= -->
@@ -471,7 +478,7 @@
           </div>
           <span id="maps-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs text-slate-400">59 shown</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           <input id="map-search" type="text" placeholder="Search map name, realm, or lore..." class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none" />
           <select id="map-realm-filter" class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none">
             <option value="">All 22 Realms</option>
@@ -481,6 +488,7 @@
             <option value="indoor">Indoor Maps Only</option>
             <option value="outdoor">Outdoor Maps Only</option>
           </select>
+          <button type="button" id="map-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition">Reset Filters</button>
         </div>
       </div>
       <div id="maps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -505,7 +513,7 @@
         <div>
           <div class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Community Match Statistics</div>
           <h2 class="font-display text-base sm:text-lg font-bold text-white">📊 NightLight.gg Pick Rates &amp; Meta Builds</h2>
-          <p id="nl-meta-source-note" class="text-xs text-slate-400 mt-0.5">Synced daily via backend cache &amp; T1J_DbdMeta.</p>
+          <p id="nl-meta-source-note" class="text-xs text-slate-400 mt-0.5">Community pick &amp; kill rates from NightLight.gg.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <a href="https://nightlight.gg/killers/viewer" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-300 transition">NightLight Killers &nearr;</a>
@@ -558,7 +566,7 @@
           </div>
           <span id="syn-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs text-slate-400">24 combos</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
           <input id="syn-search" type="text" placeholder="Search synergy, perk, playstyle..." class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none" />
           <select id="syn-role-filter" class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none">
             <option value="">All Roles (Survivor + Killer)</option>
@@ -568,6 +576,7 @@
           <select id="syn-style-filter" class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-xs text-slate-100 focus:border-amber-400 focus:outline-none">
             <option value="">All Playstyles</option>
           </select>
+          <button type="button" id="syn-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition">Reset Filters</button>
         </div>
       </div>
       <div id="synergies-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -682,7 +691,7 @@
   </main>
 
   <!-- DETAIL POP-OUT MODAL (Character / Perk / Map) -->
-  <div id="dbd-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6">
+  <div id="dbd-detail-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6">
     <div class="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-slatepanel border border-slate-700 shadow-2xl flex flex-col">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-3">
         <div class="min-w-0">
@@ -697,7 +706,7 @@
   </div>
 
   <!-- PERK PICKER MODAL (for Build Planner) -->
-  <div id="perk-picker-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6">
+  <div id="perk-picker-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6">
     <div class="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-slatepanel border border-slate-700 shadow-2xl flex flex-col">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
         <div>
@@ -714,7 +723,7 @@
   </div>
 
   <!-- ADMIN NIGHTLIGHT META UPDATE MODAL -->
-  <div id="admin-meta-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6">
+  <div id="admin-meta-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6">
     <div class="w-full max-w-xl max-h-[90vh] rounded-2xl bg-slatepanel border border-slate-700 shadow-2xl flex flex-col">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div>
@@ -833,7 +842,7 @@
           <span>&bull;</span>
           <a href="https://www.type1j.com/bg3builds/" class="text-amber-400 hover:underline">BG3 Builds</a>
           <span>&bull;</span>
-          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld 1.0</a>
+          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld v1.1</a>
           <span>&bull;</span>
           <a href="https://www.type1j.com/satisfactory/" class="text-orange-400 hover:underline">Satisfactory 1.0</a>
           <span>&bull;</span>
@@ -1045,24 +1054,76 @@
       autoSaveTimer = setTimeout(() => pushDbdProgress(true), 700);
     }
 
+    const DBD_GUEST_DISMISS_KEY = 'dbd_guest_banner_dismissed';
+    const DBD_VALID_SECTIONS = new Set(['killers', 'survivors', 'perks', 'maps', 'meta', 'synergies', 'builder']);
+    const dbdOpenModalStack = [];
+
+    function dbdIsElVisible(el) {
+      if (!el || el.classList.contains('hidden') || el.style.display === 'none') return false;
+      try { return window.getComputedStyle(el).display !== 'none'; } catch (e) { return true; }
+    }
+
+    function dbdModalOnOpen(id) {
+      const idx = dbdOpenModalStack.indexOf(id);
+      if (idx !== -1) dbdOpenModalStack.splice(idx, 1);
+      dbdOpenModalStack.push(id);
+      if (window.__t1jScrollLock) window.__t1jScrollLock.set('dbd-' + id, true);
+    }
+
+    function dbdModalOnClose(id) {
+      const idx = dbdOpenModalStack.indexOf(id);
+      if (idx !== -1) dbdOpenModalStack.splice(idx, 1);
+      if (window.__t1jScrollLock) window.__t1jScrollLock.set('dbd-' + id, false);
+    }
+
+    function updateDbdNavFade() {
+      const scroller = document.getElementById('dbd-nav-scroll');
+      const fade = document.getElementById('dbd-nav-fade');
+      if (!scroller || !fade) return;
+      const canScrollRight = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 8;
+      fade.style.opacity = canScrollRight ? '1' : '0';
+    }
+
+    function scrollActiveDbdNavIntoView() {
+      if (window.innerWidth >= 1024) return;
+      const activeBtn = document.querySelector(`.nav-sec-btn[data-section="${state.activeSection}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+      setTimeout(updateDbdNavFade, 160);
+    }
+
+    function hasActiveRosterTracking() {
+      return isLoggedIn() || Object.keys(state.dbdData.roster || {}).length > 0;
+    }
+
     function renderAuthUI() {
       const openBtn = document.getElementById('dbd-auth-open-btn');
       const userPill = document.getElementById('dbd-auth-user-pill');
       const saveBtn = document.getElementById('dbd-save-btn');
+      const syncPill = document.getElementById('dbd-sync-pill');
       const nameLbl = document.getElementById('dbd-auth-username-label');
       const banner = document.getElementById('dbd-guest-banner');
+      let bannerDismissed = false;
+      try { bannerDismissed = sessionStorage.getItem(DBD_GUEST_DISMISS_KEY) === '1'; } catch (e) {}
       if (isLoggedIn()) {
         openBtn.classList.add('hidden');
         userPill.classList.remove('hidden'); userPill.classList.add('flex');
         saveBtn.classList.remove('hidden'); saveBtn.classList.add('inline-flex');
+        if (syncPill) {
+          syncPill.className = 'hidden sm:inline-block rounded-lg bg-slatepanel border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400 whitespace-nowrap shrink-0';
+        }
         nameLbl.textContent = state.currentUser.username;
         banner.classList.add('hidden');
       } else {
         openBtn.classList.remove('hidden');
         userPill.classList.add('hidden'); userPill.classList.remove('flex');
         saveBtn.classList.add('hidden'); saveBtn.classList.remove('inline-flex');
+        if (syncPill) {
+          syncPill.className = 'hidden';
+        }
         nameLbl.textContent = '';
-        banner.classList.remove('hidden');
+        banner.classList.toggle('hidden', bannerDismissed);
       }
     }
 
@@ -1204,6 +1265,7 @@
     }
 
     function buildAccessNoticeHtml(perkIds, selectedCharId = '') {
+      if (!hasActiveRosterTracking()) return '';
       const access = evaluateBuildAccess(perkIds, selectedCharId);
       if (!perkIds || !perkIds.filter(Boolean).length) return '';
       if (access.allUnlocked) {
@@ -1247,7 +1309,7 @@
     function perkChipHtml(perkId, compact = false, showLock = false, selectedCharId = '') {
       const p = PERKS_MAP.get(perkId);
       if (!p) return '';
-      const locked = showLock && !evaluatePerkAccess(perkId, selectedCharId).unlocked;
+      const locked = showLock && hasActiveRosterTracking() && !evaluatePerkAccess(perkId, selectedCharId).unlocked;
       return `
         <span class="inline-flex items-center gap-1.5 rounded-lg bg-obsidian border ${locked ? 'border-amber-500/50 text-amber-200' : 'border-slate-800 text-slate-200'} px-2 py-1 text-[10px]">
           ${perkImgHtml(p, compact ? 'h-4 w-4' : 'h-5 w-5')}
@@ -1257,22 +1319,37 @@
     }
 
     // =========================================================================
-    // 4. SECTION SWITCHING
+    // 4. SECTION SWITCHING & URL HASH ROUTING
     // =========================================================================
-    function switchSection(sec) {
-      state.activeSection = sec;
+    function parseDbdHashRoute(hashStr) {
+      const raw = String(hashStr || '').trim().replace(/^#/, '').toLowerCase();
+      if (!raw) return null;
+      return DBD_VALID_SECTIONS.has(raw) ? raw : 'killers';
+    }
+
+    function switchSection(sec, options = {}) {
+      const validSec = DBD_VALID_SECTIONS.has(sec) ? sec : 'killers';
+      state.activeSection = validSec;
       ['killers', 'survivors', 'perks', 'maps', 'meta', 'synergies', 'builder'].forEach(s => {
         const el = document.getElementById('sec-' + s);
-        if (el) el.classList.toggle('hidden', s !== sec);
+        if (el) el.classList.toggle('hidden', s !== validSec);
       });
       document.querySelectorAll('.nav-sec-btn').forEach(btn => {
-        const active = btn.dataset.section === sec;
-        btn.className = 'nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition ' + (
+        const active = btn.dataset.section === validSec;
+        btn.className = 'nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition ' + (
           active
             ? 'bg-rose-600/20 border-rose-500/60 text-rose-200 shadow'
             : 'bg-slatepanel/80 border-slate-800 text-slate-300 hover:bg-slatecard hover:border-slate-700'
-        ) + (btn.dataset.section === 'builder' ? ' col-span-2 sm:col-span-1' : '');
+        );
       });
+      if (!options.skipHash) {
+        const nextHash = '#' + validSec;
+        if (window.location.hash !== nextHash) {
+          try { history.replaceState(null, '', nextHash); } catch (e) {}
+        }
+      }
+      scrollActiveDbdNavIntoView();
+      updateDbdNavFade();
     }
 
     // =========================================================================
@@ -1390,10 +1467,19 @@
     // =========================================================================
     // 6. RENDER PERKS & MAPS
     // =========================================================================
-    function initFilterDropdowns() {
+    function populatePerkOwnerDropdown(role = '') {
       const ownerSel = document.getElementById('perk-owner-filter');
-      const owners = [...new Set(PERKS_DB.map(p => p.ownerName))].sort();
-      ownerSel.innerHTML = '<option value="">All Characters + General</option>' + owners.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+      if (!ownerSel) return;
+      const prev = ownerSel.value;
+      const scoped = role ? PERKS_DB.filter(p => p.role === role) : PERKS_DB;
+      const owners = [...new Set(scoped.map(p => p.ownerName))].sort();
+      const allLabel = role === 'killer' ? 'All Killers + General' : role === 'survivor' ? 'All Survivors + General' : 'All Characters + General';
+      ownerSel.innerHTML = `<option value="">${allLabel}</option>` + owners.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+      ownerSel.value = (prev && owners.includes(prev)) ? prev : '';
+    }
+
+    function initFilterDropdowns() {
+      populatePerkOwnerDropdown('');
 
       const realmSel = document.getElementById('map-realm-filter');
       const realms = [...new Set(MAPS_DB.map(m => m.realm))].sort();
@@ -1491,7 +1577,7 @@
         return;
       }
       const endTs = state.shrine.end ? new Date(state.shrine.end * 1000).toLocaleDateString() : '';
-      badge.textContent = endTs ? `Live Shrine &bull; Resets ${endTs}` : 'Live Shrine ✓';
+      badge.textContent = endTs ? `Live Shrine • Resets ${endTs}` : 'Live Shrine ✓';
       grid.innerHTML = state.shrine.perks.map(sp => {
         const p = PERKS_MAP.get(sp.id);
         const name = p ? p.name : sp.id;
@@ -1514,7 +1600,8 @@
 
     function renderNightLightMeta() {
       const m = state.meta || DEFAULT_META;
-      document.getElementById('nl-meta-source-note').textContent = `${m.source || 'NightLight.gg Stats'} • Last updated: ${m.updatedAt || 'Today'}`;
+      const cleanSource = String(m.source || 'NightLight.gg Community Stats').replace(/\s*\([^)]*Admin Refresh[^)]*\)/i, '');
+      document.getElementById('nl-meta-source-note').textContent = `${cleanSource} • Last updated: ${m.updatedAt || 'Today'}`;
 
       // Killer pick/kill leaderboard
       const killersList = [...(m.topKillers || [])].sort((a, b) =>
@@ -1673,7 +1760,8 @@
             </button>
           `;
         }
-        const acc = evaluatePerkAccess(p.id, state.builder.characterId);
+        const trackingActive = hasActiveRosterTracking();
+        const acc = trackingActive ? evaluatePerkAccess(p.id, state.builder.characterId) : { unlocked: true };
         return `
           <div class="rounded-xl bg-obsidian border ${acc.unlocked ? 'border-purple-500/45' : 'border-amber-500/60'} p-3 flex items-start justify-between gap-2">
             <button type="button" data-slot-idx="${idx}" class="slot-pick-btn flex items-start gap-2.5 text-left min-w-0 flex-1">
@@ -1695,7 +1783,7 @@
       const warnBox = document.getElementById('builder-access-warning');
       const activePerks = state.builder.perks.filter(Boolean);
       const bAccess = evaluateBuildAccess(activePerks, state.builder.characterId);
-      if (activePerks.length || state.builder.characterId) {
+      if (hasActiveRosterTracking() && (activePerks.length || state.builder.characterId)) {
         if (bAccess.allUnlocked) {
           warnBox.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-3 text-xs font-semibold text-emerald-300';
           warnBox.innerHTML = '✓ All equipped perks &amp; character selection are unlocked in your roster!';
@@ -1792,17 +1880,20 @@
       document.getElementById('detail-footer').innerHTML = footerHtml || '<button type="button" id="detail-close-foot" class="ml-auto rounded-lg bg-slatecard border border-slate-700 px-3 py-1.5 text-xs text-slate-200">Close</button>';
       const m = document.getElementById('dbd-detail-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      dbdModalOnOpen('dbd-detail-modal');
     }
     function closeDetailModal() {
       const m = document.getElementById('dbd-detail-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      dbdModalOnClose('dbd-detail-modal');
     }
 
     function renderRecBuildPerksGrid(perkIds, charId) {
+      const trackingActive = hasActiveRosterTracking();
       return (perkIds || []).map(pid => {
         const p = PERKS_MAP.get(pid);
         if (!p) return '';
-        const acc = evaluatePerkAccess(pid, charId);
+        const acc = trackingActive ? evaluatePerkAccess(pid, charId) : { unlocked: true };
         return `
           <div data-perk-id="${escapeHtml(p.id)}" class="perk-card cursor-pointer rounded-xl bg-obsidian/90 border ${acc.unlocked ? 'border-slate-800 hover:border-amber-400/60' : 'border-amber-500/45 hover:border-amber-400'} p-2 flex items-center gap-2.5 transition">
             <div class="h-9 w-9 shrink-0 rounded-lg perk-diamond flex items-center justify-center p-1">
@@ -1986,19 +2077,22 @@
       renderPerkPickerList();
       const m = document.getElementById('perk-picker-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      dbdModalOnOpen('perk-picker-modal');
       document.getElementById('picker-search').focus();
     }
     function closePerkPicker() {
       const m = document.getElementById('perk-picker-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      dbdModalOnClose('perk-picker-modal');
     }
     function renderPerkPickerList() {
       const q = (document.getElementById('picker-search').value || '').trim().toLowerCase();
       const equippedElsewhere = new Set(state.builder.perks.filter((pid, idx) => pid && idx !== state.pickerSlotIdx));
       const list = PERKS_DB.filter(p => p.role === state.builder.role && (!q || `${p.name} ${p.ownerName} ${p.desc}`.toLowerCase().includes(q)));
+      const trackingActive = hasActiveRosterTracking();
       document.getElementById('picker-list').innerHTML = list.map(p => {
         const disabled = equippedElsewhere.has(p.id);
-        const acc = evaluatePerkAccess(p.id, state.builder.characterId);
+        const acc = trackingActive ? evaluatePerkAccess(p.id, state.builder.characterId) : { unlocked: true };
         return `
           <button type="button" data-pick-perk="${escapeHtml(p.id)}" ${disabled ? 'disabled' : ''} class="pick-perk-row w-full text-left rounded-xl bg-obsidian ${disabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slatecard hover:border-amber-400/60'} border ${acc.unlocked ? 'border-slate-800' : 'border-amber-500/35'} p-2.5 flex items-start gap-3 transition">
             <div class="h-10 w-10 shrink-0 rounded-lg perk-diamond flex items-center justify-center p-1">
@@ -2009,7 +2103,7 @@
                 <span class="font-display text-xs font-bold text-white">${escapeHtml(p.name)}</span>
                 <div class="flex items-center gap-1.5">
                   <span class="text-[10px] text-slate-400">${disabled ? 'Already Equipped' : escapeHtml(p.ownerName)}</span>
-                  ${!disabled ? (acc.unlocked
+                  ${!disabled && trackingActive ? (acc.unlocked
                     ? '<span class="rounded bg-emerald-500/15 border border-emerald-500/35 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300">✓ Ready</span>'
                     : `<span class="rounded bg-amber-500/15 border border-amber-500/45 px-1.5 py-0.2 text-[9px] font-bold text-amber-300">🔒 ${acc.ownerOwned ? 'Need P1+' : 'Locked'}</span>`) : ''}
                 </div>
@@ -2094,18 +2188,45 @@
       renderSurvivors();
     });
 
-    ['perk-search', 'perk-role-filter', 'perk-owner-filter'].forEach(id =>
-      document.getElementById(id).addEventListener(id.includes('search') ? 'input' : 'change', renderPerks));
+    document.getElementById('perk-search').addEventListener('input', renderPerks);
+    document.getElementById('perk-role-filter').addEventListener('change', e => {
+      populatePerkOwnerDropdown(e.target.value);
+      renderPerks();
+    });
+    document.getElementById('perk-owner-filter').addEventListener('change', renderPerks);
     document.getElementById('perk-reset-btn').addEventListener('click', () => {
-      ['perk-search', 'perk-role-filter', 'perk-owner-filter'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('perk-search').value = '';
+      document.getElementById('perk-role-filter').value = '';
+      populatePerkOwnerDropdown('');
+      document.getElementById('perk-owner-filter').value = '';
       renderPerks();
     });
 
     ['map-search', 'map-realm-filter', 'map-env-filter'].forEach(id =>
       document.getElementById(id).addEventListener(id.includes('search') ? 'input' : 'change', renderMaps));
+    document.getElementById('map-reset-btn').addEventListener('click', () => {
+      ['map-search', 'map-realm-filter', 'map-env-filter'].forEach(id => document.getElementById(id).value = '');
+      renderMaps();
+    });
 
     ['syn-search', 'syn-role-filter', 'syn-style-filter'].forEach(id =>
       document.getElementById(id).addEventListener(id.includes('search') ? 'input' : 'change', renderSynergies));
+    document.getElementById('syn-reset-btn').addEventListener('click', () => {
+      ['syn-search', 'syn-role-filter', 'syn-style-filter'].forEach(id => document.getElementById(id).value = '');
+      renderSynergies();
+    });
+
+    const dbdNavScroller = document.getElementById('dbd-nav-scroll');
+    if (dbdNavScroller) {
+      dbdNavScroller.addEventListener('scroll', updateDbdNavFade, { passive: true });
+    }
+    window.addEventListener('resize', updateDbdNavFade);
+
+    document.getElementById('dbd-banner-dismiss-btn').addEventListener('click', () => {
+      try { sessionStorage.setItem(DBD_GUEST_DISMISS_KEY, '1'); } catch (e) {}
+      const banner = document.getElementById('dbd-guest-banner');
+      if (banner) banner.classList.add('hidden');
+    });
 
     document.getElementById('nl-sort-pick').addEventListener('click', () => {
       state.nlSortBy = 'pick';
@@ -2227,6 +2348,12 @@
 
     document.getElementById('close-picker-modal').addEventListener('click', closePerkPicker);
     document.getElementById('picker-search').addEventListener('input', renderPerkPickerList);
+    document.getElementById('dbd-detail-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeDetailModal();
+    });
+    document.getElementById('perk-picker-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closePerkPicker();
+    });
 
     // Builder controls
     document.getElementById('b-role-survivor').addEventListener('click', () => {
@@ -2334,13 +2461,49 @@
       document.getElementById('admin-meta-pw').value = '';
       document.getElementById('admin-meta-json').value = JSON.stringify(state.meta, null, 2);
       const m = document.getElementById('admin-meta-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      dbdModalOnOpen('admin-meta-modal');
     }
     function closeAdminMetaModal() {
       const m = document.getElementById('admin-meta-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      dbdModalOnClose('admin-meta-modal');
     }
     document.getElementById('open-admin-meta-btn').addEventListener('click', openAdminMetaModal);
     document.getElementById('close-admin-meta-modal').addEventListener('click', closeAdminMetaModal);
     document.getElementById('cancel-admin-meta-btn').addEventListener('click', closeAdminMetaModal);
+    document.getElementById('admin-meta-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeAdminMetaModal();
+    });
+
+    // Topmost Escape handler coordinated with site_chrome.js (drawer & #dbd-auth-modal take priority)
+    const DBD_MODAL_CLOSERS = {
+      'dbd-detail-modal': closeDetailModal,
+      'perk-picker-modal': closePerkPicker,
+      'admin-meta-modal': closeAdminMetaModal
+    };
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (dbdIsElVisible(document.getElementById('t1j-chrome-drawer')) || dbdIsElVisible(document.getElementById('dbd-auth-modal'))) {
+        return;
+      }
+      for (let i = dbdOpenModalStack.length - 1; i >= 0; i--) {
+        const mId = dbdOpenModalStack[i];
+        if (dbdIsElVisible(document.getElementById(mId)) && DBD_MODAL_CLOSERS[mId]) {
+          DBD_MODAL_CLOSERS[mId]();
+          return;
+        }
+      }
+      for (const mId of Object.keys(DBD_MODAL_CLOSERS)) {
+        if (dbdIsElVisible(document.getElementById(mId))) {
+          DBD_MODAL_CLOSERS[mId]();
+          return;
+        }
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const target = parseDbdHashRoute(window.location.hash);
+      if (target) switchSection(target, { skipHash: true });
+    });
     document.getElementById('save-admin-meta-btn').addEventListener('click', async () => {
       const pw = document.getElementById('admin-meta-pw').value;
       const errEl = document.getElementById('admin-meta-err');
@@ -2415,7 +2578,8 @@
     }
 
     initFilterDropdowns();
-    switchSection('killers');
+    const initialSection = parseDbdHashRoute(window.location.hash);
+    switchSection(initialSection || 'killers', { skipHash: !initialSection });
     renderAll();
     initSiteAuth();
     fetchDbdLiveMeta();
