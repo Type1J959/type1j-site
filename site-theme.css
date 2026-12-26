@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --t1j-bg: #07090e;
   --t1j-surface-1: #0f131c;
   --t1j-surface-1-glass: rgba(15, 19, 28, 0.82);
@@ -18,9 +19,10 @@
   --t1j-specular: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   --t1j-specular-subtle: inset 0 1px 0 rgba(255, 255, 255, 0.055);
 
-  --t1j-text-primary: #f3f6fc;
-  --t1j-text-secondary: #9aa6bc;
-  --t1j-text-muted: #647189;
+  --t1j-text-heading: #f8fafc;
+  --t1j-text-primary: #e2e8f0;
+  --t1j-text-secondary: #cbd5e1;
+  --t1j-text-muted: #94a3b8;
 
   --t1j-accent-cyan: #22d3ee;
   --t1j-accent-amber: #f59e0b;
@@ -62,6 +64,10 @@ body.t1j-editorial {
   background-image: none !important;
   color: var(--t1j-text-primary);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Dual-Layer Slow-Flowing Muted-Neon Aurora (GPU Transform-Only, 60fps) */
@@ -122,12 +128,13 @@ body.t1j-editorial::after {
 }
 
 .font-wordmark {
-  font-family: 'Orbitron', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Orbitron', 'Plus Jakarta Sans', system-ui, sans-serif !important;
 }
 
 .font-heading {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 /* Frosted obsidian sticky header */
@@ -269,19 +276,173 @@ body.t1j-editorial::after {
    all 8 interactive hubs without altering any core layout, logic, or sprites.
    ========================================================================== */
 
-/* 1. Crisp Plus Jakarta Sans UI headings inside main (keep display font in header/wordmarks) */
-body.t1j-hub main h1,
-body.t1j-hub main h2,
-body.t1j-hub main h3,
-body.t1j-hub main h4,
-body.t1j-hub main .font-display,
-body.t1j-editorial main h1,
-body.t1j-editorial main h2,
-body.t1j-editorial main h3,
-body.t1j-editorial main h4,
-body.t1j-editorial main .font-display {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  letter-spacing: -0.02em;
+/* 1. Site-Wide Typography & Dark-Mode Luminance Contrast
+   Keep Orbitron ONLY on the main TYPE 1 J brand wordmark (#t1j-top-bar / .font-wordmark).
+   Override blocky Orbitron/.font-display across all .t1j-hub & .t1j-editorial pages with
+   clean geometric Plus Jakarta Sans headings and crisp Inter body text. */
+body.t1j-hub .font-display,
+body.t1j-hub h1,
+body.t1j-hub h2,
+body.t1j-hub h3,
+body.t1j-hub h4,
+body.t1j-editorial .font-display,
+body.t1j-editorial h1,
+body.t1j-editorial h2,
+body.t1j-editorial h3,
+body.t1j-editorial h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+}
+
+/* Crisp near-white headings by default (preserve semantic color accents on badges, icons, active tabs & highlighted numbers) */
+body.t1j-hub h1,
+body.t1j-hub h2,
+body.t1j-hub h3,
+body.t1j-editorial h1,
+body.t1j-editorial h2,
+body.t1j-editorial h3 {
+  color: var(--t1j-text-heading) !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+}
+
+/* Hub titles in header & intro bars: crisp 1.5rem desktop scale (compact clamp on mobile) */
+body.t1j-hub > header h1,
+body.t1j-hub > header .min-w-0 > .font-display,
+body.t1j-hub #pal-hub-intro h1 {
+  font-size: clamp(1.0625rem, 1.8vw, 1.5rem) !important;
+  font-weight: 700 !important;
+  color: var(--t1j-text-heading) !important;
+}
+
+/* Main section headers (h1, h2): readable 1.125rem–1.25rem scale, no shouting uppercase blocks */
+body.t1j-hub main h1 {
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem) !important;
+}
+
+body.t1j-hub main h2 {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem) !important;
+}
+
+body.t1j-hub main h3 {
+  font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+}
+
+/* Clean Inter body readability & brighter dark-mode contrast hierarchy
+   Primary #e2e8f0, Secondary #cbd5e1, Muted metadata floor #94a3b8 */
+body.t1j-hub main p,
+body.t1j-editorial main p,
+body.t1j-obsidian main p {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+body.t1j-hub .text-stone-200:not(:hover),
+body.t1j-hub .text-zinc-200:not(:hover) {
+  color: #e2e8f0 !important;
+}
+
+body.t1j-hub .text-stone-300:not(:hover),
+body.t1j-hub .text-zinc-300:not(:hover) {
+  color: #cbd5e1 !important;
+}
+
+/* Lift paragraph/description subtitles from dim 400 to readable secondary #cbd5e1 */
+body.t1j-hub main p.text-slate-400,
+body.t1j-hub main p.text-stone-400,
+body.t1j-hub main p.text-zinc-400,
+body.t1j-editorial main p.text-slate-400,
+body.t1j-obsidian main p.text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+/* Enforce #94a3b8 contrast floor on muted metadata (kill muddy dark-gray 500/600 & muddy stone-400 while preserving :hover states) */
+body.t1j-hub .text-stone-400:not(:hover),
+body.t1j-hub .text-zinc-400:not(:hover),
+body.t1j-hub .text-stone-500:not(:hover),
+body.t1j-hub .text-slate-500:not(:hover),
+body.t1j-hub .text-zinc-500:not(:hover),
+body.t1j-hub .text-stone-600:not(:hover),
+body.t1j-hub .text-slate-600:not(:hover),
+body.t1j-editorial .text-slate-500:not(:hover),
+body.t1j-obsidian .text-slate-500:not(:hover) {
+  color: #94a3b8 !important;
+}
+
+/* Tabular numerals for stats, timers, BPM readouts, formulas, counters & numeric inputs */
+.font-mono,
+input[type="number"],
+time,
+table td,
+table th,
+[id*="timer"],
+[id*="bpm"],
+[id*="count"],
+[id*="counter"],
+[id*="gs-out"],
+[id*="summary"],
+[id*="badge"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* De-harsh default white checkboxes: dark obsidian surface + subtle border + crisp --hub-accent fill */
+body.t1j-hub input[type="checkbox"]:not(.sr-only),
+body.t1j-obsidian input[type="checkbox"]:not(.sr-only),
+body.t1j-editorial input[type="checkbox"]:not(.sr-only) {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  min-width: 1rem;
+  min-height: 1rem;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 0.28rem;
+  background-color: rgba(11, 14, 21, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  accent-color: var(--hub-accent);
+  transition:
+    background-color 150ms var(--t1j-ease-out),
+    border-color 150ms var(--t1j-ease-out),
+    box-shadow 150ms var(--t1j-ease-out),
+    transform 100ms var(--t1j-ease-out);
+}
+
+body.t1j-hub input[type="checkbox"]:not(.sr-only):hover,
+body.t1j-obsidian input[type="checkbox"]:not(.sr-only):hover,
+body.t1j-editorial input[type="checkbox"]:not(.sr-only):hover {
+  border-color: rgba(var(--hub-accent-rgb), 0.70);
+  background-color: rgba(var(--hub-accent-rgb), 0.12);
+}
+
+body.t1j-hub input[type="checkbox"]:not(.sr-only):checked,
+body.t1j-obsidian input[type="checkbox"]:not(.sr-only):checked,
+body.t1j-editorial input[type="checkbox"]:not(.sr-only):checked {
+  background-color: var(--hub-accent);
+  border-color: var(--hub-accent);
+  box-shadow: 0 0 10px -2px rgba(var(--hub-accent-rgb), 0.55);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2307090e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4l3 3 6.6-6.6'/%3E%3C/svg%3E");
+  background-size: 78% 78%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body.t1j-hub input[type="checkbox"]:not(.sr-only):focus-visible,
+body.t1j-obsidian input[type="checkbox"]:not(.sr-only):focus-visible,
+body.t1j-editorial input[type="checkbox"]:not(.sr-only):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(var(--hub-accent-rgb), 0.40);
+}
+
+body.t1j-hub input[type="checkbox"]:not(.sr-only):disabled,
+body.t1j-obsidian input[type="checkbox"]:not(.sr-only):disabled,
+body.t1j-editorial input[type="checkbox"]:not(.sr-only):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* 2. Frosted obsidian glass hub headers & slim sticky tab navs */
