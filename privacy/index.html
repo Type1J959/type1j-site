@@ -168,7 +168,7 @@
     <div class="space-y-1">
       <div class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">LEGAL &amp; TRANSPARENCY</div>
       <h1 class="text-2xl sm:text-3xl font-black text-white">Privacy Policy &amp; Affiliate Disclosure</h1>
-      <p class="text-xs text-slate-400">Last updated: 2026-12-25 &bull; Applies to <strong>https://www.type1j.com</strong> and all Type 1 J interactive gaming planners.</p>
+      <p class="text-xs text-slate-400">Last updated: 2026-12-26 &bull; Applies to <strong>https://www.type1j.com</strong> and all Type 1 J interactive gaming planners.</p>
     </div>
 
     <section class="rounded-2xl bg-[#10141f] border border-slate-800 p-5 space-y-2.5 text-sm leading-relaxed text-slate-300">
@@ -265,7 +265,49 @@
         syncChromeScrollLock();
       }
 
-      var lockedScrollY = null;
+      if (!window.__t1jScrollLock) {
+        window.__t1jScrollLock = (function () {
+          var locks = new Set();
+          var savedY = null;
+          function apply() {
+            var shouldLock = locks.size > 0;
+            if (shouldLock && savedY === null) {
+              savedY = window.scrollY || window.pageYOffset || 0;
+              document.documentElement.style.overflow = 'hidden';
+              document.body.style.overflow = 'hidden';
+              document.body.style.position = 'fixed';
+              document.body.style.top = '-' + savedY + 'px';
+              document.body.style.left = '0';
+              document.body.style.right = '0';
+              document.body.style.width = '100%';
+            } else if (!shouldLock && savedY !== null) {
+              var restoreY = savedY;
+              savedY = null;
+              document.documentElement.style.overflow = '';
+              document.body.style.overflow = '';
+              document.body.style.position = '';
+              document.body.style.top = '';
+              document.body.style.left = '';
+              document.body.style.right = '';
+              document.body.style.width = '';
+              try {
+                window.scrollTo({ top: restoreY, behavior: 'instant' });
+              } catch (e) {
+                window.scrollTo(0, restoreY);
+              }
+            }
+          }
+          return {
+            set: function (key, locked) {
+              if (locked) locks.add(key);
+              else locks.delete(key);
+              apply();
+            },
+            isLocked: function () { return locks.size > 0; }
+          };
+        })();
+      }
+
       function syncChromeScrollLock() {
         var drawerOpen = isVisible(drawer);
         var anyModalOpen = false;
@@ -275,32 +317,8 @@
             break;
           }
         }
-        var shouldLock = drawerOpen || anyModalOpen;
-        if (shouldLock && lockedScrollY === null) {
-          lockedScrollY = window.scrollY || window.pageYOffset || 0;
-          document.documentElement.style.overflow = 'hidden';
-          document.body.style.overflow = 'hidden';
-          document.body.style.position = 'fixed';
-          document.body.style.top = '-' + lockedScrollY + 'px';
-          document.body.style.left = '0';
-          document.body.style.right = '0';
-          document.body.style.width = '100%';
-        } else if (!shouldLock && lockedScrollY !== null) {
-          var restoreY = lockedScrollY;
-          lockedScrollY = null;
-          document.documentElement.style.overflow = '';
-          document.body.style.overflow = '';
-          document.body.style.position = '';
-          document.body.style.top = '';
-          document.body.style.left = '';
-          document.body.style.right = '';
-          document.body.style.width = '';
-          try {
-            window.scrollTo({ top: restoreY, behavior: 'instant' });
-          } catch (e) {
-            window.scrollTo(0, restoreY);
-          }
-        }
+        window.__t1jScrollLock.set('chrome-drawer', drawerOpen);
+        window.__t1jScrollLock.set('chrome-auth-modal', anyModalOpen);
       }
 
       function openDrawer() {

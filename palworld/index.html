@@ -109,12 +109,12 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Type 1 J Home", "item": "https://www.type1j.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Palworld 1.0 Interactive Hub", "item": "https://www.type1j.com/palworld/" }
+          { "@type": "ListItem", "position": 2, "name": "Palworld v1.1 Interactive Hub", "item": "https://www.type1j.com/palworld/" }
         ]
       },
       {
         "@type": "WebApplication",
-        "name": "Palworld 1.0 Interactive Hub & Breeding Calculator",
+        "name": "Palworld v1.1 Interactive Hub & Breeding Calculator",
         "url": "https://www.type1j.com/palworld/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Any",
@@ -132,12 +132,12 @@
             "https://x.com/Type_1_J"
           ]
         },
-        "description": "Free Palworld 1.0 companion tool featuring the complete Paldeck, exact CombiRank & unique breeding calculator, Passive Skill tiers, Tower & Raid Boss strategies, interactive Palpagos & World Tree maps, and cloud progress sync.",
+        "description": "Free Palworld v1.1 (SIDE BY SIDE) companion tool featuring all 299 Pals (including Astralym), exact CombiRank & Radiant Egg breeding calculator, 115 Passive Skills, Tower Boss companions & Extreme Boss strategies, interactive Palpagos & World Tree maps, and cloud progress sync.",
         "featureList": [
-          "Complete Palworld 1.0 Paldeck with work suitability, partner skills, ranch drops, and capture tracking",
-          "Exact CombiRank breeding calculator (Parent + Parent, Reverse Child Lookup, and Unique/Self-Only breeding rules)",
-          "Interactive Palpagos Islands and World Tree maps with Tower Bosses, Raid Bosses, NPCs, Quests, and Ancient Schematics",
-          "Rainbow, Tier 3, and combat/base Passive Skills reference and filter",
+          "Complete Palworld v1.1 Paldeck (299 Pals incl. Astralym) with work suitability, partner skills, ranch drops, and capture tracking",
+          "Exact CombiRank & Radiant Mutated Egg breeding calculator (Parent + Parent, Reverse Child Lookup, and Unique/Self-Only breeding rules)",
+          "Interactive Palpagos Islands and World Tree maps with Tower Bosses, Raid & Extreme Bosses, NPCs, Quests, and Ancient Schematics",
+          "World Tree, Rainbow, Gold, Neutral, and Red Passive Skills reference and filter (115 Passives)",
           "Free cloud sync across devices via shared Type 1 J login"
         ]
       },
@@ -146,7 +146,7 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does Palworld 1.0 breeding power (CombiRank) calculation work?",
+            "name": "How does Palworld v1.1 breeding power (CombiRank) calculation work?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Every Pal in Palworld has a hidden CombiRank breeding power value. Standard breeding calculates floor((Parent1_CombiRank + Parent2_CombiRank + 1) / 2) and selects the Pal whose CombiRank is closest to that average, while special Unique Combinations (such as Frostallion + Helzephyr = Frostallion Noct) and Self-Only Legendaries override the standard formula. This hub supports both forward parent lookup and reverse child lookup."
@@ -154,10 +154,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does this Palworld Hub include 1.0 World Tree content, Raid Bosses, and Schematics?",
+            "name": "Does this Palworld Hub include v1.1 World Tree content, Extreme Bosses, and Schematics?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The Type 1 J Palworld 1.0 Hub includes both the Palpagos Islands and World Tree interactive maps, all 9 Tower Bosses, 15 Raid and World Bosses with recommended strategies and coordinates, key NPCs/Merchants, and Ancient Ruin / Alpha Schematic drop locations."
+              "text": "Yes. The Type 1 J Palworld v1.1 Hub includes both the Palpagos Islands and World Tree interactive maps, all 9 recruitable Tower Bosses, 17 Raid, World, and Extreme Bosses with recommended strategies and coordinates, key NPCs/Merchants, 22 new Pal Skins, and Ancient Ruin / Alpha Schematic drop locations."
             }
           },
           {
@@ -231,6 +231,8 @@
     ::-webkit-scrollbar-track { background: #080a0f; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
@@ -304,113 +306,119 @@
   </aside>
 
 
-  <!-- STICKY TOP HEADER -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur">
-    <div class="mx-auto max-w-7xl px-3 sm:px-5 py-3 flex flex-col gap-2.5">
-      <!-- Top Row: Brand + Site-Wide Account Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-3">
-          <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-cyan-500/20 border border-emerald-400/50 flex items-center justify-center text-base shadow shrink-0">
-            🐾
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="font-display text-sm sm:text-lg font-black tracking-wide text-white">PALWORLD v1.1 HUB &amp; BREEDING PLANNER</h1>
-              <span class="rounded-md bg-emerald-500/20 border border-emerald-400/50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">v1.1: SIDE BY SIDE</span>
-            </div>
-            <p class="text-[11px] text-slate-400 hidden sm:block">Paldeck (incl. Astralym) &bull; 115 Passives &bull; Radiant Eggs &bull; Coralum Quarry &bull; Tower Boss Companions &bull; Extreme Bosses</p>
-          </div>
+  <!-- NON-STICKY HUB TITLE & ACTIONS BAR (Scrolls away cleanly on mobile/tablet) -->
+  <div id="pal-hub-intro" class="border-b border-slate-800/70 bg-obsidian/90">
+    <div class="mx-auto max-w-7xl px-3 sm:px-5 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-gradient-to-br from-emerald-500/25 to-cyan-500/20 border border-emerald-400/50 flex items-center justify-center text-sm sm:text-base shadow shrink-0">
+          🐾
         </div>
-
-        <!-- Site-Wide Account Controls + v1.1 Guide + Stream Archive -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="open-v11-guide-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 hover:from-emerald-500/40 hover:to-cyan-500/40 border border-emerald-400/60 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 transition shadow">
-            <span>✨ v1.1 Guide &amp; 22 Skins</span>
-          </button>
-          <a href="https://youtube.com/playlist?list=PLTBsJOLpAvkicbWkNVfp9wvadRobWsYFP&amp;si=1f44NbosHOL2qVTf" target="_blank" rel="noopener noreferrer" data-ga-playlist="palworld" data-ga-placement="header" class="inline-flex items-center gap-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1.5 text-[11px] font-bold text-red-200 transition" title="Watch Type 1 J Palworld Live Stream Archives on YouTube">
-            <span>▶ Stream Archive</span>
-          </a>
-          <span id="pal-sync-pill" class="hidden sm:inline-block rounded-lg bg-slatepanel border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">Ready</span>
-          <button type="button" id="pal-save-btn" class="hidden items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 text-xs font-bold text-obsidian transition shadow">
-            <span>💾 Save Progress</span>
-          </button>
-          <button type="button" id="pal-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition">
-            <span>👤 Log In</span>
-          </button>
-          <div id="pal-auth-user-pill" class="hidden items-center gap-2 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs">
-            <span class="text-emerald-300 font-semibold">👤 <span id="pal-auth-username-label"></span></span>
-            <button type="button" id="pal-auth-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:text-rose-300 transition">Log Out</button>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <h1 class="font-display text-xs sm:text-base lg:text-lg font-black tracking-wide text-white truncate">PALWORLD v1.1 HUB &amp; BREEDING PLANNER</h1>
+            <span class="rounded-md bg-emerald-500/20 border border-emerald-400/50 px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold text-emerald-300 shrink-0">v1.1: SIDE BY SIDE</span>
           </div>
+          <p class="text-[11px] text-slate-400 hidden md:block">Paldeck (incl. Astralym) &bull; 115 Passives &bull; Radiant Eggs &bull; Coralum Quarry &bull; Tower Boss Companions &bull; Extreme Bosses</p>
         </div>
       </div>
 
-      <!-- 8 Top-Level Navigation Tabs -->
-      <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5" aria-label="Palworld Sections">
-        <button type="button" data-section="pals" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🐾 Pals</span>
+      <!-- Site-Wide Account Controls + v1.1 Guide + Stream Archive -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" id="open-v11-guide-btn" class="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 hover:from-emerald-500/40 hover:to-cyan-500/40 border border-emerald-400/60 px-2.5 py-1.5 text-[11px] font-bold text-emerald-200 transition shadow">
+          <span>✨ <span class="hidden sm:inline">v1.1 Guide &amp; 22 Skins</span><span class="sm:hidden">v1.1 &amp; Skins</span></span>
+        </button>
+        <a href="https://youtube.com/playlist?list=PLTBsJOLpAvkicbWkNVfp9wvadRobWsYFP&amp;si=1f44NbosHOL2qVTf" target="_blank" rel="noopener noreferrer" data-ga-playlist="palworld" data-ga-placement="header" class="inline-flex items-center gap-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1.5 text-[11px] font-bold text-red-200 transition" title="Watch Type 1 J Palworld Live Stream Archives on YouTube">
+          <span>▶ <span class="hidden sm:inline">Stream Archive</span><span class="sm:hidden">VODs</span></span>
+        </a>
+        <span id="pal-sync-pill" class="hidden rounded-lg bg-slatepanel border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">Ready</span>
+        <button type="button" id="pal-save-btn" class="hidden items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-2.5 py-1.5 text-xs font-bold text-obsidian transition shadow">
+          <span>💾 Save</span>
+        </button>
+        <button type="button" id="pal-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition">
+          <span>👤 Log In</span>
+        </button>
+        <div id="pal-auth-user-pill" class="hidden items-center gap-2 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs">
+          <span class="text-emerald-300 font-semibold max-w-[96px] sm:max-w-none truncate">👤 <span id="pal-auth-username-label"></span></span>
+          <button type="button" id="pal-auth-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:text-rose-300 transition">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIM STICKY 1-ROW TAB BAR (~46px across Mobile, Tablet & Desktop) -->
+  <header id="pal-sticky-tabs" class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur">
+    <div class="relative mx-auto max-w-7xl px-3 sm:px-5 py-1.5">
+      <nav id="pal-tab-nav" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-8 lg:pr-0 lg:grid lg:grid-cols-8" aria-label="Palworld Sections">
+        <button type="button" data-section="pals" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🐾 Pals</span>
           <span id="nav-count-pals" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
-        <button type="button" data-section="passives" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">✨ Passives</span>
+        <button type="button" data-section="passives" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">✨ Passives</span>
           <span id="nav-count-passives" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
-        <button type="button" data-section="breeding" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🥚 Breeding</span>
+        <button type="button" data-section="breeding" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🥚 Breeding</span>
           <span class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">v1.1</span>
         </button>
-        <button type="button" data-section="items" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">⚔️ Gear</span>
+        <button type="button" data-section="items" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">⚔️ Gear</span>
           <span id="nav-count-items" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
-        <button type="button" data-section="schematics" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">📐 Schematics</span>
+        <button type="button" data-section="schematics" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">📐 Schematics</span>
           <span id="nav-count-schematics" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
-        <button type="button" data-section="map" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🗺️ Map</span>
+        <button type="button" data-section="map" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🗺️ Map</span>
           <span id="nav-count-map" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
-        <button type="button" data-section="quests" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">📜 Quests</span>
+        <button type="button" data-section="quests" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">📜 Quests</span>
           <span id="nav-count-quests" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
-        <button type="button" data-section="bosses" class="nav-sec-btn flex items-center justify-between rounded-xl border px-2.5 py-2 text-left transition">
-          <span class="font-display text-[11px] font-bold truncate">🗼 Bosses/NPC</span>
+        <button type="button" data-section="bosses" class="nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border px-2.5 py-1.5 text-left transition">
+          <span class="font-display text-[11px] font-bold">🗼 Bosses/NPC</span>
           <span id="nav-count-bosses" class="rounded bg-obsidian/60 px-1.5 py-0.5 text-[10px] font-bold">0</span>
         </button>
       </nav>
+      <!-- Right-edge scroll fade cue on mobile/tablet (<1024px) -->
+      <div aria-hidden="true" class="pointer-events-none absolute right-3 sm:right-5 top-1.5 bottom-1.5 w-8 bg-gradient-to-l from-obsidian via-obsidian/80 to-transparent lg:hidden"></div>
     </div>
   </header>
 
-  <!-- GUEST READ-ONLY BANNER -->
-  <div id="guest-banner" class="border-b border-amber-500/30 bg-amber-500/10">
-    <div class="mx-auto max-w-7xl px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="text-amber-200">
-        <strong>Guest View-Only Mode:</strong> Browse all Pals, Drop Rates, Breeding Combos, Schematics, Map, Quests &amp; Boss Strategies freely. Log in to save your checklists across devices.
+  <!-- COMPACT DISMISSIBLE GUEST BANNER -->
+  <div id="guest-banner" class="border-b border-amber-500/25 bg-amber-500/10">
+    <div class="mx-auto max-w-7xl px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+      <div class="text-amber-200 truncate">
+        <strong>Guest Mode:</strong> Browse all v1.1 data freely &mdash; log in to cloud-sync checklists.
       </div>
-      <button type="button" id="banner-login-btn" class="rounded-lg bg-amber-500 hover:bg-amber-400 px-3 py-1 font-bold text-obsidian transition shrink-0">Log In / Create Account</button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="banner-login-btn" class="rounded-lg bg-amber-500 hover:bg-amber-400 px-2.5 py-1 text-[11px] font-bold text-obsidian transition">Log In</button>
+        <button type="button" id="dismiss-guest-banner-btn" class="rounded-md px-1.5 py-0.5 text-amber-300/70 hover:text-white hover:bg-amber-500/20 transition" title="Dismiss banner" aria-label="Dismiss guest banner">✕</button>
+      </div>
     </div>
   </div>
 
   <!-- MAIN CONTENT -->
-  <main class="mx-auto max-w-7xl w-full px-3 sm:px-5 py-5 flex-1 space-y-5">
+  <main class="mx-auto max-w-7xl w-full px-3 sm:px-5 py-3.5 sm:py-5 flex-1 space-y-4 sm:space-y-5">
 
     <!-- ==================== 1. PALS & DROP RATES ==================== -->
-    <section id="sec-pals" class="space-y-4">
-      <div class="rounded-2xl bg-slatepanel border border-slate-800 p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+    <section id="sec-pals" class="space-y-3.5 sm:space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-slate-800 p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-white">Palworld v1.1 Paldeck, Drop Rates &amp; Ranch Drops</h2>
-            <p class="text-xs text-slate-400">Search by Pal name, #, dropped item (e.g. "Dog Coin", "Honey", "Pal Oil", "Egg"), Partner Skill, or biome. Click any card for full drop rates, Ranch scaling, breeding rank &amp; spawns.</p>
+            <h2 class="font-display text-sm sm:text-lg font-bold text-white">Palworld v1.1 Paldeck, Drop Rates &amp; Ranch Drops</h2>
+            <p class="hidden sm:block text-xs text-slate-400">Search by Pal name, #, dropped item (e.g. "Dog Coin", "Honey", "Pal Oil", "Egg"), Partner Skill, or biome. Click any card for full details.</p>
           </div>
-          <div class="flex items-center gap-3 bg-obsidian/70 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+          <div class="flex items-center gap-2 bg-obsidian/70 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs">
             <span class="text-slate-400">Caught:</span>
             <span id="pals-caught-counter" class="font-display font-bold text-emerald-400">0 / 0</span>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
-          <input id="pal-search" type="text" placeholder="Search Pal, drop item (Egg, Honey, Oil, Dog Coin), biome..." class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none lg:col-span-2" />
-          <select id="pal-el-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 text-xs">
+          <input id="pal-search" type="text" placeholder="Search Pal, drop item, skill, biome..." class="col-span-2 sm:col-span-3 lg:col-span-2 rounded-lg bg-obsidian border border-slate-700 px-3 py-1.5 sm:py-2 text-slate-100 focus:border-cyan-400 focus:outline-none" />
+          <select id="pal-el-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-1.5 sm:py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
             <option value="">All Elements</option>
             <option value="Neutral">Neutral</option>
             <option value="Fire">Fire</option>
@@ -422,8 +430,8 @@
             <option value="Dark">Dark</option>
             <option value="Dragon">Dragon</option>
           </select>
-          <select id="pal-work-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
-            <option value="">All Work Suitabilities</option>
+          <select id="pal-work-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-1.5 sm:py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
+            <option value="">All Work</option>
             <option value="Kindling">Kindling</option>
             <option value="Watering">Watering</option>
             <option value="Planting">Planting</option>
@@ -437,11 +445,11 @@
             <option value="Transporting">Transporting</option>
             <option value="Farming">Farming (Ranch)</option>
           </select>
-          <select id="pal-era-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
+          <select id="pal-era-filter" class="col-span-2 sm:col-span-1 rounded-lg bg-obsidian border border-slate-700 px-2 py-1.5 sm:py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
             <option value="">All Pals</option>
             <option value="ranch">🌾 Ranch Droppers (29)</option>
             <option value="drops">🎁 With Drop Rate Tables</option>
-            <option value="1.0">✨ Palworld 1.0 New</option>
+            <option value="1.0">✨ Palworld 1.0+ New</option>
             <option value="boss">👑 Bosses &amp; Legends</option>
             <option value="variant">Element Variants</option>
             <option value="terraria">Terraria Collab</option>
@@ -498,18 +506,27 @@
     <section id="sec-breeding" class="hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <!-- Left: Parent A + Parent B -> Child Calculator -->
-        <div class="lg:col-span-5 rounded-2xl bg-slatepanel border border-cyan-500/35 p-4 sm:p-5 space-y-4">
-          <div>
-            <h2 class="font-display text-base font-bold text-cyan-300">🥚 Parent + Parent Calculator (v1.1)</h2>
-            <p class="text-xs text-slate-400">Uses Palworld v1.1's CombiRank formula &amp; all 81 unique cross-species overrides (Tower Boss Pals can now hatch from Eggs in v1.1!).</p>
+        <div class="lg:col-span-5 rounded-2xl bg-slatepanel border border-cyan-500/35 p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-display text-base font-bold text-cyan-300">🥚 Parent + Parent Calculator (v1.1)</h2>
+              <p class="text-xs text-slate-400">Uses Palworld v1.1's CombiRank formula &amp; all 81 unique overrides.</p>
+            </div>
+            <button type="button" id="breed-swap-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1 text-[11px] font-semibold text-cyan-200 transition shrink-0" title="Swap Parent A and Parent B">⇄ Swap</button>
           </div>
           <div class="space-y-3 text-xs">
-            <div>
-              <label class="block font-semibold text-slate-300 mb-1" for="breed-parent-a">Parent A</label>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label class="font-semibold text-slate-300" for="breed-parent-a">Parent A</label>
+                <input id="breed-parent-a-search" type="text" placeholder="Filter Parent A..." aria-label="Filter Parent A" class="w-40 rounded-md bg-obsidian border border-slate-800 px-2 py-0.5 text-[11px] text-slate-200 focus:border-cyan-400 focus:outline-none" />
+              </div>
               <select id="breed-parent-a" class="w-full rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none"></select>
             </div>
-            <div>
-              <label class="block font-semibold text-slate-300 mb-1" for="breed-parent-b">Parent B</label>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label class="font-semibold text-slate-300" for="breed-parent-b">Parent B</label>
+                <input id="breed-parent-b-search" type="text" placeholder="Filter Parent B..." aria-label="Filter Parent B" class="w-40 rounded-md bg-obsidian border border-slate-800 px-2 py-0.5 text-[11px] text-slate-200 focus:border-cyan-400 focus:outline-none" />
+              </div>
               <select id="breed-parent-b" class="w-full rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none"></select>
             </div>
           </div>
@@ -521,13 +538,14 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-display text-base font-bold text-amber-300">🎯 Find Breeding Combos for Target Pal</h2>
-              <p class="text-xs text-slate-400">Pick any Pal to see its exact v1.1 unique recipes or top CombiRank pairings.</p>
+              <p class="text-xs text-slate-400">Pick any Pal to see its exact v1.1 unique recipes or CombiRank pairings. Click any combo to load it into the calculator.</p>
             </div>
             <span id="breed-target-count" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-semibold text-amber-300">0 combos</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <input id="breed-target-search" type="text" placeholder="Filter Target Pal..." aria-label="Filter Target Pal" class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-amber-400 focus:outline-none" />
             <select id="breed-target-pal" class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-amber-400 focus:outline-none"></select>
-            <input id="breed-filter-parent" type="text" placeholder="Filter combos containing parent (e.g. Anubis)..." class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-amber-400 focus:outline-none" />
+            <input id="breed-filter-parent" type="text" placeholder="Must include parent..." class="rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-amber-400 focus:outline-none" />
           </div>
           <div id="breed-target-results" class="max-h-96 overflow-y-auto space-y-2 pr-1"></div>
         </div>
@@ -657,10 +675,10 @@
           <label class="inline-flex items-center gap-1.5 rounded-lg bg-obsidian border border-amber-500/40 px-2.5 py-1 cursor-pointer select-none"><input type="checkbox" data-map-layer="quests" checked class="map-layer-cb accent-amber-500" /><span class="text-amber-300 font-semibold">📜 Quests</span></label>
           <label class="inline-flex items-center gap-1.5 rounded-lg bg-obsidian border border-emerald-500/40 px-2.5 py-1 cursor-pointer select-none"><input type="checkbox" data-map-layer="npcs" checked class="map-layer-cb accent-emerald-500" /><span class="text-emerald-300 font-semibold">🏪 Merchants/NPCs</span></label>
           <label class="inline-flex items-center gap-1.5 rounded-lg bg-obsidian border border-cyan-500/40 px-2.5 py-1 cursor-pointer select-none"><input type="checkbox" data-map-layer="bosses" checked class="map-layer-cb accent-cyan-400" /><span class="text-cyan-300 font-semibold">🐉 World Tree Bosses</span></label>
-          <input id="map-search" type="text" placeholder="Highlight pin by name..." class="ml-auto rounded-lg bg-obsidian border border-slate-700 px-3 py-1 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none w-48" />
+          <input id="map-search" type="text" placeholder="Highlight pin by name..." class="w-full sm:w-48 sm:ml-auto rounded-lg bg-obsidian border border-slate-700 px-3 py-1 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none" />
         </div>
-        <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-[#060c17]" style="height: 540px;">
-          <canvas id="palworld-map-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+        <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-[#060c17] h-[380px] sm:h-[460px] lg:h-[540px]">
+          <canvas id="palworld-map-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block" style="touch-action: none;"></canvas>
           <div id="map-pin-card" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto sm:w-80 rounded-xl bg-slatepanel/95 border border-cyan-500/50 p-3 shadow-2xl text-xs space-y-1.5 backdrop-blur"></div>
           <div id="map-cal-panel" class="hidden absolute top-3 right-3 w-64 rounded-xl bg-slatepanel/95 border border-cyan-500/50 p-3 shadow-2xl text-xs space-y-2 backdrop-blur">
             <div class="flex items-center justify-between">
@@ -737,8 +755,8 @@
     <section aria-labelledby="pal-faq-heading" class="rounded-2xl bg-slatepanel/85 border border-slate-800 p-4 sm:p-5 space-y-4 mt-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">PALWORLD 1.0 GUIDE &amp; FAQ</span>
-          <h2 id="pal-faq-heading" class="font-display text-sm sm:text-base font-bold text-white">Frequently Asked Questions — Palworld 1.0 Breeding &amp; Map Hub</h2>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">PALWORLD v1.1 GUIDE &amp; FAQ</span>
+          <h2 id="pal-faq-heading" class="font-display text-sm sm:text-base font-bold text-white">Frequently Asked Questions — Palworld v1.1 Breeding &amp; Map Hub</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
           <a href="https://youtube.com/playlist?list=PLTBsJOLpAvkicbWkNVfp9wvadRobWsYFP&amp;si=1f44NbosHOL2qVTf" target="_blank" rel="noopener noreferrer" data-ga-playlist="palworld" data-ga-placement="footer_cta" class="rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1 text-red-300 transition">▶ Palworld Stream Archive</a>
@@ -748,7 +766,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
         <details class="rounded-xl bg-obsidian border border-slate-800 p-3 group">
           <summary class="font-bold text-emerald-300 cursor-pointer list-none flex items-center justify-between gap-2">
-            <span>How does Palworld 1.0 breeding power (CombiRank) calculation work?</span>
+            <span>How does Palworld v1.1 breeding power (CombiRank) calculation work?</span>
             <span class="text-slate-500 group-open:rotate-180 transition">▾</span>
           </summary>
           <p class="mt-2 text-slate-300 leading-relaxed">
@@ -757,11 +775,11 @@
         </details>
         <details class="rounded-xl bg-obsidian border border-slate-800 p-3 group">
           <summary class="font-bold text-cyan-300 cursor-pointer list-none flex items-center justify-between gap-2">
-            <span>Does this Palworld Hub include 1.0 World Tree content, Raid Bosses, and Schematics?</span>
+            <span>Does this Palworld Hub include v1.1 World Tree content, Extreme Bosses, and Schematics?</span>
             <span class="text-slate-500 group-open:rotate-180 transition">▾</span>
           </summary>
           <p class="mt-2 text-slate-300 leading-relaxed">
-            Yes. The Type 1 J Palworld 1.0 Hub includes both the Palpagos Islands and World Tree interactive maps, all 9 Tower Bosses, 15 Raid and World Bosses with recommended strategies and coordinates, key NPCs/Merchants, and Ancient Ruin / Alpha Schematic drop locations.
+            Yes. The Type 1 J Palworld v1.1 Hub includes both the Palpagos Islands and World Tree interactive maps, all 9 recruitable Tower Bosses, 17 Raid, World, and Extreme Bosses with recommended strategies and coordinates, key NPCs/Merchants, 22 new Pal Skins, and Ancient Ruin / Alpha Schematic drop locations.
           </p>
         </details>
         <details class="rounded-xl bg-obsidian border border-slate-800 p-3 group">
@@ -779,7 +797,7 @@
   </main>
 
   <!-- UNIVERSAL DETAIL DRILL-DOWN MODAL -->
-  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6">
+  <div id="detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 p-3 sm:p-6">
     <div class="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-slatepanel border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
       <div class="p-4 border-b border-slate-800 flex items-start justify-between gap-3">
         <div id="detail-modal-header" class="flex items-center gap-3 min-w-0"></div>
@@ -1096,32 +1114,46 @@
       img.style.display = 'none';
       if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
     };
+    const VALID_SECTIONS = ['pals', 'passives', 'breeding', 'items', 'schematics', 'map', 'quests', 'bosses'];
+
     function renderAuthUI() {
       const openBtn = document.getElementById('pal-auth-open-btn'), userPill = document.getElementById('pal-auth-user-pill'),
             saveBtn = document.getElementById('pal-save-btn'), nameLbl = document.getElementById('pal-auth-username-label'),
-            banner = document.getElementById('guest-banner');
+            banner = document.getElementById('guest-banner'), syncPill = document.getElementById('pal-sync-pill');
+      const bannerDismissed = (() => { try { return sessionStorage.getItem('t1j_pal_guest_banner_dismissed') === '1'; } catch (e) { return false; } })();
       if (isLoggedIn()) {
         openBtn.classList.add('hidden'); userPill.classList.remove('hidden'); userPill.classList.add('flex');
         saveBtn.classList.remove('hidden'); saveBtn.classList.add('inline-flex');
+        if (syncPill) { syncPill.classList.remove('hidden'); syncPill.classList.add('hidden', 'sm:inline-block'); }
         nameLbl.textContent = state.currentUser.username; banner.classList.add('hidden');
       } else {
         openBtn.classList.remove('hidden'); userPill.classList.add('hidden'); userPill.classList.remove('flex');
         saveBtn.classList.add('hidden'); saveBtn.classList.remove('inline-flex');
-        nameLbl.textContent = ''; banner.classList.remove('hidden');
+        if (syncPill) { syncPill.classList.add('hidden'); syncPill.classList.remove('sm:inline-block'); }
+        nameLbl.textContent = ''; banner.classList.toggle('hidden', bannerDismissed);
       }
     }
-    function switchSection(sec) {
+    function switchSection(rawSec, opts = {}) {
+      const sec = VALID_SECTIONS.includes(rawSec) ? rawSec : 'pals';
       state.activeSection = sec;
-      ['pals', 'passives', 'breeding', 'items', 'schematics', 'map', 'quests', 'bosses'].forEach(s => {
+      VALID_SECTIONS.forEach(s => {
         const el = document.getElementById(`sec-${s}`);
         if (el) el.classList.toggle('hidden', s !== sec);
       });
+      let activeBtn = null;
       document.querySelectorAll('.nav-sec-btn').forEach(btn => {
         const active = btn.dataset.section === sec;
+        if (active) activeBtn = btn;
         btn.className = active
-          ? 'nav-sec-btn flex items-center justify-between rounded-xl border border-cyan-400/70 bg-gradient-to-r from-cyan-500/20 to-amber-500/15 px-2.5 py-2 text-left text-white shadow-lg transition'
-          : 'nav-sec-btn flex items-center justify-between rounded-xl border border-slate-800 bg-slatepanel hover:bg-slatecard hover:border-slate-700 px-2.5 py-2 text-left text-slate-300 transition';
+          ? 'nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border border-cyan-400/70 bg-gradient-to-r from-cyan-500/20 to-amber-500/15 px-2.5 py-1.5 text-left text-white shadow-lg transition'
+          : 'nav-sec-btn shrink-0 whitespace-nowrap flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slatepanel hover:bg-slatecard hover:border-slate-700 px-2.5 py-1.5 text-left text-slate-300 transition';
       });
+      if (activeBtn && window.innerWidth < 1024 && typeof activeBtn.scrollIntoView === 'function') {
+        try { activeBtn.scrollIntoView({ behavior: opts.instant ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+      if (!opts.skipHash && window.location.hash !== `#${sec}`) {
+        try { history.replaceState(null, '', `#${sec}`); } catch (e) {}
+      }
       if (sec === 'map') {
         resizeMapCanvas();
         drawPalworldMap();
@@ -1244,7 +1276,7 @@
 
       const dropsHtml = p.drops ? `
         <div class="rounded-xl bg-obsidian/80 border border-purple-500/35 p-3.5 space-y-1.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-purple-300">🎁 Defeat / Capture Drop Rates (v1.0.5)</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-purple-300">🎁 Defeat / Capture Drop Rates (v1.1)</div>
           <p class="text-xs text-slate-200 leading-relaxed"><strong>Normal:</strong> ${escapeHtml(p.drops.normal)}</p>
           <p class="text-xs text-cyan-200 leading-relaxed"><strong>Alpha Boss Bonus:</strong> ${escapeHtml(p.drops.alpha)}</p>
         </div>
@@ -1259,7 +1291,7 @@
         ${ranchHtml}
         ${dropsHtml}
         <div class="space-y-1.5">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Work Suitabilities (v1.0.5 Scale)</div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Work Suitabilities (v1.1 Scale)</div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${workHtml}</div>
         </div>
         <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3.5 space-y-1">
@@ -1280,7 +1312,11 @@
 
       document.getElementById('modal-breed-this-pal').addEventListener('click', () => {
         closeDetailModal();
-        document.getElementById('breed-target-pal').value = p.name;
+        const tSearch = document.getElementById('breed-target-search');
+        if (tSearch) tSearch.value = '';
+        const tSel = document.getElementById('breed-target-pal');
+        filterPalSelect(tSel, '');
+        tSel.value = p.name;
         switchSection('breeding');
         renderTargetBreedingCombos();
       });
@@ -1421,9 +1457,29 @@
       return best ? { child: best.name, reason: `CombiRank Avg: floor((${palA.combiRank} + ${palB.combiRank} + 1)/2) = ${targetRank}` } : null;
     }
 
+    const SORTED_BREED_PALS = [...PALS_DB].sort((a, b) => a.name.localeCompare(b.name));
+
+    function filterPalSelect(selectEl, query) {
+      if (!selectEl) return;
+      const prevVal = selectEl.value;
+      const q = (query || '').trim().toLowerCase();
+      const list = q
+        ? SORTED_BREED_PALS.filter(p => p.name.toLowerCase().includes(q) || String(p.num).toLowerCase().includes(q))
+        : SORTED_BREED_PALS;
+      if (!list.length) {
+        selectEl.innerHTML = `<option value="${escapeHtml(prevVal)}">No match (keeping ${escapeHtml(prevVal)})</option>`;
+        return;
+      }
+      selectEl.innerHTML = list.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Rank ${p.combiRank})</option>`).join('');
+      if (list.some(p => p.name === prevVal)) {
+        selectEl.value = prevVal;
+      } else {
+        selectEl.value = list[0].name;
+      }
+    }
+
     function initBreedingDropdowns() {
-      const sortedNames = [...PALS_DB].sort((a, b) => a.name.localeCompare(b.name));
-      const opts = sortedNames.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Rank ${p.combiRank})</option>`).join('');
+      const opts = SORTED_BREED_PALS.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (Rank ${p.combiRank})</option>`).join('');
       const selA = document.getElementById('breed-parent-a');
       const selB = document.getElementById('breed-parent-b');
       const selT = document.getElementById('breed-target-pal');
@@ -1476,7 +1532,7 @@
         countEl.textContent = 'Self-Only (1 combo)';
         box.innerHTML = `
           <div class="rounded-xl bg-amber-500/10 border border-amber-500/40 p-3.5 text-xs text-amber-200">
-            <strong>${escapeHtml(target)}</strong> is a <strong>Self-Only</strong> species in Palworld 1.0.5 — it can only be bred via <strong>${escapeHtml(target)} + ${escapeHtml(target)}</strong>.
+            <strong>${escapeHtml(target)}</strong> is a <strong>Self-Only</strong> species in Palworld v1.1 — it can only be bred via <strong>${escapeHtml(target)} + ${escapeHtml(target)}</strong>.
           </div>
         `;
         return;
@@ -1492,18 +1548,18 @@
       const isStandardBreedable = STANDARD_BREEDABLE_PALS.some(p => p.name === target);
 
       const uniqueHtml = uniqueMatches.map(c => `
-        <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/40 p-3 flex items-center justify-between gap-2 text-xs">
+        <button type="button" data-load-a="${escapeHtml(c[0])}" data-load-b="${escapeHtml(c[1])}" class="breed-combo-row w-full text-left rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/40 p-3 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
           <div><strong class="text-white">${escapeHtml(c[0])}</strong> <span class="text-emerald-400 font-bold">+</span> <strong class="text-white">${escapeHtml(c[1])}</strong> <span class="text-slate-400">&rarr;</span> <strong class="text-emerald-300">${escapeHtml(c[2])}</strong></div>
-          <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">Unique Override</span>
-        </div>
+          <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 shrink-0">Unique &bull; Test &rarr;</span>
+        </button>
       `).join('');
 
       if (!isStandardBreedable && uniqueMatches.length) {
         const selfHtml = (!filterTxt || target.toLowerCase().includes(filterTxt)) ? `
-          <div class="rounded-lg bg-obsidian/80 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <button type="button" data-load-a="${escapeHtml(target)}" data-load-b="${escapeHtml(target)}" class="breed-combo-row w-full text-left rounded-lg bg-obsidian/80 hover:bg-slatecard border border-slate-800 hover:border-amber-500/40 px-3 py-2 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
             <span><strong class="text-white">${escapeHtml(target)}</strong> <span class="text-amber-400">+</span> <strong class="text-white">${escapeHtml(target)}</strong></span>
-            <span class="text-[10px] text-slate-400">Same-Species &rarr; ${escapeHtml(target)}</span>
-          </div>
+            <span class="text-[10px] text-slate-400 shrink-0">Same-Species &rarr; Test</span>
+          </button>
         ` : '';
         countEl.textContent = `${uniqueMatches.length} Unique Override${uniqueMatches.length > 1 ? 's' : ''} (+ Same-Species)`;
         box.innerHTML = uniqueHtml + selfHtml;
@@ -1535,10 +1591,10 @@
         return;
       }
       const stdHtml = combos.map(c => `
-        <div class="rounded-lg bg-obsidian/80 border border-slate-800 hover:border-amber-500/40 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+        <button type="button" data-load-a="${escapeHtml(c[0])}" data-load-b="${escapeHtml(c[1])}" class="breed-combo-row w-full text-left rounded-lg bg-obsidian/80 hover:bg-slatecard border border-slate-800 hover:border-amber-500/40 px-3 py-2 flex items-center justify-between gap-2 text-xs transition cursor-pointer">
           <span><strong class="text-white">${escapeHtml(c[0])}</strong> <span class="text-amber-400">+</span> <strong class="text-white">${escapeHtml(c[1])}</strong></span>
-          <span class="text-[10px] text-slate-400">&rarr; ${escapeHtml(target)}</span>
-        </div>
+          <span class="text-[10px] text-cyan-300/80 shrink-0">Test &rarr;</span>
+        </button>
       `).join('');
       box.innerHTML = uniqueHtml + stdHtml;
     }
@@ -1959,6 +2015,8 @@
       offsetX: 0,
       offsetY: 0,
       dragging: false,
+      dragDist: 0,
+      pinchDist: 0,
       lastX: 0,
       lastY: 0,
       selectedPin: null,
@@ -2117,7 +2175,8 @@
       const q = (document.getElementById('map-search').value || '').trim().toLowerCase();
       const activePins = MAP_PINS.filter(p => (p.map || 'palpagos') === mapState.activeMap);
 
-      // Draw Pins with crisp halo + readable label pill
+      // Draw Pins with crisp halo + readable non-overlapping label pills
+      const placedLabels = [];
       for (const pin of activePins) {
         if (!mapState.layers[pin.layer]) continue;
         if (q && !pin.name.toLowerCase().includes(q) && !pin.sub.toLowerCase().includes(q)) continue;
@@ -2141,12 +2200,20 @@
           const label = pin.name;
           ctx.font = isSel ? 'bold 11px Inter, sans-serif' : '600 10px Inter, sans-serif';
           const tw = ctx.measureText(label).width;
-          const lx = pt.x + 10, ly = pt.y - 8;
-          ctx.fillStyle = isSel ? 'rgba(8, 10, 15, 0.92)' : 'rgba(8, 10, 15, 0.78)';
-          ctx.fillRect(lx - 3, ly, tw + 6, 15);
+          const bw = tw + 6, bh = 15;
+          let lx = pt.x + 10, ly = pt.y - 8;
+          if (lx + bw > w - 6) lx = Math.max(6, pt.x - bw - 10);
+          for (let tries = 0; tries < 5; tries++) {
+            const hitBox = placedLabels.some(b => lx < b.x + b.w + 2 && lx + bw + 2 > b.x && ly < b.y + b.h + 1 && ly + bh + 1 > b.y);
+            if (!hitBox) break;
+            ly += (tries % 2 === 0 ? 16 : -16 * Math.ceil((tries + 1) / 2));
+          }
+          placedLabels.push({ x: lx, y: ly, w: bw, h: bh });
+          ctx.fillStyle = isSel ? 'rgba(8, 10, 15, 0.92)' : 'rgba(8, 10, 15, 0.82)';
+          ctx.fillRect(lx - 3, ly, bw, bh);
           ctx.fillStyle = isSel ? '#67e8f9' : '#f8fafc';
           ctx.textAlign = 'left';
-          ctx.fillText(label, lx, pt.y + 3);
+          ctx.fillText(label, lx, ly + 11);
         }
       }
     }
@@ -2203,19 +2270,68 @@
     // =========================================================================
     // 9. MODALS, AUTH & EVENT LISTENERS
     // =========================================================================
-    function showDetailModal() { const m = document.getElementById('detail-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeDetailModal() { const m = document.getElementById('detail-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    let localDetailLockY = null;
+    function setDetailModalScrollLock(locked) {
+      if (window.__t1jScrollLock) {
+        window.__t1jScrollLock.set('pal-detail-modal', locked);
+        return;
+      }
+      if (locked && localDetailLockY === null) {
+        localDetailLockY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${localDetailLockY}px`;
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+      } else if (!locked && localDetailLockY !== null) {
+        const y = localDetailLockY; localDetailLockY = null;
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        try { window.scrollTo({ top: y, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
+      }
+    }
+    function showDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      setDetailModalScrollLock(true);
+    }
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      setDetailModalScrollLock(false);
+    }
     document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
     document.getElementById('detail-modal').addEventListener('click', e => { if (e.target.id === 'detail-modal') closeDetailModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const authM = document.getElementById('pal-auth-modal');
+      if (authM && !authM.classList.contains('hidden')) return;
+      const detM = document.getElementById('detail-modal');
+      if (detM && !detM.classList.contains('hidden')) closeDetailModal();
+    });
+    const dismissGuestBtn = document.getElementById('dismiss-guest-banner-btn');
+    if (dismissGuestBtn) {
+      dismissGuestBtn.addEventListener('click', () => {
+        try { sessionStorage.setItem('t1j_pal_guest_banner_dismissed', '1'); } catch (e) {}
+        document.getElementById('guest-banner').classList.add('hidden');
+      });
+    }
 
     function updatePalCookieButtons() {
       const acc = document.getElementById('pal-cookie-accept-btn'), rej = document.getElementById('pal-cookie-reject-btn'), badge = document.getElementById('pal-cookie-choice-badge');
       if (palSignupCookieDecision === 'accept') {
-        acc.className = 'rounded-lg bg-emerald-500 text-obsidian font-bold py-1.5 text-xs transition shadow';
+        acc.className = 'rounded-lg bg-emerald-500 border border-emerald-400 text-obsidian font-semibold py-1.5 text-xs transition shadow';
         rej.className = 'rounded-lg bg-slatepanel border border-slate-700 py-1.5 text-xs font-semibold text-slate-300';
         badge.textContent = 'Accepted';
       } else if (palSignupCookieDecision === 'reject') {
-        rej.className = 'rounded-lg bg-rose-500 text-obsidian font-bold py-1.5 text-xs transition shadow';
+        rej.className = 'rounded-lg bg-rose-500 border border-rose-400 text-obsidian font-semibold py-1.5 text-xs transition shadow';
         acc.className = 'rounded-lg bg-slatepanel border border-slate-700 py-1.5 text-xs font-semibold text-slate-300';
         badge.textContent = 'Rejected';
       } else {
@@ -2304,7 +2420,14 @@
       renderPals();
     });
     document.getElementById('pals-grid').addEventListener('click', e => {
-      if (e.target.closest('.pal-check-wrap')) { e.stopPropagation(); if (e.target.matches('.pal-caught-cb')) togglePalCaught(e.target.dataset.palCheck); return; }
+      if (e.target.closest('.pal-check-wrap')) {
+        e.stopPropagation();
+        if (e.target.matches('.pal-caught-cb')) {
+          if (!isLoggedIn()) e.preventDefault();
+          togglePalCaught(e.target.dataset.palCheck);
+        }
+        return;
+      }
       const card = e.target.closest('.pal-card'); if (card) openPalModal(card.dataset.palId);
     });
 
@@ -2320,8 +2443,46 @@
 
     document.getElementById('breed-parent-a').addEventListener('change', renderBreedingCalc);
     document.getElementById('breed-parent-b').addEventListener('change', renderBreedingCalc);
+    document.getElementById('breed-parent-a-search').addEventListener('input', e => {
+      filterPalSelect(document.getElementById('breed-parent-a'), e.target.value);
+      renderBreedingCalc();
+    });
+    document.getElementById('breed-parent-b-search').addEventListener('input', e => {
+      filterPalSelect(document.getElementById('breed-parent-b'), e.target.value);
+      renderBreedingCalc();
+    });
+    document.getElementById('breed-swap-btn').addEventListener('click', () => {
+      const selA = document.getElementById('breed-parent-a'), selB = document.getElementById('breed-parent-b');
+      const valA = selA.value, valB = selB.value;
+      document.getElementById('breed-parent-a-search').value = '';
+      document.getElementById('breed-parent-b-search').value = '';
+      filterPalSelect(selA, '');
+      filterPalSelect(selB, '');
+      selA.value = valB;
+      selB.value = valA;
+      renderBreedingCalc();
+    });
     document.getElementById('breed-target-pal').addEventListener('change', renderTargetBreedingCombos);
+    document.getElementById('breed-target-search').addEventListener('input', e => {
+      filterPalSelect(document.getElementById('breed-target-pal'), e.target.value);
+      renderTargetBreedingCombos();
+    });
     document.getElementById('breed-filter-parent').addEventListener('input', renderTargetBreedingCombos);
+    document.getElementById('breed-target-results').addEventListener('click', e => {
+      const row = e.target.closest('.breed-combo-row');
+      if (!row) return;
+      const pA = row.dataset.loadA, pB = row.dataset.loadB;
+      if (!pA || !pB) return;
+      document.getElementById('breed-parent-a-search').value = '';
+      document.getElementById('breed-parent-b-search').value = '';
+      const selA = document.getElementById('breed-parent-a'), selB = document.getElementById('breed-parent-b');
+      filterPalSelect(selA, '');
+      filterPalSelect(selB, '');
+      selA.value = pA;
+      selB.value = pB;
+      renderBreedingCalc();
+      showToast(`Loaded ${pA} + ${pB} into calculator`);
+    });
     document.getElementById('breed-calc-result').addEventListener('click', e => {
       const btn = e.target.closest('.breed-open-pal'); if (btn) openPalModal(btn.dataset.openPal);
     });
@@ -2335,7 +2496,14 @@
     });
     ['items-grid', 'schematics-grid'].forEach(gid => {
       document.getElementById(gid).addEventListener('click', e => {
-        if (e.target.closest('.item-check-wrap')) { e.stopPropagation(); if (e.target.matches('.item-owned-cb')) toggleItemOwned(e.target.dataset.itemCheck); return; }
+        if (e.target.closest('.item-check-wrap')) {
+          e.stopPropagation();
+          if (e.target.matches('.item-owned-cb')) {
+            if (!isLoggedIn()) e.preventDefault();
+            toggleItemOwned(e.target.dataset.itemCheck);
+          }
+          return;
+        }
         const card = e.target.closest('.item-card'); if (card) openItemModal(card.dataset.itemId);
       });
     });
@@ -2353,7 +2521,14 @@
     });
     ['quests-grid', 'bosses-grid'].forEach(gid => {
       document.getElementById(gid).addEventListener('click', e => {
-        if (e.target.closest('.world-check-wrap')) { e.stopPropagation(); if (e.target.matches('.world-done-cb')) toggleWorldDone(e.target.dataset.worldCheck); return; }
+        if (e.target.closest('.world-check-wrap')) {
+          e.stopPropagation();
+          if (e.target.matches('.world-done-cb')) {
+            if (!isLoggedIn()) e.preventDefault();
+            toggleWorldDone(e.target.dataset.worldCheck);
+          }
+          return;
+        }
         const card = e.target.closest('.world-card'); if (card) openWorldModal(card.dataset.worldId);
       });
     });
@@ -2397,7 +2572,21 @@
       mapState.layers[cb.dataset.mapLayer] = cb.checked; drawPalworldMap();
     }));
 
-    mapCanvas.addEventListener('mousedown', e => { mapState.dragging = true; mapState.lastX = e.clientX; mapState.lastY = e.clientY; });
+    function hitTestMapPin(sx, sy) {
+      const q = (document.getElementById('map-search').value || '').trim().toLowerCase();
+      let hit = null, bestD = 16;
+      for (const pin of MAP_PINS) {
+        if ((pin.map || 'palpagos') !== mapState.activeMap) continue;
+        if (!mapState.layers[pin.layer]) continue;
+        if (q && !pin.name.toLowerCase().includes(q) && !pin.sub.toLowerCase().includes(q)) continue;
+        const pt = worldToScreen(pin.x, pin.y, mapCanvas);
+        const d = Math.hypot(pt.x - sx, pt.y - sy);
+        if (d < bestD) { bestD = d; hit = pin; }
+      }
+      return hit;
+    }
+
+    mapCanvas.addEventListener('mousedown', e => { mapState.dragging = true; mapState.dragDist = 0; mapState.lastX = e.clientX; mapState.lastY = e.clientY; });
     window.addEventListener('mouseup', () => { mapState.dragging = false; });
     mapCanvas.addEventListener('mousemove', e => {
       const rect = mapCanvas.getBoundingClientRect();
@@ -2405,8 +2594,10 @@
       const wc = screenToWorld(sx, sy, mapCanvas);
       document.getElementById('map-hover-coords').textContent = `X: ${wc.x}, Y: ${wc.y}`;
       if (mapState.dragging) {
-        mapState.offsetX += e.clientX - mapState.lastX;
-        mapState.offsetY += e.clientY - mapState.lastY;
+        const dx = e.clientX - mapState.lastX, dy = e.clientY - mapState.lastY;
+        mapState.dragDist += Math.hypot(dx, dy);
+        mapState.offsetX += dx;
+        mapState.offsetY += dy;
         mapState.lastX = e.clientX; mapState.lastY = e.clientY;
         drawPalworldMap();
       }
@@ -2418,20 +2609,65 @@
       drawPalworldMap();
     }, { passive: false });
     mapCanvas.addEventListener('click', e => {
+      if (mapState.dragDist > 5) { mapState.dragDist = 0; return; }
       const rect = mapCanvas.getBoundingClientRect();
-      const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
-      const q = (document.getElementById('map-search').value || '').trim().toLowerCase();
-      let hit = null, bestD = 14;
-      for (const pin of MAP_PINS) {
-        if ((pin.map || 'palpagos') !== mapState.activeMap) continue;
-        if (!mapState.layers[pin.layer]) continue;
-        if (q && !pin.name.toLowerCase().includes(q) && !pin.sub.toLowerCase().includes(q)) continue;
-        const pt = worldToScreen(pin.x, pin.y, mapCanvas);
-        const d = Math.hypot(pt.x - sx, pt.y - sy);
-        if (d < bestD) { bestD = d; hit = pin; }
-      }
+      const hit = hitTestMapPin(e.clientX - rect.left, e.clientY - rect.top);
       if (hit) selectMapPin(hit);
     });
+    // Touch pan & two-finger pinch-zoom scoped strictly to #palworld-map-canvas
+    mapCanvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        mapState.dragging = true;
+        mapState.dragDist = 0;
+        mapState.pinchDist = 0;
+        mapState.lastX = e.touches[0].clientX;
+        mapState.lastY = e.touches[0].clientY;
+      } else if (e.touches.length === 2) {
+        mapState.dragging = false;
+        mapState.dragDist = 99;
+        mapState.pinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+      }
+    }, { passive: true });
+    mapCanvas.addEventListener('touchmove', e => {
+      if (e.touches.length === 1 && mapState.dragging) {
+        e.preventDefault();
+        const t = e.touches[0];
+        const dx = t.clientX - mapState.lastX, dy = t.clientY - mapState.lastY;
+        mapState.dragDist += Math.hypot(dx, dy);
+        mapState.offsetX += dx;
+        mapState.offsetY += dy;
+        mapState.lastX = t.clientX; mapState.lastY = t.clientY;
+        const rect = mapCanvas.getBoundingClientRect();
+        const wc = screenToWorld(t.clientX - rect.left, t.clientY - rect.top, mapCanvas);
+        document.getElementById('map-hover-coords').textContent = `X: ${wc.x}, Y: ${wc.y}`;
+        drawPalworldMap();
+      } else if (e.touches.length === 2 && mapState.pinchDist > 0) {
+        e.preventDefault();
+        const newDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        const factor = newDist / mapState.pinchDist;
+        mapState.pinchDist = newDist;
+        mapState.zoom = Math.max(0.7, Math.min(6, mapState.zoom * factor));
+        drawPalworldMap();
+      }
+    }, { passive: false });
+    mapCanvas.addEventListener('touchend', e => {
+      if (e.touches.length === 0) {
+        if (mapState.dragging && mapState.dragDist <= 8 && e.changedTouches && e.changedTouches[0]) {
+          const t = e.changedTouches[0];
+          const rect = mapCanvas.getBoundingClientRect();
+          const hit = hitTestMapPin(t.clientX - rect.left, t.clientY - rect.top);
+          if (hit) selectMapPin(hit);
+        }
+        mapState.dragging = false;
+        mapState.pinchDist = 0;
+      }
+    }, { passive: true });
     window.addEventListener('resize', () => { if (state.activeSection === 'map') { resizeMapCanvas(); drawPalworldMap(); } });
 
     function renderAll() {
@@ -2564,17 +2800,25 @@
       `;
 
       document.querySelectorAll('.v11-skin-cb').forEach(cb => {
+        cb.addEventListener('click', e => { if (!isLoggedIn()) e.preventDefault(); });
         cb.addEventListener('change', () => toggleV11Skin(cb.dataset.v11Skin));
       });
-      document.getElementById('v11-jump-bosses').addEventListener('click', () => { hideDetailModal(); switchSection('bosses'); });
-      document.getElementById('v11-jump-quests').addEventListener('click', () => { hideDetailModal(); switchSection('quests'); });
+      document.getElementById('v11-jump-bosses').addEventListener('click', () => { closeDetailModal(); switchSection('bosses'); });
+      document.getElementById('v11-jump-quests').addEventListener('click', () => { closeDetailModal(); switchSection('quests'); });
       showDetailModal();
     }
 
     document.getElementById('open-v11-guide-btn').addEventListener('click', openV11GuideModal);
+    window.addEventListener('hashchange', () => {
+      const h = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (VALID_SECTIONS.includes(h) && h !== state.activeSection) {
+        switchSection(h, { skipHash: true });
+      }
+    });
 
     initBreedingDropdowns();
-    switchSection('pals');
+    const initialHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    switchSection(VALID_SECTIONS.includes(initialHash) ? initialHash : 'pals', { skipHash: !VALID_SECTIONS.includes(initialHash), instant: true });
     renderAll();
     initSiteAuth();
   </script>
@@ -2634,7 +2878,49 @@
         syncChromeScrollLock();
       }
 
-      var lockedScrollY = null;
+      if (!window.__t1jScrollLock) {
+        window.__t1jScrollLock = (function () {
+          var locks = new Set();
+          var savedY = null;
+          function apply() {
+            var shouldLock = locks.size > 0;
+            if (shouldLock && savedY === null) {
+              savedY = window.scrollY || window.pageYOffset || 0;
+              document.documentElement.style.overflow = 'hidden';
+              document.body.style.overflow = 'hidden';
+              document.body.style.position = 'fixed';
+              document.body.style.top = '-' + savedY + 'px';
+              document.body.style.left = '0';
+              document.body.style.right = '0';
+              document.body.style.width = '100%';
+            } else if (!shouldLock && savedY !== null) {
+              var restoreY = savedY;
+              savedY = null;
+              document.documentElement.style.overflow = '';
+              document.body.style.overflow = '';
+              document.body.style.position = '';
+              document.body.style.top = '';
+              document.body.style.left = '';
+              document.body.style.right = '';
+              document.body.style.width = '';
+              try {
+                window.scrollTo({ top: restoreY, behavior: 'instant' });
+              } catch (e) {
+                window.scrollTo(0, restoreY);
+              }
+            }
+          }
+          return {
+            set: function (key, locked) {
+              if (locked) locks.add(key);
+              else locks.delete(key);
+              apply();
+            },
+            isLocked: function () { return locks.size > 0; }
+          };
+        })();
+      }
+
       function syncChromeScrollLock() {
         var drawerOpen = isVisible(drawer);
         var anyModalOpen = false;
@@ -2644,32 +2930,8 @@
             break;
           }
         }
-        var shouldLock = drawerOpen || anyModalOpen;
-        if (shouldLock && lockedScrollY === null) {
-          lockedScrollY = window.scrollY || window.pageYOffset || 0;
-          document.documentElement.style.overflow = 'hidden';
-          document.body.style.overflow = 'hidden';
-          document.body.style.position = 'fixed';
-          document.body.style.top = '-' + lockedScrollY + 'px';
-          document.body.style.left = '0';
-          document.body.style.right = '0';
-          document.body.style.width = '100%';
-        } else if (!shouldLock && lockedScrollY !== null) {
-          var restoreY = lockedScrollY;
-          lockedScrollY = null;
-          document.documentElement.style.overflow = '';
-          document.body.style.overflow = '';
-          document.body.style.position = '';
-          document.body.style.top = '';
-          document.body.style.left = '';
-          document.body.style.right = '';
-          document.body.style.width = '';
-          try {
-            window.scrollTo({ top: restoreY, behavior: 'instant' });
-          } catch (e) {
-            window.scrollTo(0, restoreY);
-          }
-        }
+        window.__t1jScrollLock.set('chrome-drawer', drawerOpen);
+        window.__t1jScrollLock.set('chrome-auth-modal', anyModalOpen);
       }
 
       function openDrawer() {
