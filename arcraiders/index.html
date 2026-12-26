@@ -161,6 +161,8 @@
     ::-webkit-scrollbar-track { background: #080a0f; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 6px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .arc-hscroll::-webkit-scrollbar { display: none; }
+    .arc-hscroll { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
@@ -234,82 +236,102 @@
   </aside>
 
 
-  <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur-md">
-    <!-- Main Hub Bar -->
-    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5">
-        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-amber-500/25 via-rose-500/20 to-cyan-500/25 border border-amber-400/50 flex items-center justify-center text-lg shadow">🛰️</div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="font-display text-sm sm:text-base font-black tracking-wide text-white leading-none">
+  <!-- HUB HEADER (Non-sticky; brand + guide + auth on 1 compact row) -->
+  <header class="border-b border-slate-800/80 bg-obsidian/95">
+    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-gradient-to-br from-amber-500/25 via-rose-500/20 to-cyan-500/25 border border-amber-400/50 flex items-center justify-center text-base sm:text-lg shadow shrink-0">🛰️</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-xs sm:text-sm md:text-base font-black tracking-wide text-white leading-none truncate">
               ARC RAIDERS <span class="text-amber-400">RAIDER HUB</span>
             </h1>
-            <span class="rounded-md bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300">SPERANZA DATABASE</span>
+            <span class="hidden md:inline-block rounded-md bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 text-[10px] font-bold text-cyan-300 whitespace-nowrap shrink-0">SPERANZA DATABASE</span>
           </div>
-          <div class="text-[10px] text-slate-400 mt-0.5">123 Quests &bull; 91 Blueprints &bull; 27 Weapons &bull; 499 Items &bull; 26 ARCs</div>
+          <div class="text-[10px] text-slate-400 mt-0.5 truncate">123 Quests &bull; 91 Blueprints &bull; 27 Weapons &bull; 499 Items &bull; 26 ARCs</div>
         </div>
       </div>
 
-      <!-- Primary 5 Tabs -->
-      <nav class="flex flex-wrap items-center gap-1 bg-slatepanel border border-slate-800 rounded-xl p-1" aria-label="ARC Raiders Sections">
-        <button type="button" data-tab="quests" class="arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-amber-500 text-obsidian shadow transition">📜 Quests <span class="opacity-80 font-mono text-[10px]">(123)</span></button>
-        <button type="button" data-tab="blueprints" class="arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">📐 Blueprints <span class="opacity-80 font-mono text-[10px]">(91)</span></button>
-        <button type="button" data-tab="weapons" class="arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🔫 Weapons <span class="opacity-80 font-mono text-[10px]">(27)</span></button>
-        <button type="button" data-tab="items" class="arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🎒 Items &amp; Gear <span class="opacity-80 font-mono text-[10px]">(499)</span></button>
-        <button type="button" data-tab="arcs" class="arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🤖 ARCs &amp; Maps</button>
-      </nav>
-
       <!-- Account / Cloud Sync -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <a href="https://www.type1j.com/guides/arc-raiders-blueprints-weapons-quests-progression-guide/" class="hidden xl:inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition">📚 Strategy Guide</a>
-        <button type="button" id="arc-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition">👤 Log In</button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="https://www.type1j.com/guides/arc-raiders-blueprints-weapons-quests-progression-guide/" class="hidden sm:inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition whitespace-nowrap">📚 Strategy Guide</a>
+        <button type="button" id="arc-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition whitespace-nowrap">👤 Log In</button>
         <div id="arc-auth-user-pill" class="hidden items-center gap-1.5 rounded-lg bg-slatepanel border border-emerald-500/40 px-2.5 py-1 text-xs">
-          <span class="text-emerald-300 font-semibold">👤 <span id="arc-auth-username-label"></span></span>
-          <button type="button" id="arc-sync-btn" class="rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200 transition">☁️ Sync</button>
-          <button type="button" id="arc-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-rose-300 transition">Out</button>
+          <span class="text-emerald-300 font-semibold max-w-[100px] sm:max-w-none truncate">👤 <span id="arc-auth-username-label"></span></span>
+          <button type="button" id="arc-sync-btn" class="rounded bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200 transition whitespace-nowrap">☁️ Sync</button>
+          <button type="button" id="arc-logout-btn" class="rounded bg-slate-800 hover:bg-rose-500/20 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300 hover:text-rose-300 transition whitespace-nowrap">Out</button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-4 space-y-4">
-
-    <!-- COMPACT RAIDER PROGRESS BAR (ALWAYS ON MAIN PAGE) -->
-    <div class="rounded-2xl bg-slatepanel/95 border border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-amber-400">🪪 Speranza Raider Progress</span>
-        <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1">
-          <span class="text-slate-400">Quests:</span>
-          <span id="stat-quests-done" class="font-mono font-bold text-amber-300">0 / 123</span>
-        </div>
-        <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1">
-          <span class="text-slate-400">Blueprints Learned:</span>
-          <span id="stat-bp-done" class="font-mono font-bold text-cyan-300">0 / 91</span>
-        </div>
-        <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1">
-          <span class="text-slate-400">Weapons Owned:</span>
-          <span id="stat-wep-done" class="font-mono font-bold text-emerald-300">0 / 27</span>
-        </div>
+  <!-- SLIM STICKY 5-TAB NAVIGATION -->
+  <nav id="arc-sticky-nav" aria-label="ARC Raiders Sections" class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur-md">
+    <div class="relative mx-auto max-w-[1440px] px-3 sm:px-5 py-1.5">
+      <div id="arc-nav-scroll" class="arc-hscroll flex flex-nowrap items-center gap-1 overflow-x-auto pr-8 lg:pr-0">
+        <button type="button" data-tab="quests" class="arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold bg-amber-500 text-obsidian shadow transition">📜 Quests <span class="opacity-80 font-mono text-[10px]">(123)</span></button>
+        <button type="button" data-tab="blueprints" class="arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">📐 Blueprints <span class="opacity-80 font-mono text-[10px]">(91)</span></button>
+        <button type="button" data-tab="weapons" class="arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🔫 Weapons <span class="opacity-80 font-mono text-[10px]">(27)</span></button>
+        <button type="button" data-tab="items" class="arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🎒 Items &amp; Gear <span class="opacity-80 font-mono text-[10px]">(499)</span></button>
+        <button type="button" data-tab="arcs" class="arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition">🤖 ARCs &amp; Maps</button>
       </div>
-      <div class="text-[11px] text-slate-400" id="arc-sync-status">Progress saves locally &bull; Log in to cloud-sync across devices</div>
+      <div id="arc-nav-fade" class="lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-obsidian via-obsidian/85 to-transparent transition-opacity duration-200" aria-hidden="true"></div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-3.5 sm:py-4 space-y-3.5 sm:space-y-4">
+
+    <!-- COMPACT RAIDER PROGRESS BAR (Collapsible on <640px, Always Open on sm+) -->
+    <div class="rounded-2xl bg-slatepanel/95 border border-slate-800 px-3 sm:px-4 py-2 space-y-2 text-xs">
+      <div class="flex sm:hidden items-center justify-between gap-2">
+        <button type="button" id="arc-progress-toggle-btn" aria-expanded="false" aria-controls="arc-progress-panel" class="flex-1 min-w-0 flex items-center justify-between gap-1.5 rounded-xl bg-obsidian border border-slate-800 px-2.5 py-1.5 text-left">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span class="text-xs shrink-0" aria-hidden="true">🪪</span>
+            <span id="arc-progress-mobile-summary" class="font-mono text-[10px] font-semibold text-amber-300 truncate">Q 0/123 &middot; BP 0/91 &middot; W 0/27</span>
+          </span>
+          <span id="arc-progress-caret" class="text-slate-400 transition-transform shrink-0">▾</span>
+        </button>
+        <a href="https://www.type1j.com/guides/arc-raiders-blueprints-weapons-quests-progression-guide/" class="rounded-xl bg-obsidian border border-cyan-500/35 px-2.5 py-1.5 text-[11px] font-bold text-cyan-300 whitespace-nowrap shrink-0">📚 Guide</a>
+      </div>
+
+      <div id="arc-progress-panel" class="hidden sm:flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <span class="hidden lg:inline font-display text-[11px] font-extrabold uppercase tracking-wider text-amber-400 whitespace-nowrap">🪪 Speranza Raider Progress</span>
+          <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 whitespace-nowrap">
+            <span class="text-slate-400">Quests:</span>
+            <span id="stat-quests-done" class="font-mono font-bold text-amber-300">0 / 123</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 whitespace-nowrap">
+            <span class="text-slate-400">Blueprints:</span>
+            <span id="stat-bp-done" class="font-mono font-bold text-cyan-300">0 / 91</span>
+          </div>
+          <div class="flex items-center gap-1.5 rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 whitespace-nowrap">
+            <span class="text-slate-400">Weapons:</span>
+            <span id="stat-wep-done" class="font-mono font-bold text-emerald-300">0 / 27</span>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400" id="arc-sync-status">Progress saves locally &bull; Log in to cloud-sync across devices</div>
+      </div>
     </div>
 
     <!-- =================================================================== -->
     <!-- TAB 1: QUESTS & STEP-BY-STEP HOW-TO-COMPLETE WALKTHROUGHS           -->
     <!-- =================================================================== -->
-    <section id="tab-quests" class="space-y-4">
-      <div class="rounded-2xl bg-slatepanel border border-amber-500/35 p-4 space-y-3">
+    <section id="tab-quests" class="space-y-3.5 sm:space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-amber-500/35 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-amber-300">📜 Speranza Quests &amp; Step-by-Step Walkthroughs</h2>
-            <p class="text-xs text-slate-400">Ordered by progression chain. Click any quest card for its full <strong>How-To-Complete walkthrough</strong>, prerequisites, required items, single-round warnings, and rewards.</p>
+            <h2 class="font-display text-sm sm:text-lg font-bold text-amber-300">📜 Speranza Quests &amp; Step-by-Step Walkthroughs</h2>
+            <p class="text-[11px] sm:text-xs text-slate-400">Ordered by progression chain. Click any quest card for its full <strong>How-To-Complete walkthrough</strong>, prerequisites, required items, single-round warnings, and rewards.</p>
           </div>
-          <span id="quests-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-amber-300">123 shown</span>
+          <span id="quests-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-amber-300 whitespace-nowrap shrink-0">123 shown</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
-          <input id="q-search" type="text" placeholder="Search quest, objective, map, reward, trader..." class="lg:col-span-2 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-amber-400 focus:outline-none" />
-          <select id="q-trader-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-amber-400 focus:outline-none">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+          <div class="col-span-2 flex items-center gap-1.5">
+            <input id="q-search" type="text" placeholder="Search quest, objective, map, reward..." class="flex-1 min-w-0 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-amber-400 focus:outline-none" />
+            <button type="button" id="q-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-2 text-xs font-semibold text-slate-200 transition whitespace-nowrap shrink-0">Reset</button>
+          </div>
+          <select id="q-trader-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-amber-400 focus:outline-none">
             <option value="">All 6 Traders</option>
             <option value="Shani">Shani (Starter / Field Ops)</option>
             <option value="Celeste">Celeste (Speranza Leader)</option>
@@ -318,7 +340,7 @@
             <option value="Lance">Lance (High-Risk Supply)</option>
             <option value="Cassio">Cassio (Special Ops)</option>
           </select>
-          <select id="q-map-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-amber-400 focus:outline-none">
+          <select id="q-map-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-amber-400 focus:outline-none">
             <option value="">All 7 Maps</option>
             <option value="Dam Battlegrounds">Dam Battlegrounds</option>
             <option value="Buried City">Buried City</option>
@@ -328,7 +350,7 @@
             <option value="Riven Tides">Riven Tides</option>
             <option value="Pendola Pass">Pendola Pass</option>
           </select>
-          <select id="q-status-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-amber-400 focus:outline-none">
+          <select id="q-status-filter" class="col-span-2 lg:col-span-1 rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-amber-400 focus:outline-none">
             <option value="">All Quests</option>
             <option value="todo">Remaining Only</option>
             <option value="done">Completed Only</option>
@@ -343,26 +365,29 @@
     <!-- =================================================================== -->
     <!-- TAB 2: BLUEPRINTS TRACKER & DROP GUIDE                              -->
     <!-- =================================================================== -->
-    <section id="tab-blueprints" class="hidden space-y-4">
-      <div class="rounded-2xl bg-slatepanel border border-cyan-500/35 p-4 space-y-3">
+    <section id="tab-blueprints" class="hidden space-y-3.5 sm:space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-cyan-500/35 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-cyan-300">📐 All 91 Blueprints &amp; Container Drop Rules</h2>
-            <p class="text-xs text-slate-400">Extract safely with a Blueprint and select <strong>Learn and Consume</strong> in Speranza to unlock permanent crafting. Click any card for crafting ingredients &amp; best loot containers.</p>
+            <h2 class="font-display text-sm sm:text-lg font-bold text-cyan-300">📐 All 91 Blueprints &amp; Container Drop Rules</h2>
+            <p class="text-[11px] sm:text-xs text-slate-400">Extract safely with a Blueprint and select <strong>Learn and Consume</strong> in Speranza to unlock permanent crafting. Click any card for crafting ingredients &amp; best loot containers.</p>
           </div>
-          <span id="bp-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-cyan-300">91 shown</span>
+          <span id="bp-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-cyan-300 whitespace-nowrap shrink-0">91 shown</span>
         </div>
         <!-- Quick Container Drop Cheat Strip -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2"><strong class="text-amber-300">Raider Containers:</strong> <span class="text-slate-400">Weapons &amp; Weapon Mods</span></div>
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2"><strong class="text-rose-300">Industrial Containers:</strong> <span class="text-slate-400">Explosives &amp; Mines</span></div>
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2"><strong class="text-cyan-300">Security Containers:</strong> <span class="text-slate-400">Augments &amp; Gun Parts</span></div>
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2"><strong class="text-emerald-300">Medical / Electrical:</strong> <span class="text-slate-400">Vita/Defib &amp; Gadgets</span></div>
+          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-2.5 py-1.5 sm:px-3 sm:py-2"><strong class="text-amber-300">Raider Containers:</strong> <span class="text-slate-400">Weapons &amp; Mods</span></div>
+          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-2.5 py-1.5 sm:px-3 sm:py-2"><strong class="text-rose-300">Industrial:</strong> <span class="text-slate-400">Explosives &amp; Mines</span></div>
+          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-2.5 py-1.5 sm:px-3 sm:py-2"><strong class="text-cyan-300">Security:</strong> <span class="text-slate-400">Augments &amp; Gun Parts</span></div>
+          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-2.5 py-1.5 sm:px-3 sm:py-2"><strong class="text-emerald-300">Med / Electrical:</strong> <span class="text-slate-400">Vita/Defib &amp; Gadgets</span></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
-          <input id="bp-search" type="text" placeholder="Search blueprint, ingredient, workbench, container..." class="lg:col-span-2 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none" />
-          <select id="bp-cat-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
-            <option value="">All Blueprint Categories</option>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+          <div class="col-span-2 flex items-center gap-1.5">
+            <input id="bp-search" type="text" placeholder="Search blueprint, ingredient, workbench..." class="flex-1 min-w-0 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none" />
+            <button type="button" id="bp-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-2 text-xs font-semibold text-slate-200 transition whitespace-nowrap shrink-0">Reset</button>
+          </div>
+          <select id="bp-cat-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
+            <option value="">All Categories</option>
             <option value="Weapon">Weapons (19)</option>
             <option value="Weapon Mod">Weapon Mods (25)</option>
             <option value="Explosive & Tactical">Explosives &amp; Tacticals (16)</option>
@@ -372,7 +397,7 @@
             <option value="Medical & Utility">Medical &amp; Utility (3)</option>
             <option value="Key">Keys (1)</option>
           </select>
-          <select id="bp-status-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
+          <select id="bp-status-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none">
             <option value="">All Blueprints</option>
             <option value="missing">Missing Only</option>
             <option value="learned">Learned Only</option>
@@ -386,19 +411,22 @@
     <!-- =================================================================== -->
     <!-- TAB 3: WEAPONS ARMORY (TIER I-IV + AMPLIFIED VARIANTS)              -->
     <!-- =================================================================== -->
-    <section id="tab-weapons" class="hidden space-y-4">
-      <div class="rounded-2xl bg-slatepanel border border-rose-500/35 p-4 space-y-3">
+    <section id="tab-weapons" class="hidden space-y-3.5 sm:space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-rose-500/35 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-rose-300">🔫 Weapons Armory (Tier I–IV &amp; Amplified Variants)</h2>
-            <p class="text-xs text-slate-400">Ammo type controls ARC armor penetration: <strong>Heavy / Energy / Launcher = Strong</strong>, <strong>Medium = Moderate</strong>, <strong>Light = Weak</strong>. Click any weapon for full Tier I–IV stats, crafting costs &amp; Amplified perks.</p>
+            <h2 class="font-display text-sm sm:text-lg font-bold text-rose-300">🔫 Weapons Armory (Tier I–IV &amp; Amplified Variants)</h2>
+            <p class="text-[11px] sm:text-xs text-slate-400">Ammo type controls ARC armor penetration: <strong>Heavy / Energy / Launcher = Strong</strong>, <strong>Medium = Moderate</strong>, <strong>Light = Weak</strong>. Click any weapon for Tier I–IV stats, crafting costs &amp; Amplified perks.</p>
           </div>
-          <span id="wep-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-rose-300">27 shown</span>
+          <span id="wep-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-rose-300 whitespace-nowrap shrink-0">27 shown</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
-          <input id="wep-search" type="text" placeholder="Search weapon, class, ammo, Amplified perk..." class="lg:col-span-2 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-rose-400 focus:outline-none" />
-          <select id="wep-cls-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-rose-400 focus:outline-none">
-            <option value="">All Weapon Classes</option>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+          <div class="col-span-2 flex items-center gap-1.5">
+            <input id="wep-search" type="text" placeholder="Search weapon, class, ammo, perk..." class="flex-1 min-w-0 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-rose-400 focus:outline-none" />
+            <button type="button" id="wep-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-2 text-xs font-semibold text-slate-200 transition whitespace-nowrap shrink-0">Reset</button>
+          </div>
+          <select id="wep-cls-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-rose-400 focus:outline-none">
+            <option value="">All Classes</option>
             <option value="Assault Rifle">Assault Rifles</option>
             <option value="Battle Rifle">Battle Rifles</option>
             <option value="SMG">SMGs</option>
@@ -409,8 +437,8 @@
             <option value="LMG">LMGs</option>
             <option value="Special">Special / Launchers</option>
           </select>
-          <select id="wep-ammo-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-rose-400 focus:outline-none">
-            <option value="">All Ammo Types</option>
+          <select id="wep-ammo-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-rose-400 focus:outline-none">
+            <option value="">All Ammo</option>
             <option value="Light">Light Ammo</option>
             <option value="Medium">Medium Ammo</option>
             <option value="Heavy">Heavy Ammo</option>
@@ -418,7 +446,7 @@
             <option value="Energy">Energy Ammo</option>
             <option value="Launcher">Launcher Ammo</option>
           </select>
-          <select id="wep-pen-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-rose-400 focus:outline-none">
+          <select id="wep-pen-filter" class="col-span-2 lg:col-span-1 rounded-lg bg-obsidian border border-slate-700 px-2 py-2 text-slate-100 focus:border-rose-400 focus:outline-none">
             <option value="">All ARC Penetration</option>
             <option value="Strong">Strong vs ARC Armor</option>
             <option value="Moderate">Moderate vs ARC Armor</option>
@@ -432,26 +460,29 @@
     <!-- =================================================================== -->
     <!-- TAB 4: ITEMS, SHIELDS, AUGMENTS, MODS, KEYS & RECYCLABLES           -->
     <!-- =================================================================== -->
-    <section id="tab-items" class="hidden space-y-4">
-      <div class="rounded-2xl bg-slatepanel border border-emerald-500/35 p-4 space-y-3">
+    <section id="tab-items" class="hidden space-y-3.5 sm:space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-emerald-500/35 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-emerald-300">🎒 Items, Shields, Augments, Mods, Keys &amp; Salvage</h2>
-            <p class="text-xs text-slate-400">Click any item for exact stats (Shield Mitigation, Safe Pocket slots, Mod bonuses), Speranza crafting recipe, recycle/salvage output, and ARC enemy drops.</p>
+            <h2 class="font-display text-sm sm:text-lg font-bold text-emerald-300">🎒 Items, Shields, Augments, Mods, Keys &amp; Salvage</h2>
+            <p class="text-[11px] sm:text-xs text-slate-400">Click any item for exact stats (Shield Mitigation, Safe Pocket slots, Mod bonuses), Speranza crafting recipe, recycle/salvage output, and ARC enemy drops.</p>
           </div>
-          <span id="items-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-emerald-300">499 shown</span>
+          <span id="items-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1 text-xs font-mono text-emerald-300 whitespace-nowrap shrink-0">Showing 60 of 499</span>
         </div>
-        <div class="flex flex-wrap gap-1.5 text-xs" id="item-cat-pills">
-          <button type="button" data-icat="" class="arc-icat-btn rounded-lg border border-emerald-400 bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-200 transition">All (499)</button>
-          <button type="button" data-icat="Shields & Augments" class="arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">🛡️ Shields &amp; Augments</button>
-          <button type="button" data-icat="Quick Use & Gadgets" class="arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">💣 Quick Use &amp; Gadgets</button>
-          <button type="button" data-icat="Weapon Mods" class="arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">🔧 Weapon Mods</button>
-          <button type="button" data-icat="Keys & Access" class="arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">🔑 Keys &amp; Access</button>
-          <button type="button" data-icat="Materials & Ammo" class="arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">⚙️ Materials &amp; Ammo</button>
-          <button type="button" data-icat="Recyclables & Trinkets" class="arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">♻️ Recyclables &amp; Trinkets</button>
+        <div class="arc-hscroll flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-0.5 sm:pb-0 text-xs" id="item-cat-pills">
+          <button type="button" data-icat="" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-emerald-400 bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-200 transition">All (499)</button>
+          <button type="button" data-icat="Shields & Augments" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">🛡️ Shields &amp; Augments</button>
+          <button type="button" data-icat="Quick Use & Gadgets" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">💣 Quick Use &amp; Gadgets</button>
+          <button type="button" data-icat="Weapon Mods" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">🔧 Weapon Mods</button>
+          <button type="button" data-icat="Keys & Access" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">🔑 Keys &amp; Access</button>
+          <button type="button" data-icat="Materials & Ammo" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">⚙️ Materials &amp; Ammo</button>
+          <button type="button" data-icat="Recyclables & Trinkets" class="arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition">♻️ Recyclables &amp; Trinkets</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-          <input id="item-search" type="text" placeholder="Search item, salvage yield (e.g. Steel Spring, Wires), ARC drop..." class="sm:col-span-2 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-emerald-400 focus:outline-none" />
+          <div class="sm:col-span-2 flex items-center gap-1.5">
+            <input id="item-search" type="text" placeholder="Search item, salvage yield (Steel Spring, Wires), ARC drop..." class="flex-1 min-w-0 rounded-lg bg-obsidian border border-slate-700 px-3 py-2 text-slate-100 focus:border-emerald-400 focus:outline-none" />
+            <button type="button" id="item-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-2 text-xs font-semibold text-slate-200 transition whitespace-nowrap shrink-0">Reset</button>
+          </div>
           <select id="item-rarity-filter" class="rounded-lg bg-obsidian border border-slate-700 px-2.5 py-2 text-slate-100 focus:border-emerald-400 focus:outline-none">
             <option value="">All Rarities</option>
             <option value="Legendary">Legendary</option>
@@ -471,70 +502,80 @@
     <!-- =================================================================== -->
     <!-- TAB 5: ARC ENEMIES & RUST BELT MAPS                                 -->
     <!-- =================================================================== -->
-    <section id="tab-arcs" class="hidden space-y-4">
-      <div class="rounded-2xl bg-slatepanel border border-purple-500/35 p-4 space-y-3">
-        <h2 class="font-display text-base sm:text-lg font-bold text-purple-300">🗺️ All 7 Rust Belt Surface Maps</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+    <section id="tab-arcs" class="hidden space-y-3.5 sm:space-y-4">
+      <div class="rounded-2xl bg-slatepanel border border-purple-500/35 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display text-sm sm:text-lg font-bold text-purple-300">🗺️ All 7 Rust Belt Surface Maps</h2>
+          <button type="button" id="arc-maps-toggle-btn" aria-expanded="false" aria-controls="arc-maps-panel" class="sm:hidden inline-flex items-center gap-1 rounded-lg bg-obsidian border border-purple-500/40 px-2.5 py-1 text-[11px] font-bold text-purple-200 whitespace-nowrap shrink-0">
+            <span id="arc-maps-toggle-label">Show Maps (7)</span>
+            <span id="arc-maps-caret" class="transition-transform">▾</span>
+          </button>
+        </div>
+        <div id="arc-maps-panel" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
           
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">Dam Battlegrounds</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">Starter / Early</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">Starter / Early</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">Early Shani & Celeste quests, Field Depots, Research & Administration, reliable beginner extracts.</p>
           </div>
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">Buried City</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">Mid-Game Urban</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">Mid-Game Urban</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">Dense urban loot, Hospitals/Medical Containers, Tian Wen & Celeste infrastructure quests, tight PvP sightlines.</p>
           </div>
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">Acerra Spaceport</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">Mid-to-High</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">Mid-to-High</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">Massive Exodus shuttle pads, Control Towers, Industrial Containers (explosive blueprints), heavy ARC patrols.</p>
           </div>
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">The Blue Gate</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">High-Value</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">High-Value</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">Mountain passes, Red Lakes, Security Wing (Complex Gun Parts & Augment blueprints), Apollo expansion arc.</p>
           </div>
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">Stella Montis</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">High-Security</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">High-Security</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">Snowy alpine research facility, Security Tower lockers (high-tier blueprints & weapon parts), Cold Snap threats.</p>
           </div>
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">Riven Tides</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">Coastal Endgame</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">Coastal Endgame</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">Abandoned coastal harbor resort with multi-level sightlines, valuable keys, and late-chain trader assignments.</p>
           </div>
           <div class="rounded-xl bg-obsidian/80 border border-slate-800 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
               <span class="font-display font-bold text-white">Pendola Pass</span>
-              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300">Summit Endgame</span>
+              <span class="rounded bg-purple-500/15 border border-purple-500/35 px-1.5 py-0.5 text-[10px] font-bold text-purple-300 whitespace-nowrap shrink-0">Summit Endgame</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">High-altitude summit observatory with steep verticality, rare ARC threats, and endgame quest objectives.</p>
           </div>
         </div>
       </div>
 
-      <div class="rounded-2xl bg-slatepanel border border-rose-500/35 p-4 space-y-3">
+      <div class="rounded-2xl bg-slatepanel border border-rose-500/35 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display text-base sm:text-lg font-bold text-rose-300">🤖 All 26 ARC Enemies &amp; Component Drops</h2>
-            <p class="text-xs text-slate-400">Click any ARC unit for threat notes and exact salvageable component drops.</p>
+            <h2 class="font-display text-sm sm:text-lg font-bold text-rose-300">🤖 All 26 ARC Enemies &amp; Component Drops</h2>
+            <p class="text-[11px] sm:text-xs text-slate-400">Click any ARC unit for threat notes and exact salvageable component drops.</p>
           </div>
-          <input id="arc-search" type="text" placeholder="Search ARC enemy or drop (e.g. Powercell, Alloy)..." class="rounded-lg bg-obsidian border border-slate-700 px-3 py-1.5 text-xs text-slate-100 focus:border-rose-400 focus:outline-none w-full sm:w-64" />
+          <div class="flex items-center gap-1.5 w-full sm:w-auto">
+            <span id="arcs-shown-badge" class="rounded-lg bg-obsidian border border-slate-800 px-2.5 py-1.5 text-xs font-mono text-rose-300 whitespace-nowrap shrink-0">26 shown</span>
+            <input id="arc-search" type="text" placeholder="Search ARC enemy or drop..." class="flex-1 min-w-0 sm:w-56 rounded-lg bg-obsidian border border-slate-700 px-3 py-1.5 text-xs text-slate-100 focus:border-rose-400 focus:outline-none" />
+            <button type="button" id="arc-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition whitespace-nowrap shrink-0">Reset</button>
+          </div>
         </div>
       </div>
       <div id="arcs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
@@ -543,11 +584,11 @@
   </main>
 
   <!-- UNIVERSAL POP-OUT DETAIL MODAL -->
-  <div id="arc-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+  <div id="arc-detail-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
     <div class="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-slatepanel border border-amber-500/45 shadow-2xl flex flex-col overflow-hidden">
       <div class="p-4 border-b border-slate-800 flex items-start justify-between gap-3">
         <div id="arc-modal-header" class="flex items-center gap-3 min-w-0"></div>
-        <button type="button" id="close-arc-modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white shrink-0">✕</button>
+        <button type="button" id="close-arc-modal" aria-label="Close detail modal" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white shrink-0">✕</button>
       </div>
       <div id="arc-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 text-xs sm:text-sm flex-1"></div>
       <div id="arc-modal-footer" class="p-3.5 border-t border-slate-800 bg-obsidian/80 flex flex-wrap items-center justify-between gap-2"></div>
@@ -555,7 +596,7 @@
   </div>
 
   <!-- UNIFIED TYPE 1 J ACCOUNT LOGIN MODAL -->
-  <div id="arc-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+  <div id="arc-auth-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-slatepanel border border-slate-700 shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div>
@@ -740,9 +781,18 @@
     }
 
     function updateProgressCounters() {
-      document.getElementById('stat-quests-done').textContent = state.progress.doneQuests.length + ' / ' + QUESTS.length;
-      document.getElementById('stat-bp-done').textContent = state.progress.learnedBps.length + ' / ' + BLUEPRINTS.length;
-      document.getElementById('stat-wep-done').textContent = state.progress.ownedWeapons.length + ' / ' + WEAPONS.length;
+      const qDone = state.progress.doneQuests.length;
+      const bpDone = state.progress.learnedBps.length;
+      const wepDone = state.progress.ownedWeapons.length;
+      document.getElementById('stat-quests-done').textContent = qDone + ' / ' + QUESTS.length;
+      document.getElementById('stat-bp-done').textContent = bpDone + ' / ' + BLUEPRINTS.length;
+      document.getElementById('stat-wep-done').textContent = wepDone + ' / ' + WEAPONS.length;
+      const mobSum = document.getElementById('arc-progress-mobile-summary');
+      if (mobSum) mobSum.textContent = 'Q ' + qDone + '/' + QUESTS.length + ' · BP ' + bpDone + '/' + BLUEPRINTS.length + ' · W ' + wepDone + '/' + WEAPONS.length;
+    }
+
+    function getValidRecycle(it) {
+      return (it && Array.isArray(it.recycle) ? it.recycle : []).filter(r => r && r.n && String(r.n).trim());
     }
 
     // Cloud sync via unified Type 1 J Google Apps Script backend
@@ -826,7 +876,15 @@
       } catch (e) {}
     }
 
-    // Modal helpers
+    // Modal helpers & coordinated scroll lock
+    function setDetailModalLock(locked) {
+      if (window.__t1jScrollLock && typeof window.__t1jScrollLock.set === 'function') {
+        window.__t1jScrollLock.set('arc-detail', locked);
+      } else {
+        document.body.style.overflow = locked ? 'hidden' : '';
+      }
+    }
+
     function showDetailModal(headerHtml, bodyHtml, footerHtml) {
       document.getElementById('arc-modal-header').innerHTML = headerHtml;
       document.getElementById('arc-modal-body').innerHTML = bodyHtml;
@@ -834,31 +892,109 @@
       const m = document.getElementById('arc-detail-modal');
       m.classList.remove('hidden');
       m.classList.add('flex');
+      setDetailModalLock(true);
     }
     function hideDetailModal() {
       const m = document.getElementById('arc-detail-modal');
+      if (!m || m.classList.contains('hidden')) return;
       m.classList.add('hidden');
       m.classList.remove('flex');
+      setDetailModalLock(false);
     }
+    const detailModalEl = document.getElementById('arc-detail-modal');
     document.getElementById('close-arc-modal').addEventListener('click', hideDetailModal);
-    document.getElementById('arc-detail-modal').addEventListener('click', e => {
-      if (e.target.id === 'arc-detail-modal') hideDetailModal();
+    detailModalEl.addEventListener('click', e => {
+      if (e.target === detailModalEl) hideDetailModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const chromeDrawer = document.getElementById('t1j-chrome-drawer');
+      if (chromeDrawer && !chromeDrawer.classList.contains('hidden')) return;
+      const authEl = document.getElementById('arc-auth-modal');
+      if (authEl && !authEl.classList.contains('hidden')) return;
+      if (detailModalEl && !detailModalEl.classList.contains('hidden')) {
+        hideDetailModal();
+      }
     });
 
-    // Tab switching
-    function switchTab(tab) {
-      state.activeTab = tab;
-      ['quests', 'blueprints', 'weapons', 'items', 'arcs'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+    // Tab switching & URL hash routing
+    const ARC_VALID_TABS = ['quests', 'blueprints', 'weapons', 'items', 'arcs'];
+    const ARC_HASH_ALIASES = { enemies: 'arcs', maps: 'arcs' };
+
+    function updateArcNavFade() {
+      const scroller = document.getElementById('arc-nav-scroll');
+      const fade = document.getElementById('arc-nav-fade');
+      if (!scroller || !fade) return;
+      const atEnd = (scroller.scrollLeft + scroller.clientWidth) >= (scroller.scrollWidth - 4);
+      fade.classList.toggle('opacity-0', atEnd || scroller.scrollWidth <= scroller.clientWidth + 2);
+    }
+
+    function scrollActiveArcNavIntoView() {
+      if (window.innerWidth >= 1024) return;
+      const activeBtn = document.querySelector('.arc-tab-btn[data-tab="' + state.activeTab + '"]');
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+      setTimeout(updateArcNavFade, 160);
+    }
+
+    function parseArcHashRoute() {
+      const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      const mapped = ARC_HASH_ALIASES[raw] || raw;
+      return ARC_VALID_TABS.includes(mapped) ? mapped : 'quests';
+    }
+
+    function switchTab(tab, opts) {
+      const t = ARC_VALID_TABS.includes(tab) ? tab : 'quests';
+      state.activeTab = t;
+      ARC_VALID_TABS.forEach(k => {
+        document.getElementById('tab-' + k).classList.toggle('hidden', k !== t);
       });
       document.querySelectorAll('.arc-tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
+        const active = btn.dataset.tab === t;
         btn.className = active
-          ? 'arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-amber-500 text-obsidian shadow transition'
-          : 'arc-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition';
+          ? 'arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold bg-amber-500 text-obsidian shadow transition'
+          : 'arc-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white hover:bg-slatecard transition';
+      });
+      if (!opts || opts.updateHash !== false) {
+        try { history.replaceState(null, '', '#' + t); } catch (e) {}
+      }
+      scrollActiveArcNavIntoView();
+    }
+    document.querySelectorAll('.arc-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, { updateHash: true })));
+    window.addEventListener('hashchange', () => switchTab(parseArcHashRoute(), { updateHash: false }));
+    const arcNavScroller = document.getElementById('arc-nav-scroll');
+    if (arcNavScroller) arcNavScroller.addEventListener('scroll', updateArcNavFade, { passive: true });
+    window.addEventListener('resize', updateArcNavFade);
+
+    // Mobile collapsible toggles (Progress bar + Rust Belt Maps)
+    const progToggleBtn = document.getElementById('arc-progress-toggle-btn');
+    const progPanel = document.getElementById('arc-progress-panel');
+    const progCaret = document.getElementById('arc-progress-caret');
+    if (progToggleBtn && progPanel) {
+      progToggleBtn.addEventListener('click', () => {
+        const isOpen = !progPanel.classList.contains('hidden');
+        progPanel.classList.toggle('hidden', isOpen);
+        progPanel.classList.toggle('flex', !isOpen);
+        progToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        if (progCaret) progCaret.style.transform = isOpen ? '' : 'rotate(180deg)';
       });
     }
-    document.querySelectorAll('.arc-tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    const mapsToggleBtn = document.getElementById('arc-maps-toggle-btn');
+    const mapsPanel = document.getElementById('arc-maps-panel');
+    const mapsCaret = document.getElementById('arc-maps-caret');
+    const mapsToggleLabel = document.getElementById('arc-maps-toggle-label');
+    if (mapsToggleBtn && mapsPanel) {
+      mapsToggleBtn.addEventListener('click', () => {
+        const isOpen = !mapsPanel.classList.contains('hidden');
+        mapsPanel.classList.toggle('hidden', isOpen);
+        mapsPanel.classList.toggle('grid', !isOpen);
+        mapsToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        if (mapsCaret) mapsCaret.style.transform = isOpen ? '' : 'rotate(180deg)';
+        if (mapsToggleLabel) mapsToggleLabel.textContent = isOpen ? 'Show Maps (7)' : 'Hide Maps';
+      });
+    }
 
     // Toggle helpers
     function toggleInList(arr, id) {
@@ -918,7 +1054,7 @@
             <span class="text-amber-300 font-bold shrink-0">Guide &rarr;</span>
           </div>
         </div>`;
-      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center text-sm text-slate-400">No quests match that filter.</div>';
+      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center space-y-2.5"><div class="text-sm font-display font-bold text-slate-200">📜 No Matching Quests</div><p class="text-xs text-slate-400">Try another search query or clear your trader/map filters.</p><button type="button" data-reset-quests="1" class="rounded-lg bg-amber-500 hover:bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-obsidian transition">Reset Filters</button></div>';
     }
 
     function openQuestModal(qid) {
@@ -1051,7 +1187,7 @@
           </div>
           <p class="text-[11px] text-slate-400 line-clamp-2 mt-auto pt-1.5 border-t border-slate-800/70">${escapeHtml(b.dropHint)}</p>
         </div>`;
-      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center text-sm text-slate-400">No blueprints match that filter.</div>';
+      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center space-y-2.5"><div class="text-sm font-display font-bold text-slate-200">📐 No Matching Blueprints</div><p class="text-xs text-slate-400">Try clearing your category, status, or search filter.</p><button type="button" data-reset-bp="1" class="rounded-lg bg-cyan-400 hover:bg-cyan-300 px-3.5 py-1.5 text-xs font-bold text-obsidian transition">Reset Filters</button></div>';
     }
 
     function openBlueprintModal(bpid) {
@@ -1153,7 +1289,7 @@
           </div>
           <p class="text-[11px] text-slate-400 line-clamp-2 mt-auto pt-1.5 border-t border-slate-800/70">${escapeHtml(w.desc)}</p>
         </div>`;
-      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center text-sm text-slate-400">No weapons match that filter.</div>';
+      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center space-y-2.5"><div class="text-sm font-display font-bold text-slate-200">🔫 No Matching Weapons</div><p class="text-xs text-slate-400">Try clearing your weapon class, ammo, penetration, or search filter.</p><button type="button" data-reset-wep="1" class="rounded-lg bg-rose-500 hover:bg-rose-400 px-3.5 py-1.5 text-xs font-bold text-white transition">Reset Filters</button></div>';
     }
 
     function openWeaponModal(wepid) {
@@ -1241,17 +1377,21 @@
         if (cat && it.cat !== cat) return false;
         if (rarity && it.rarity !== rarity) return false;
         if (q) {
-          const hay = [it.name, it.type, it.cat, it.desc, it.lootArea, it.workbench, it.recipe.map(r => r.n).join(' '), it.recycle.map(r => r.n).join(' '), it.dropsFrom.join(' ')].join(' ').toLowerCase();
+          const validRec = getValidRecycle(it);
+          const hay = [it.name, it.type, it.cat, it.desc, it.lootArea, it.workbench, it.recipe.map(r => r.n).join(' '), validRec.map(r => r.n).join(' '), it.dropsFrom.join(' ')].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      document.getElementById('items-shown-badge').textContent = list.length + ' shown';
       const slice = list.slice(0, state.itemsLimit);
+      document.getElementById('items-shown-badge').textContent = list.length > slice.length
+        ? ('Showing ' + slice.length + ' of ' + list.length)
+        : (list.length + ' shown');
       const grid = document.getElementById('items-grid');
       grid.innerHTML = slice.length ? slice.map(it => {
-        const recStr = it.recycle.length ? '♻️ ' + it.recycle.slice(0,2).map(r => r.n + ' ×' + r.q).join(', ') : '';
+        const validRec = getValidRecycle(it);
+        const recStr = validRec.length ? '♻️ ' + validRec.slice(0,2).map(r => r.n + ' ×' + r.q).join(', ') : '';
         return `
         <div data-itemid="${escapeHtml(it.id)}" class="item-card cursor-pointer rounded-2xl bg-slatepanel hover:bg-slatecard border border-slate-800 hover:border-emerald-400/55 p-3.5 transition flex flex-col gap-2">
           <div class="flex items-start gap-2.5">
@@ -1270,7 +1410,7 @@
           <p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(it.desc || it.lootArea || 'Click for stats, crafting & salvage yields.')}</p>
           ${recStr ? `<div class="mt-auto pt-1.5 border-t border-slate-800/70 text-[10px] text-emerald-300 truncate">${escapeHtml(recStr)}</div>` : ''}
         </div>`;
-      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center text-sm text-slate-400">No items match that filter.</div>';
+      }).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center space-y-2.5"><div class="text-sm font-display font-bold text-slate-200">🎒 No Matching Items</div><p class="text-xs text-slate-400">Try another item name or reset your category and rarity filters.</p><button type="button" data-reset-items="1" class="rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3.5 py-1.5 text-xs font-bold text-obsidian transition">Reset Filters</button></div>';
 
       const moreWrap = document.getElementById('items-more-wrap');
       if (list.length > state.itemsLimit) {
@@ -1285,6 +1425,7 @@
       const it = ITEM_BY_ID.get(iid);
       if (!it) return;
       const statEntries = Object.entries(it.stats || {});
+      const validRec = getValidRecycle(it);
 
       const header = `
         <div class="h-14 w-14 rounded-xl bg-obsidian border border-emerald-500/45 flex items-center justify-center shrink-0 overflow-hidden p-1.5">
@@ -1316,8 +1457,8 @@
           </div>
           <div class="rounded-xl bg-obsidian/85 border border-slate-800 p-3.5 space-y-1.5">
             <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">♻️ Recycle / Salvage Yield</div>
-            ${it.recycle.length
-              ? `<div class="flex flex-wrap gap-1.5">${it.recycle.map(r => `<span class="rounded bg-slatepanel border border-emerald-500/35 px-2 py-0.5 text-xs text-emerald-200">${escapeHtml(r.n)} ×${r.q}</span>`).join('')}</div>`
+            ${validRec.length
+              ? `<div class="flex flex-wrap gap-1.5">${validRec.map(r => `<span class="rounded bg-slatepanel border border-emerald-500/35 px-2 py-0.5 text-xs text-emerald-200">${escapeHtml(r.n)} ×${r.q}</span>`).join('')}</div>`
               : '<p class="text-xs text-slate-400">Sell for Speranza credits or hold for quests/upgrades.</p>'}
           </div>
         </div>
@@ -1339,8 +1480,10 @@
         if (!q) return true;
         return [a.name, a.desc, a.loot.map(l => l.n).join(' ')].join(' ').toLowerCase().includes(q);
       });
+      const badge = document.getElementById('arcs-shown-badge');
+      if (badge) badge.textContent = list.length + ' shown';
       const grid = document.getElementById('arcs-grid');
-      grid.innerHTML = list.map(a => `
+      grid.innerHTML = list.length ? list.map(a => `
         <div data-arcid="${escapeHtml(a.id)}" class="arc-enemy-card cursor-pointer rounded-2xl bg-slatepanel hover:bg-slatecard border border-slate-800 hover:border-rose-400/55 p-3.5 transition flex flex-col gap-2">
           <div class="flex items-center gap-3">
             <div class="h-12 w-12 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-center shrink-0 overflow-hidden p-1">
@@ -1353,7 +1496,7 @@
           </div>
           <p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(a.desc)}</p>
           ${a.loot.length ? `<div class="mt-auto pt-1.5 border-t border-slate-800/70 text-[10px] text-cyan-300 truncate">🎁 ${escapeHtml(a.loot.slice(0,3).map(l => l.n).join(', '))}</div>` : ''}
-        </div>`).join('');
+        </div>`).join('') : '<div class="col-span-full rounded-2xl bg-slatepanel border border-slate-800 p-8 text-center space-y-2.5"><div class="text-sm font-display font-bold text-slate-200">🤖 No Matching ARC Enemies</div><p class="text-xs text-slate-400">Try another ARC unit name or salvage drop, or clear your search.</p><button type="button" data-reset-arcs="1" class="rounded-lg bg-rose-500 hover:bg-rose-400 px-3.5 py-1.5 text-xs font-bold text-white transition">Reset Search</button></div>';
     }
 
     function openArcModal(aid) {
@@ -1381,8 +1524,57 @@
       showDetailModal(header, body, '<span class="text-[11px] text-slate-400">ARC Threat Intelligence</span><button type="button" onclick="hideDetailModal()" class="rounded-lg bg-slatecard border border-slate-700 px-4 py-1.5 text-xs font-bold text-white">Close</button>');
     }
 
+    // Filter reset helpers
+    function resetQuestsFilters() {
+      document.getElementById('q-search').value = '';
+      document.getElementById('q-trader-filter').value = '';
+      document.getElementById('q-map-filter').value = '';
+      document.getElementById('q-status-filter').value = '';
+      renderQuests();
+    }
+    function resetBlueprintFilters() {
+      document.getElementById('bp-search').value = '';
+      document.getElementById('bp-cat-filter').value = '';
+      document.getElementById('bp-status-filter').value = '';
+      renderBlueprints();
+    }
+    function resetWeaponFilters() {
+      document.getElementById('wep-search').value = '';
+      document.getElementById('wep-cls-filter').value = '';
+      document.getElementById('wep-ammo-filter').value = '';
+      document.getElementById('wep-pen-filter').value = '';
+      renderWeapons();
+    }
+    function syncItemCatPills() {
+      document.querySelectorAll('.arc-icat-btn').forEach(b => {
+        const active = b.dataset.icat === state.itemCat;
+        b.className = active
+          ? 'arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-emerald-400 bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-200 transition'
+          : 'arc-icat-btn shrink-0 whitespace-nowrap rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition';
+      });
+    }
+    function resetItemFilters() {
+      state.itemCat = '';
+      state.itemsLimit = 60;
+      document.getElementById('item-search').value = '';
+      document.getElementById('item-rarity-filter').value = '';
+      syncItemCatPills();
+      renderItems();
+    }
+    function resetArcFilters() {
+      document.getElementById('arc-search').value = '';
+      renderArcs();
+    }
+
+    document.getElementById('q-reset-btn').addEventListener('click', resetQuestsFilters);
+    document.getElementById('bp-reset-btn').addEventListener('click', resetBlueprintFilters);
+    document.getElementById('wep-reset-btn').addEventListener('click', resetWeaponFilters);
+    document.getElementById('item-reset-btn').addEventListener('click', resetItemFilters);
+    document.getElementById('arc-reset-btn').addEventListener('click', resetArcFilters);
+
     // Event delegation for grids
     document.getElementById('quests-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-quests]')) { resetQuestsFilters(); return; }
       if (e.target.closest('.q-cb-wrap')) return;
       const card = e.target.closest('.q-card');
       if (card) openQuestModal(card.dataset.qid);
@@ -1395,6 +1587,7 @@
     });
 
     document.getElementById('bp-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-bp]')) { resetBlueprintFilters(); return; }
       if (e.target.closest('.bp-cb-wrap')) return;
       const card = e.target.closest('.bp-card');
       if (card) openBlueprintModal(card.dataset.bpid);
@@ -1407,6 +1600,7 @@
     });
 
     document.getElementById('wep-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-wep]')) { resetWeaponFilters(); return; }
       if (e.target.closest('.wep-cb-wrap')) return;
       const card = e.target.closest('.wep-card');
       if (card) openWeaponModal(card.dataset.wepid);
@@ -1419,6 +1613,7 @@
     });
 
     document.getElementById('items-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-items]')) { resetItemFilters(); return; }
       const card = e.target.closest('.item-card');
       if (card) openItemModal(card.dataset.itemid);
     });
@@ -1430,17 +1625,13 @@
       btn.addEventListener('click', () => {
         state.itemCat = btn.dataset.icat;
         state.itemsLimit = 60;
-        document.querySelectorAll('.arc-icat-btn').forEach(b => {
-          const active = b.dataset.icat === state.itemCat;
-          b.className = active
-            ? 'arc-icat-btn rounded-lg border border-emerald-400 bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-200 transition'
-            : 'arc-icat-btn rounded-lg border border-slate-700 bg-obsidian hover:border-slate-500 px-2.5 py-1 font-semibold text-slate-300 transition';
-        });
+        syncItemCatPills();
         renderItems();
       });
     });
 
     document.getElementById('arcs-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-arcs]')) { resetArcFilters(); return; }
       const card = e.target.closest('.arc-enemy-card');
       if (card) openArcModal(card.dataset.arcid);
     });
@@ -1550,6 +1741,8 @@
     loadLocal();
     renderAuthUI();
     renderAll();
+    switchTab(parseArcHashRoute(), { updateHash: false });
+    updateArcNavFade();
     restoreSavedSession();
   </script>
 
