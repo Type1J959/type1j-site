@@ -124,7 +124,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -156,6 +156,8 @@
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0c0908; }
     ::-webkit-scrollbar-thumb { background: #3b2722; border-radius: 6px; }
+    .sd-tab-scroll::-webkit-scrollbar { display: none; }
+    .sd-tab-scroll { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
@@ -229,75 +231,94 @@
   </aside>
 
 
-  <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 border-b border-stone-800/90 bg-obsidian/95 backdrop-blur-md">
-    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <a href="https://www.type1j.com/" class="flex items-center gap-2.5 group">
-        <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-red-600/30 to-amber-500/20 border border-red-500/50 flex items-center justify-center text-base shadow">🧟</div>
-        <div>
-          <div class="font-display text-xs sm:text-sm font-black tracking-wide text-white leading-none group-hover:text-red-300 transition">
+  <!-- HUB HEADER (Non-sticky; brand + auth on 1 compact row) -->
+  <header class="border-b border-stone-800/80 bg-obsidian/95">
+    <div class="mx-auto max-w-[1440px] px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+      <a href="https://www.type1j.com/" class="flex items-center gap-2.5 group min-w-0">
+        <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-red-600/30 to-amber-500/20 border border-red-500/50 flex items-center justify-center text-base shadow shrink-0">🧟</div>
+        <div class="min-w-0">
+          <div class="font-display text-xs sm:text-sm font-black tracking-wide text-white leading-none group-hover:text-red-300 transition truncate">
             7 DAYS TO DIE <span class="text-red-400">V2.0 HUB</span>
           </div>
-          <div class="text-[10px] text-stone-400 mt-0.5">Type 1 J &bull; Blood Moon, Traders, Armor &amp; Storm's Brewing</div>
+          <div class="text-[10px] text-stone-400 mt-0.5 truncate">Type 1 J &bull; Blood Moon, Traders, Armor &amp; Storm's Brewing</div>
         </div>
       </a>
 
-      <nav class="flex flex-wrap items-center gap-1 bg-slatepanel border border-stone-800 rounded-xl p-1" aria-label="7 Days to Die sections">
-        <button type="button" data-tab="horde" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-red-600 text-white shadow transition">🩸 Horde &amp; Zombies</button>
-        <button type="button" data-tab="armor" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🛡️ Armor &amp; Builds</button>
-        <button type="button" data-tab="biomes" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🗺️ Biomes &amp; Traders</button>
-        <button type="button" data-tab="magazines" class="sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🔧 Magazines &amp; Gear</button>
-      </nav>
-
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div class="flex items-center gap-1.5 shrink-0">
         <div id="sd-auth-wrap" class="flex items-center gap-1.5">
-          <button type="button" id="sd-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition cursor-pointer">
+          <button type="button" id="sd-auth-open-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition cursor-pointer whitespace-nowrap">
             <span>👤 Log In</span>
           </button>
           <div id="sd-auth-user-pill" class="hidden items-center gap-1.5 rounded-lg bg-slatepanel border border-red-500/40 px-2.5 py-1 text-xs">
-            <span class="text-amber-300 font-semibold">👤 <span id="sd-auth-username-label"></span></span>
-            <button type="button" id="sd-sync-btn" class="rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-200 transition">☁️ Sync</button>
-            <button type="button" id="sd-logout-btn" class="rounded bg-stone-800 hover:bg-rose-500/20 border border-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300 hover:text-rose-300 transition">Out</button>
+            <span class="text-amber-300 font-semibold max-w-[100px] sm:max-w-none truncate">👤 <span id="sd-auth-username-label"></span></span>
+            <button type="button" id="sd-sync-btn" class="rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-bold text-amber-200 transition whitespace-nowrap">☁️ Sync</button>
+            <button type="button" id="sd-logout-btn" class="rounded bg-stone-800 hover:bg-rose-500/20 border border-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300 hover:text-rose-300 transition whitespace-nowrap">Out</button>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-4 space-y-4">
+  <!-- SLIM STICKY 4-TAB NAVIGATION -->
+  <nav id="sd-sticky-nav" aria-label="7 Days to Die sections" class="sticky top-0 z-30 border-b border-stone-800/90 bg-obsidian/95 backdrop-blur-md">
+    <div class="relative mx-auto max-w-[1440px] px-3 sm:px-5 py-1.5">
+      <div id="sd-nav-scroll" class="sd-tab-scroll flex flex-nowrap items-center gap-1 overflow-x-auto pr-8 md:pr-0">
+        <button type="button" data-tab="horde" class="sd-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold bg-red-600 text-white shadow transition">🩸 Horde &amp; Zombies</button>
+        <button type="button" data-tab="armor" class="sd-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🛡️ Armor &amp; Builds</button>
+        <button type="button" data-tab="biomes" class="sd-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🗺️ Biomes &amp; Traders</button>
+        <button type="button" data-tab="magazines" class="sd-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition">🔧 Magazines &amp; Gear</button>
+      </div>
+      <div id="sd-nav-fade" class="md:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-obsidian via-obsidian/85 to-transparent transition-opacity duration-200" aria-hidden="true"></div>
+    </div>
+  </nav>
 
-    <!-- MAIN PAGE SURVIVOR & BLOOD MOON COUNTDOWN STRIP -->
-    <div class="rounded-2xl bg-slatepanel border border-red-500/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="font-display text-[11px] font-extrabold uppercase tracking-wider text-red-400">🩸 Live Survivor Status</span>
-        <div class="flex flex-wrap items-center gap-2 rounded-xl bg-obsidian border border-stone-800 px-2.5 py-1.5">
-          <label class="text-stone-400">Day <input id="sd-day" type="number" min="1" max="999" value="1" class="w-12 ml-1 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-amber-300" /></label>
-          <label class="text-stone-400">Lvl <input id="sd-level" type="number" min="1" max="300" value="1" class="w-12 ml-1 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-cyan-300" /></label>
-          <label class="text-stone-400">Deaths <input id="sd-deaths" type="number" min="0" max="999" value="0" class="w-11 ml-1 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-rose-300" /></label>
-          <select id="sd-diff" class="rounded bg-slatepanel border border-stone-700 px-1.5 py-0.5 text-[11px] font-semibold text-stone-200">
-            <option value="1.0">Scavenger (1.0x)</option>
-            <option value="1.2" selected>Adventurer/Nomad (1.2x)</option>
-            <option value="1.5">Warrior (1.5x)</option>
-            <option value="2.0">Survivalist (2.0x)</option>
-            <option value="2.5">Insane (2.5x)</option>
-          </select>
-          <select id="sd-freq" class="rounded bg-slatepanel border border-stone-700 px-1.5 py-0.5 text-[11px] font-semibold text-red-300">
-            <option value="7" selected>Horde Every 7d</option>
-            <option value="5">Every 5d</option>
-            <option value="10">Every 10d</option>
-          </select>
-        </div>
+  <main class="mx-auto max-w-[1440px] w-full flex-1 px-3 sm:px-5 py-3.5 sm:py-4 space-y-3.5 sm:space-y-4">
+
+    <!-- MAIN PAGE SURVIVOR & BLOOD MOON COUNTDOWN STRIP (Collapsible on <640px, Always Open on sm+) -->
+    <div class="rounded-2xl bg-slatepanel border border-red-500/35 px-3 sm:px-3.5 py-2 sm:py-2.5 space-y-2 text-xs">
+      <div class="flex sm:hidden items-center justify-between gap-2">
+        <button type="button" id="sd-status-toggle-btn" aria-expanded="false" aria-controls="sd-status-panel" class="flex-1 min-w-0 flex items-center justify-between gap-2 rounded-xl bg-obsidian border border-stone-800 px-2.5 py-1.5 text-left">
+          <span class="font-display text-[10px] font-extrabold uppercase tracking-wider text-red-400 whitespace-nowrap shrink-0">🩸 Status</span>
+          <span class="flex items-center gap-1.5 text-[11px] text-stone-300 whitespace-nowrap shrink-0">
+            <span id="sd-status-mobile-summary" class="font-mono text-[11px] text-amber-300 whitespace-nowrap">Day 1 &middot; GS 2 &middot; BM D7</span>
+            <span id="sd-status-caret" class="text-stone-400 transition-transform">▾</span>
+          </span>
+        </button>
+        <a href="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" class="rounded-xl bg-obsidian border border-cyan-500/35 px-2.5 py-1.5 text-[11px] font-bold text-cyan-300 whitespace-nowrap shrink-0">📚 Guide</a>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="rounded-xl bg-obsidian border border-amber-500/40 px-3 py-1.5 font-mono">
-          <span class="text-stone-400 text-[10px]">GAME STAGE:</span>
-          <span id="sd-gs-out" class="text-sm font-black text-amber-300 ml-1">2</span>
+      <div id="sd-status-panel" class="hidden sm:flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="hidden xl:inline font-display text-[11px] font-extrabold uppercase tracking-wider text-red-400 whitespace-nowrap">🩸 Live Survivor Status</span>
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 rounded-xl bg-obsidian border border-stone-800 px-2 py-1">
+            <label class="text-stone-400 whitespace-nowrap">Day <input id="sd-day" type="number" min="1" max="999" value="1" class="w-11 ml-0.5 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-amber-300" /></label>
+            <label class="text-stone-400 whitespace-nowrap">Lvl <input id="sd-level" type="number" min="1" max="300" value="1" class="w-11 ml-0.5 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-cyan-300" /></label>
+            <label class="text-stone-400 whitespace-nowrap">Deaths <input id="sd-deaths" type="number" min="0" max="999" value="0" class="w-10 ml-0.5 rounded bg-slatepanel border border-stone-700 px-1 py-0.5 text-center font-mono font-bold text-rose-300" /></label>
+            <select id="sd-diff" class="rounded bg-slatepanel border border-stone-700 px-1.5 py-0.5 text-[11px] font-semibold text-stone-200">
+              <option value="1.0">Scavenger (1.0x)</option>
+              <option value="1.2" selected>Adventurer/Nomad (1.2x)</option>
+              <option value="1.5">Warrior (1.5x)</option>
+              <option value="2.0">Survivalist (2.0x)</option>
+              <option value="2.5">Insane (2.5x)</option>
+            </select>
+            <select id="sd-freq" class="rounded bg-slatepanel border border-stone-700 px-1.5 py-0.5 text-[11px] font-semibold text-red-300">
+              <option value="7" selected>Horde Every 7d</option>
+              <option value="5">Every 5d</option>
+              <option value="10">Every 10d</option>
+            </select>
+          </div>
         </div>
-        <div id="sd-horde-badge" class="rounded-xl bg-red-950/60 border border-red-500/50 px-3 py-1.5 font-mono text-xs font-black text-red-200">
-          Next Blood Moon: Day 7 (6d left)
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div class="rounded-xl bg-obsidian border border-amber-500/40 px-2.5 py-1 font-mono whitespace-nowrap">
+            <span class="text-stone-400 text-[10px]">GS:</span>
+            <span id="sd-gs-out" class="text-sm font-black text-amber-300 ml-1">2</span>
+          </div>
+          <div id="sd-horde-badge" class="rounded-xl bg-red-950/60 border border-red-500/50 px-2.5 py-1 font-mono text-xs font-black text-red-200 whitespace-nowrap">
+            Next Blood Moon: Day 7 (6d left)
+          </div>
+          <a href="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" class="text-[11px] font-bold text-cyan-300 hover:underline hidden sm:inline whitespace-nowrap">📚 Guide &rarr;</a>
         </div>
-        <a href="https://www.type1j.com/guides/7-days-to-die-horde-night-trader-progression-guide/" class="text-[11px] font-bold text-cyan-300 hover:underline hidden sm:inline">📚 Strategy Guide &rarr;</a>
       </div>
     </div>
 
@@ -308,9 +329,9 @@
       <!-- Top Forecast & Horde Prep Strip -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <div class="lg:col-span-5 rounded-2xl bg-slatepanel border border-stone-800 p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <h1 class="font-display text-xs font-extrabold uppercase tracking-wider text-red-400">Live Horde Wave Threat Forecast</h1>
-            <span id="sd-tier-pill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">Early Game</span>
+            <span id="sd-tier-pill" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 whitespace-nowrap shrink-0">Early Horde</span>
           </div>
           <p id="sd-forecast-text" class="text-xs text-stone-300 leading-relaxed"></p>
           <div class="text-[11px] text-stone-400 bg-obsidian border border-stone-800 rounded-xl p-2.5">
@@ -321,7 +342,7 @@
         <div class="lg:col-span-7 rounded-2xl bg-slatepanel border border-stone-800 p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-amber-400">🛡️ Pre-Horde Night Prep Checklist</h2>
-            <button type="button" id="reset-horde-prep-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-stone-700 px-2.5 py-1 text-[10px] font-bold text-stone-300">↺ Reset for Next Week</button>
+            <button type="button" id="reset-horde-prep-btn" class="rounded-lg bg-obsidian hover:bg-slatecard border border-stone-700 px-2.5 py-1 text-[10px] font-bold text-stone-300 whitespace-nowrap shrink-0 transition">↺ Reset Week</button>
           </div>
           <div id="horde-prep-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
         </div>
@@ -331,7 +352,10 @@
       <div class="space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="font-display text-sm font-black text-white">Special Zombies &amp; Blood Moon Threats (Click Any Card for Counter-Tactics)</h2>
-          <input id="z-search" type="text" placeholder="Search zombie (demolisher, screamer, cop, blue...)" class="w-full sm:w-64 rounded-xl bg-slatepanel border border-stone-700 px-3 py-1.5 text-xs text-stone-100 focus:border-red-500 focus:outline-none" />
+          <div class="flex items-center gap-1.5 w-full sm:w-auto">
+            <input id="z-search" type="text" placeholder="Search zombie, threat, or counter..." class="flex-1 sm:w-64 rounded-xl bg-slatepanel border border-stone-700 px-3 py-1.5 text-xs text-stone-100 focus:border-red-500 focus:outline-none" />
+            <button type="button" id="z-reset-btn" class="rounded-xl bg-slatecard hover:bg-stone-700 border border-stone-700 px-2.5 py-1.5 text-xs font-semibold text-stone-200 transition whitespace-nowrap shrink-0">Reset</button>
+          </div>
         </div>
         <div id="zombies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
       </div>
@@ -342,18 +366,23 @@
     <!-- =================================================================== -->
     <section id="tab-armor" class="hidden space-y-5">
       <div class="rounded-2xl bg-slatepanel border border-stone-800 p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div>
             <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">1.0 / V2.0 Overhauled Armor Sets</div>
             <h2 class="font-display text-base sm:text-lg font-black text-white">All 15 Armor Sets (Click Any Set for Full Piece Perks &amp; Set Bonus)</h2>
             <p class="text-xs text-stone-400 mt-0.5">Pro tip: Mix &amp; match best-in-slot pieces (like <strong>Preacher Gloves</strong> + <strong>Nerd Outfit</strong> for reading magazines + <strong>Rogue Hood</strong> for looting)!</p>
           </div>
-          <div class="flex flex-wrap gap-1 text-[11px] font-bold">
-            <button type="button" data-aweight="All" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-red-600 text-white">All (15)</button>
-            <button type="button" data-aweight="Light" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300">Light (5)</button>
-            <button type="button" data-aweight="Medium" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300">Medium (6)</button>
-            <button type="button" data-aweight="Heavy" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300">Heavy (4)</button>
+          <div class="flex items-center gap-1.5 w-full sm:w-auto">
+            <input id="armor-search" type="text" placeholder="Search set, piece, or perk (nerd, loot, barter)..." class="flex-1 sm:w-64 rounded-xl bg-obsidian border border-stone-700 px-3 py-1.5 text-xs text-stone-100 focus:border-amber-400 focus:outline-none" />
+            <button type="button" id="armor-reset-btn" class="rounded-xl bg-slatecard hover:bg-stone-700 border border-stone-700 px-2.5 py-1.5 text-xs font-semibold text-stone-200 transition whitespace-nowrap shrink-0">Reset</button>
           </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          <span class="text-stone-500 uppercase text-[10px]">Weight:</span>
+          <button type="button" data-aweight="All" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-red-600 text-white transition">All (15)</button>
+          <button type="button" data-aweight="Light" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-cyan-500/40 text-cyan-300 hover:border-cyan-400 transition">Light (5)</button>
+          <button type="button" data-aweight="Medium" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-amber-500/40 text-amber-300 hover:border-amber-400 transition">Medium (6)</button>
+          <button type="button" data-aweight="Heavy" class="sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-rose-500/40 text-rose-300 hover:border-rose-400 transition">Heavy (4)</button>
         </div>
         <div id="armor-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
       </div>
@@ -416,9 +445,11 @@
               <div class="text-[10px] font-bold uppercase text-amber-400">Workstation Crafting</div>
               <h2 class="font-display text-base font-black text-white">🔨 Forge Ahead Magazines</h2>
             </div>
-            <div class="flex items-center gap-1.5 font-mono text-xs">
-              <input id="mag-forge" type="number" min="0" max="75" value="0" class="w-16 rounded-lg bg-obsidian border border-amber-500/50 px-2 py-1 text-center font-bold text-amber-300" />
-              <span class="text-stone-400">/ 75</span>
+            <div class="flex items-center gap-1 font-mono text-xs shrink-0">
+              <button type="button" data-mag-target="forge" data-mag-delta="-1" class="sd-mag-step touch-manipulation rounded-lg bg-obsidian hover:bg-slatecard border border-stone-700 px-2 py-1 font-bold text-stone-200 transition" aria-label="Decrease Forge Ahead magazines">&minus;</button>
+              <input id="mag-forge" type="number" min="0" max="75" value="0" class="w-14 rounded-lg bg-obsidian border border-amber-500/50 px-1.5 py-1 text-center font-bold text-amber-300" />
+              <button type="button" data-mag-target="forge" data-mag-delta="1" class="sd-mag-step touch-manipulation rounded-lg bg-obsidian hover:bg-slatecard border border-amber-500/40 px-2 py-1 font-bold text-amber-300 transition" aria-label="Increase Forge Ahead magazines">+</button>
+              <span class="text-stone-400 whitespace-nowrap shrink-0 ml-0.5">/ 75</span>
             </div>
           </div>
           <div id="ws-milestones-list" class="space-y-2 text-xs"></div>
@@ -431,9 +462,11 @@
               <div class="text-[10px] font-bold uppercase text-cyan-400">Vehicle Progression</div>
               <h2 class="font-display text-base font-black text-white">🏍️ Vehicle Adventures Magazines</h2>
             </div>
-            <div class="flex items-center gap-1.5 font-mono text-xs">
-              <input id="mag-veh" type="number" min="0" max="100" value="0" class="w-16 rounded-lg bg-obsidian border border-cyan-500/50 px-2 py-1 text-center font-bold text-cyan-300" />
-              <span class="text-stone-400">/ 100</span>
+            <div class="flex items-center gap-1 font-mono text-xs shrink-0">
+              <button type="button" data-mag-target="veh" data-mag-delta="-1" class="sd-mag-step touch-manipulation rounded-lg bg-obsidian hover:bg-slatecard border border-stone-700 px-2 py-1 font-bold text-stone-200 transition" aria-label="Decrease Vehicle Adventures magazines">&minus;</button>
+              <input id="mag-veh" type="number" min="0" max="100" value="0" class="w-14 rounded-lg bg-obsidian border border-cyan-500/50 px-1.5 py-1 text-center font-bold text-cyan-300" />
+              <button type="button" data-mag-target="veh" data-mag-delta="1" class="sd-mag-step touch-manipulation rounded-lg bg-obsidian hover:bg-slatecard border border-cyan-500/40 px-2 py-1 font-bold text-cyan-300 transition" aria-label="Increase Vehicle Adventures magazines">+</button>
+              <span class="text-stone-400 whitespace-nowrap shrink-0 ml-0.5">/ 100</span>
             </div>
           </div>
           <div id="veh-milestones-list" class="space-y-2 text-xs"></div>
@@ -460,9 +493,10 @@
   </main>
 
   <!-- DETAIL POP-OUT MODAL -->
-  <div id="sd-detail-modal" class="detail-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
-    <div class="w-full max-w-xl rounded-2xl bg-slatepanel border border-red-500/45 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
-      <div id="sd-modal-body" class="p-5 overflow-y-auto space-y-3.5 flex-1"></div>
+  <div id="sd-detail-modal" role="dialog" aria-modal="true" class="detail-modal fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-sm">
+    <div class="relative w-full max-w-xl rounded-2xl bg-slatepanel border border-red-500/45 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <button type="button" id="close-sd-detail-x" class="close-detail-modal-btn absolute top-3 right-3 z-10 rounded-lg bg-obsidian/85 hover:bg-stone-800 border border-stone-700 px-2.5 py-1 text-xs font-bold text-stone-300 hover:text-white transition" aria-label="Close detail modal">✕</button>
+      <div id="sd-modal-body" class="p-5 pr-12 overflow-y-auto space-y-3.5 flex-1"></div>
       <div class="px-5 py-3 border-t border-stone-800 bg-obsidian/90 flex justify-end">
         <button type="button" class="close-detail-modal-btn rounded-lg bg-slatecard hover:bg-stone-700 border border-stone-700 px-4 py-1.5 text-xs font-bold text-white transition">Close</button>
       </div>
@@ -470,7 +504,7 @@
   </div>
 
   <!-- UNIFIED AUTH MODAL -->
-  <div id="sd-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+  <div id="sd-auth-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl bg-slatepanel border border-stone-700 shadow-2xl overflow-hidden">
       <div class="p-4 border-b border-stone-800 flex items-center justify-between">
         <div>
@@ -543,7 +577,7 @@
           <span>&bull;</span>
           <a href="https://www.type1j.com/bg3builds/" class="text-amber-400 hover:underline">BG3 Builds</a>
           <span>&bull;</span>
-          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld 1.0</a>
+          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld v1.1</a>
           <span>&bull;</span>
           <a href="https://www.type1j.com/deadbydaylight/" class="text-rose-400 hover:underline">Dead by Daylight</a>
           <span>&bull;</span>
@@ -600,7 +634,9 @@
     ];
 
     const state = {
+      activeTab: 'horde',
       zSearch: '',
+      armorSearch: '',
       armorWeight: 'All',
       currentUser: null,
       authMode: 'login',
@@ -616,6 +652,75 @@
         biomesCleared: {}
       }
     };
+
+    const SD_VALID_TABS = ['horde', 'armor', 'biomes', 'magazines'];
+    const SD_HASH_ALIASES = { traders: 'biomes' };
+
+    const WEIGHT_ACTIVE_CLS = {
+      All: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-red-600 text-white transition',
+      Light: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-cyan-400 text-obsidian transition',
+      Medium: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-amber-400 text-obsidian transition',
+      Heavy: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-rose-500 text-white transition'
+    };
+    const WEIGHT_INACTIVE_CLS = {
+      All: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300 hover:border-stone-500 transition',
+      Light: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-cyan-500/40 text-cyan-300 hover:border-cyan-400 transition',
+      Medium: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-amber-500/40 text-amber-300 hover:border-amber-400 transition',
+      Heavy: 'sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-rose-500/40 text-rose-300 hover:border-rose-400 transition'
+    };
+
+    function syncWeightBtns() {
+      document.querySelectorAll('.sd-weight-btn').forEach(b => {
+        const w = b.dataset.aweight;
+        b.className = w === state.armorWeight ? (WEIGHT_ACTIVE_CLS[w] || WEIGHT_ACTIVE_CLS.All) : (WEIGHT_INACTIVE_CLS[w] || WEIGHT_INACTIVE_CLS.All);
+      });
+    }
+
+    function setDetailModalLock(locked) {
+      if (window.__t1jScrollLock && typeof window.__t1jScrollLock.set === 'function') {
+        window.__t1jScrollLock.set('sd-detail', locked);
+      } else {
+        document.body.style.overflow = locked ? 'hidden' : '';
+      }
+    }
+
+    function updateSdNavFade() {
+      const scroller = document.getElementById('sd-nav-scroll');
+      const fade = document.getElementById('sd-nav-fade');
+      if (!scroller || !fade) return;
+      const atEnd = (scroller.scrollLeft + scroller.clientWidth) >= (scroller.scrollWidth - 4);
+      fade.classList.toggle('opacity-0', atEnd || scroller.scrollWidth <= scroller.clientWidth + 2);
+    }
+
+    function scrollActiveSdNavIntoView() {
+      if (window.innerWidth >= 768) return;
+      const activeBtn = document.querySelector(`.sd-tab-btn[data-tab="${state.activeTab}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+      setTimeout(updateSdNavFade, 160);
+    }
+
+    function parseSdHashRoute() {
+      const raw = (window.location.hash || '').replace(/^#/, '').trim().toLowerCase();
+      const mapped = SD_HASH_ALIASES[raw] || raw;
+      return SD_VALID_TABS.includes(mapped) ? mapped : 'horde';
+    }
+
+    function switchTab(tabId, opts) {
+      const t = SD_VALID_TABS.includes(tabId) ? tabId : 'horde';
+      state.activeTab = t;
+      SD_VALID_TABS.forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== t));
+      document.querySelectorAll('.sd-tab-btn').forEach(b => {
+        b.className = b.dataset.tab === t
+          ? 'sd-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold bg-red-600 text-white shadow transition'
+          : 'sd-tab-btn shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition';
+      });
+      if (!opts || opts.updateHash !== false) {
+        try { history.replaceState(null, '', `#${t}`); } catch (e) {}
+      }
+      scrollActiveSdNavIntoView();
+    }
 
     function escapeHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -651,26 +756,36 @@
         ? `🚨 BLOOD MOON TONIGHT (Day ${day} — 22:00)!`
         : `Next Blood Moon: Day ${nextHorde} (${daysLeft}d left)`;
       badge.className = isTonight
-        ? 'rounded-xl bg-red-600 border border-amber-400 px-3 py-1.5 font-mono text-xs font-black text-white animate-pulse'
-        : 'rounded-xl bg-red-950/60 border border-red-500/50 px-3 py-1.5 font-mono text-xs font-black text-red-200';
+        ? 'rounded-xl bg-red-600 border border-amber-400 px-2.5 py-1 font-mono text-xs font-black text-white animate-pulse whitespace-nowrap'
+        : 'rounded-xl bg-red-950/60 border border-red-500/50 px-2.5 py-1 font-mono text-xs font-black text-red-200 whitespace-nowrap';
+
+      const mobileSum = document.getElementById('sd-status-mobile-summary');
+      if (mobileSum) {
+        mobileSum.textContent = isTonight
+          ? `Day ${day} · GS ${gs} · 🚨 Tonight`
+          : `Day ${day} · GS ${gs} · BM D${nextHorde}`;
+        mobileSum.className = isTonight
+          ? 'font-mono text-[11px] font-bold text-red-300 whitespace-nowrap'
+          : 'font-mono text-[11px] text-amber-300 whitespace-nowrap';
+      }
 
       const pill = document.getElementById('sd-tier-pill');
       const txt = document.getElementById('sd-forecast-text');
       if (gs < 40) {
         pill.textContent = 'Early Horde';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 whitespace-nowrap shrink-0';
         txt.textContent = 'Expect standard walkers, runners, dogs, and occasional Spider Zombies. Cobblestone fighting positions + wooden hatches and pipe weapons handle this tier cleanly.';
       } else if (gs < 80) {
         pill.textContent = 'Mid Horde (Ferals & Cops)';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 whitespace-nowrap shrink-0';
         txt.textContent = 'Feral zombies, Infected Police Officers (acid spit + blasts!), Vultures, and Feral Wights enter the wave pool. Upgrade chokepoint blocks to Concrete and add roof bars!';
       } else if (gs < 140) {
         pill.textContent = 'High Horde (Radiated!)';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/40 text-orange-300';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/40 text-orange-300 whitespace-nowrap shrink-0';
         txt.textContent = 'Radiated green zombies (rapid health regen!), Radiated Cops, and Dire Wolves swarm heavily. Install Rad Remover mods and set up Electric Fence Posts to hold the chokepoint!';
       } else {
         pill.textContent = 'Endgame (Demolishers & V2.0)';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-red-500/20 border border-red-500/50 text-red-200';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-red-500/20 border border-red-500/50 text-red-200 whitespace-nowrap shrink-0';
         txt.textContent = 'Full Endgame Blood Moon: Demolishers (HEADSHOT ONLY!), V2.0 Charged Blue & Infernal Orange variants, and Mutated zombies. Forged Steel blocks, AP ammo, and stun/electric control are critical!';
       }
     }
@@ -686,7 +801,17 @@
     function renderZombies() {
       const q = state.zSearch.trim().toLowerCase();
       const list = ZOMBIES.filter(z => !q || `${z.name} ${z.tier} ${z.danger} ${z.weakspot} ${z.counter}`.toLowerCase().includes(q));
-      document.getElementById('zombies-grid').innerHTML = list.map(z => `
+      const grid = document.getElementById('zombies-grid');
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-slatepanel border border-stone-800 p-6 text-center space-y-2.5">
+            <div class="text-sm font-display font-bold text-stone-200">🧟 No Matching Zombies Found</div>
+            <p class="text-xs text-stone-400">Try another threat name or clear your search filter.</p>
+            <button type="button" data-reset-z="1" class="rounded-lg bg-red-600 hover:bg-red-500 px-3.5 py-1.5 text-xs font-bold text-white transition">Reset Search</button>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(z => `
         <button type="button" data-open-z="${z.id}" class="text-left rounded-2xl bg-slatepanel hover:bg-slatecard/80 border border-stone-800 hover:border-red-500/50 p-3.5 space-y-2 transition group">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -703,8 +828,23 @@
     }
 
     function renderArmor() {
-      const list = ARMOR_SETS.filter(a => state.armorWeight === 'All' || a.weight === state.armorWeight);
-      document.getElementById('armor-grid').innerHTML = list.map(a => {
+      const q = state.armorSearch.trim().toLowerCase();
+      const list = ARMOR_SETS.filter(a => {
+        if (state.armorWeight !== 'All' && a.weight !== state.armorWeight) return false;
+        if (!q) return true;
+        return `${a.name} ${a.weight} ${a.role} ${a.helmet} ${a.outfit} ${a.gloves} ${a.boots} ${a.setBonus}`.toLowerCase().includes(q);
+      });
+      const grid = document.getElementById('armor-grid');
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl bg-obsidian border border-stone-800 p-6 text-center space-y-2.5">
+            <div class="text-sm font-display font-bold text-stone-200">🛡️ No Matching Armor Sets</div>
+            <p class="text-xs text-stone-400">No armor sets match your current weight filter and search query.</p>
+            <button type="button" data-reset-armor="1" class="rounded-lg bg-red-600 hover:bg-red-500 px-3.5 py-1.5 text-xs font-bold text-white transition">Reset Filters</button>
+          </div>`;
+        return;
+      }
+      grid.innerHTML = list.map(a => {
         const wCls = a.weight === 'Light' ? 'text-cyan-300 border-cyan-500/40 bg-cyan-500/10' : a.weight === 'Medium' ? 'text-amber-300 border-amber-500/40 bg-amber-500/10' : 'text-rose-300 border-rose-500/40 bg-rose-500/10';
         return `
         <button type="button" data-open-armor="${a.id}" class="text-left rounded-xl bg-obsidian hover:bg-slatecard/80 border border-stone-800 hover:border-amber-400/60 p-3 space-y-2 transition group">
@@ -724,8 +864,8 @@
       document.getElementById('biomes-grid').innerHTML = BIOMES.map(b => {
         const cleared = !!(state.save.biomesCleared && state.save.biomesCleared[b.id]);
         return `
-        <article class="rounded-2xl bg-slatepanel border border-stone-800 hover:border-amber-400/60 p-4 flex flex-col justify-between gap-3 transition group">
-          <div data-open-biome="${b.id}" class="cursor-pointer space-y-2">
+        <article class="rounded-2xl bg-slatepanel border ${cleared ? 'border-emerald-500/50' : 'border-stone-800'} hover:border-amber-400/60 p-4 flex flex-col justify-between gap-3 transition group">
+          <button type="button" data-open-biome="${b.id}" class="w-full text-left space-y-2 focus:outline-none">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span class="text-2xl">${b.icon}</span>
@@ -734,14 +874,14 @@
                   <h3 class="font-display text-sm font-extrabold text-white group-hover:text-amber-300">${escapeHtml(b.name)}</h3>
                 </div>
               </div>
-              <span class="text-[10px] font-bold text-cyan-400">Details &nearr;</span>
+              <span class="text-[10px] font-bold text-cyan-400 shrink-0">Details &nearr;</span>
             </div>
             <div class="text-xs text-stone-200 font-semibold">🤝 ${escapeHtml(b.trader)} <span class="text-stone-400 font-normal">(${escapeHtml(b.specialty)})</span></div>
             <div class="text-[11px] text-emerald-300 font-mono">${escapeHtml(b.lootBonus)}</div>
-          </div>
-          <label class="pt-2 border-t border-stone-800 inline-flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
+          </button>
+          <label class="pt-2 border-t border-stone-800 inline-flex items-center gap-2 text-[11px] ${cleared ? 'text-emerald-300 font-semibold' : 'text-stone-300'} cursor-pointer">
             <input type="checkbox" data-biome="${b.id}" class="biome-cb accent-amber-400" ${cleared ? 'checked' : ''} />
-            <span>✓ Trade Route &amp; V2.0 Challenges Done</span>
+            <span>${cleared ? '✓ ' : ''}Trade Route &amp; V2.0 Challenges Done</span>
           </label>
         </article>`;
       }).join('');
@@ -754,8 +894,8 @@
         const ok = fVal >= m.req;
         return `
         <div class="rounded-xl p-2.5 border flex items-center justify-between gap-2 ${ok ? 'bg-emerald-950/35 border-emerald-500/45' : 'bg-obsidian border-stone-800'}">
-          <div><div class="font-bold ${ok ? 'text-emerald-300' : 'text-white'}">${ok ? '✓ ' : ''}${escapeHtml(m.name)}</div><div class="text-[10px] text-stone-400">${escapeHtml(m.note)}</div></div>
-          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slatepanel text-amber-300'}">${m.req} mags</span>
+          <div class="min-w-0"><div class="font-bold ${ok ? 'text-emerald-300' : 'text-white'}">${ok ? '✓ ' : ''}${escapeHtml(m.name)}</div><div class="text-[10px] text-stone-400">${escapeHtml(m.note)}</div></div>
+          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded whitespace-nowrap shrink-0 ${ok ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slatepanel text-amber-300'}">${m.req} mags</span>
         </div>`;
       }).join('');
 
@@ -763,8 +903,8 @@
         const ok = vVal >= m.req;
         return `
         <div class="rounded-xl p-2.5 border flex items-center justify-between gap-2 ${ok ? 'bg-cyan-950/35 border-cyan-500/45' : 'bg-obsidian border-stone-800'}">
-          <div><div class="font-bold ${ok ? 'text-cyan-300' : 'text-white'}">${ok ? '✓ ' : ''}${escapeHtml(m.name)}</div><div class="text-[10px] text-stone-400">${escapeHtml(m.note)}</div></div>
-          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${ok ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slatepanel text-cyan-200'}">${m.req} mags</span>
+          <div class="min-w-0"><div class="font-bold ${ok ? 'text-cyan-300' : 'text-white'}">${ok ? '✓ ' : ''}${escapeHtml(m.name)}</div><div class="text-[10px] text-stone-400">${escapeHtml(m.note)}</div></div>
+          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded whitespace-nowrap shrink-0 ${ok ? 'bg-cyan-500/20 text-cyan-300' : 'bg-slatepanel text-cyan-200'}">${m.req} mags</span>
         </div>`;
       }).join('');
     }
@@ -773,6 +913,15 @@
       document.getElementById('sd-modal-body').innerHTML = inner;
       const m = document.getElementById('sd-detail-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      setDetailModalLock(true);
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('sd-detail-modal');
+      if (!m || m.classList.contains('hidden')) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      setDetailModalLock(false);
     }
 
     // Persistence & Cloud Sync
@@ -825,16 +974,25 @@
 
     // Event bindings
     document.querySelectorAll('.sd-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.tab;
-        ['horde', 'armor', 'biomes', 'magazines'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== t));
-        document.querySelectorAll('.sd-tab-btn').forEach(b => {
-          b.className = b.dataset.tab === t
-            ? 'sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold bg-red-600 text-white shadow transition'
-            : 'sd-tab-btn rounded-lg px-3 py-1.5 text-xs font-bold text-stone-300 hover:text-white hover:bg-slatecard transition';
-        });
-      });
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab, { updateHash: true }));
     });
+    window.addEventListener('hashchange', () => switchTab(parseSdHashRoute(), { updateHash: false }));
+    const sdNavScroller = document.getElementById('sd-nav-scroll');
+    if (sdNavScroller) sdNavScroller.addEventListener('scroll', updateSdNavFade, { passive: true });
+    window.addEventListener('resize', updateSdNavFade);
+
+    const statusToggleBtn = document.getElementById('sd-status-toggle-btn');
+    const statusPanel = document.getElementById('sd-status-panel');
+    const statusCaret = document.getElementById('sd-status-caret');
+    if (statusToggleBtn && statusPanel) {
+      statusToggleBtn.addEventListener('click', () => {
+        const isOpen = !statusPanel.classList.contains('hidden');
+        statusPanel.classList.toggle('hidden', isOpen);
+        statusPanel.classList.toggle('flex', !isOpen);
+        statusToggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        if (statusCaret) statusCaret.style.transform = isOpen ? '' : 'rotate(180deg)';
+      });
+    }
 
     ['sd-day', 'sd-level', 'sd-deaths', 'sd-diff', 'sd-freq'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
@@ -856,8 +1014,16 @@
     });
     document.getElementById('reset-horde-prep-btn').addEventListener('click', () => { state.save.prep = {}; renderHordePrep(); pushCloud(true); showToast('Horde prep checklist reset!'); });
 
+    function resetZombiesFilter() {
+      state.zSearch = '';
+      const el = document.getElementById('z-search');
+      if (el) el.value = '';
+      renderZombies();
+    }
     document.getElementById('z-search').addEventListener('input', e => { state.zSearch = e.target.value; renderZombies(); });
+    document.getElementById('z-reset-btn').addEventListener('click', resetZombiesFilter);
     document.getElementById('zombies-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-z]')) { resetZombiesFilter(); return; }
       const b = e.target.closest('[data-open-z]');
       if (!b) return;
       const z = Z_MAP.get(b.dataset.openZ);
@@ -872,18 +1038,25 @@
         <div class="rounded-xl bg-emerald-950/25 border border-emerald-500/35 p-3 text-xs text-emerald-100 leading-relaxed"><strong class="text-emerald-300">💡 Counter-Tactic:</strong> ${escapeHtml(z.counter)}</div>`);
     });
 
+    function resetArmorFilter() {
+      state.armorWeight = 'All';
+      state.armorSearch = '';
+      const el = document.getElementById('armor-search');
+      if (el) el.value = '';
+      syncWeightBtns();
+      renderArmor();
+    }
+    document.getElementById('armor-search').addEventListener('input', e => { state.armorSearch = e.target.value; renderArmor(); });
+    document.getElementById('armor-reset-btn').addEventListener('click', resetArmorFilter);
     document.querySelectorAll('.sd-weight-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.armorWeight = btn.dataset.aweight;
-        document.querySelectorAll('.sd-weight-btn').forEach(b => {
-          b.className = b.dataset.aweight === state.armorWeight
-            ? 'sd-weight-btn rounded-lg px-2.5 py-1 bg-red-600 text-white'
-            : 'sd-weight-btn rounded-lg px-2.5 py-1 bg-obsidian border border-stone-700 text-stone-300';
-        });
+        syncWeightBtns();
         renderArmor();
       });
     });
     document.getElementById('armor-grid').addEventListener('click', e => {
+      if (e.target.closest('[data-reset-armor]')) { resetArmorFilter(); return; }
       const b = e.target.closest('[data-open-armor]');
       if (!b) return;
       const a = A_MAP.get(b.dataset.openArmor);
@@ -925,27 +1098,57 @@
       if (!cb) return;
       if (!state.save.biomesCleared) state.save.biomesCleared = {};
       state.save.biomesCleared[cb.dataset.biome] = cb.checked;
+      renderBiomes();
       pushCloud(true);
     });
 
+    function clampInt(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
     ['mag-forge', 'mag-veh'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
-        state.save.forgeMag = parseInt(document.getElementById('mag-forge').value || '0', 10);
-        state.save.vehMag = parseInt(document.getElementById('mag-veh').value || '0', 10);
+        state.save.forgeMag = clampInt(document.getElementById('mag-forge').value, 0, 75);
+        state.save.vehMag = clampInt(document.getElementById('mag-veh').value, 0, 100);
         renderMagazines(); pushCloud(true);
       });
     });
 
-    document.addEventListener('click', e => {
-      if (e.target.closest('.close-detail-modal-btn') || e.target.classList.contains('detail-modal')) {
-        document.getElementById('sd-detail-modal').classList.add('hidden');
-        document.getElementById('sd-detail-modal').classList.remove('flex');
-      }
+    document.querySelectorAll('.sd-mag-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.magTarget;
+        const delta = parseInt(btn.dataset.magDelta || '0', 10);
+        if (target === 'forge') {
+          const next = clampInt((state.save.forgeMag || 0) + delta, 0, 75);
+          state.save.forgeMag = next;
+          document.getElementById('mag-forge').value = next;
+        } else if (target === 'veh') {
+          const next = clampInt((state.save.vehMag || 0) + delta, 0, 100);
+          state.save.vehMag = next;
+          document.getElementById('mag-veh').value = next;
+        }
+        renderMagazines(); pushCloud(true);
+      });
     });
+
+    const detailModalEl = document.getElementById('sd-detail-modal');
+    if (detailModalEl) {
+      detailModalEl.addEventListener('click', e => {
+        if (e.target === detailModalEl || e.target.closest('.close-detail-modal-btn')) {
+          closeDetailModal();
+        }
+      });
+    }
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        document.getElementById('sd-detail-modal').classList.add('hidden');
-        document.getElementById('sd-detail-modal').classList.remove('flex');
+      if (e.key !== 'Escape') return;
+      const chromeDrawer = document.getElementById('t1j-chrome-drawer');
+      if (chromeDrawer && !chromeDrawer.classList.contains('hidden')) return;
+      const authEl = document.getElementById('sd-auth-modal');
+      if (authEl && !authEl.classList.contains('hidden')) return;
+      if (detailModalEl && !detailModalEl.classList.contains('hidden')) {
+        closeDetailModal();
       }
     });
 
@@ -992,9 +1195,12 @@
     updateHordeCalc();
     renderHordePrep();
     renderZombies();
+    syncWeightBtns();
     renderArmor();
     renderBiomes();
     renderMagazines();
+    switchTab(parseSdHashRoute(), { updateHash: false });
+    updateSdNavFade();
     restoreSession();
   </script>
 
