@@ -227,6 +227,10 @@
     ::-webkit-scrollbar-track { background: #0b0e14; }
     ::-webkit-scrollbar-thumb { background: #26324a; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #fa9549; }
+    .sat-scroll-strip { scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+    .sat-scroll-strip::-webkit-scrollbar { display: none; }
+    .bp-pan-grab { cursor: grab; }
+    .bp-pan-grabbing, .bp-pan-grabbing * { cursor: grabbing !important; user-select: none !important; }
   </style>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
@@ -300,69 +304,75 @@
   </aside>
 
 
-  <!-- SATISFACTORY HUB HEADER -->
-  <header class="sticky top-0 z-40 border-b border-orange-500/25 bg-obsidian/95 backdrop-blur-md">
-    <div class="mx-auto max-w-7xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-3">
+  <!-- NON-STICKY SATISFACTORY HUB HEADER -->
+  <header class="border-b border-orange-500/25 bg-obsidian/95">
+    <div class="mx-auto max-w-7xl px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2.5 min-w-0">
         <div class="flex items-center gap-2.5">
-          <div class="h-8 w-8 rounded-lg bg-gradient-to-br from-orange-400 to-amber-600 flex items-center justify-center font-display text-xs font-black text-obsidian shadow-lg shadow-orange-500/20">🏭</div>
-          <div>
-            <div class="font-display text-sm font-black tracking-wider text-white">SATISFACTORY <span class="text-orange-400">1.0 HUB</span></div>
-            <div class="text-[10px] font-semibold tracking-widest uppercase text-orange-400/90">FICSIT Factory Planner</div>
+          <div class="h-8 w-8 shrink-0 rounded-lg bg-gradient-to-br from-orange-400 to-amber-600 flex items-center justify-center font-display text-xs font-black text-obsidian shadow-lg shadow-orange-500/20">🏭</div>
+          <div class="min-w-0">
+            <h1 class="font-display text-sm sm:text-base font-black tracking-wider text-white leading-tight">SATISFACTORY <span class="text-orange-400">1.0 FACTORY PLANNER</span></h1>
+            <div class="text-[10px] font-semibold tracking-widest uppercase text-orange-400/90 hidden sm:block">FICSIT Flow Builder &bull; 15 Machines &bull; 152 Products &bull; 293 Recipes</div>
           </div>
         </div>
-        <a href="https://youtube.com/playlist?list=PLb7-nrRcxk8w&amp;si=iR1d1iNvnpG1Ty-6" target="_blank" rel="noopener noreferrer" data-ga-playlist="satisfactory" data-ga-placement="header" class="rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1 text-xs font-bold text-red-200 transition" title="Watch Type 1 J Satisfactory Live Stream Archives on YouTube">▶ Stream Archive</a>
       </div>
-      <div id="sat-auth-bar" class="flex items-center gap-2 text-xs">
-        <span id="sat-sync-badge" class="hidden sm:inline-flex items-center gap-1 rounded-full bg-slatepanel border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300">Local Mode</span>
-        <button type="button" id="open-sat-login-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition">👤 Log In</button>
-        <button type="button" id="open-sat-signup-btn" class="rounded-lg bg-orange-500 hover:bg-orange-400 px-3 py-1.5 font-bold text-obsidian transition">Sign Up</button>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a href="https://youtube.com/playlist?list=PLb7-nrRcxk8w&amp;si=iR1d1iNvnpG1Ty-6" target="_blank" rel="noopener noreferrer" data-ga-playlist="satisfactory" data-ga-placement="header" class="inline-flex items-center gap-1 rounded-lg bg-red-600/20 hover:bg-red-600/35 border border-red-500/45 px-2.5 py-1.5 text-[11px] font-bold text-red-200 transition whitespace-nowrap shrink-0" title="Watch Type 1 J Satisfactory Live Stream Archives on YouTube">▶ Stream Archive</a>
+        <div id="sat-auth-bar" class="flex items-center gap-2 text-xs">
+          <button type="button" id="open-sat-login-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition whitespace-nowrap shrink-0">👤 Log In</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-7xl px-4 py-6 space-y-6">
+  <!-- SLIM 1-ROW STICKY 7-TAB NAVIGATION -->
+  <nav id="sat-sticky-nav" aria-label="Satisfactory Sections" class="sticky top-0 z-30 border-b border-slate-800/90 bg-obsidian/95 backdrop-blur">
+    <div class="relative mx-auto max-w-7xl px-3 sm:px-4">
+      <div id="sat-nav-scroll" class="py-1.5 flex lg:grid lg:grid-cols-7 items-center gap-1.5 overflow-x-auto sat-scroll-strip pr-7 lg:pr-0 text-xs font-semibold">
+        <button type="button" data-section="builder" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>🏭 Flow Builder</span><span id="nav-cnt-factories" class="text-[10px] opacity-80">1</span>
+        </button>
+        <button type="button" data-section="analyzer" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>🔍 Can I Add?</span><span class="text-[10px] opacity-80">AI</span>
+        </button>
+        <button type="button" data-section="machines" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>⚙️ Machines</span><span id="nav-cnt-machines" class="text-[10px] opacity-80">15</span>
+        </button>
+        <button type="button" data-section="raw" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>⛏️ Raw Ores</span><span id="nav-cnt-raw" class="text-[10px] opacity-80">13</span>
+        </button>
+        <button type="button" data-section="products" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>📦 Products</span><span id="nav-cnt-items" class="text-[10px] opacity-80">152</span>
+        </button>
+        <button type="button" data-section="recipes" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>📜 Recipes</span><span id="nav-cnt-recipes" class="text-[10px] opacity-80">293</span>
+        </button>
+        <button type="button" data-section="unlocks" class="nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2">
+          <span>🔓 Unlocks</span><span id="nav-cnt-alts" class="text-[10px] opacity-80">0</span>
+        </button>
+      </div>
+      <div id="sat-nav-fade" class="lg:hidden pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-obsidian via-obsidian/85 to-transparent transition-opacity duration-200" aria-hidden="true"></div>
+    </div>
+  </nav>
 
-    <!-- HERO + QUICK PIONEER UNLOCKS BAR -->
-    <section class="rounded-2xl border border-orange-500/30 bg-gradient-to-br from-slatepanel via-slatepanel to-orange-950/20 p-5 shadow-xl space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="inline-flex items-center gap-2 rounded-full bg-orange-500/15 border border-orange-500/40 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-300">
-            <span>FICSIT Inc. &bull; Satisfactory 1.0+</span>
-            <span class="text-slate-600">|</span>
-            <span>Tiers 0–9 &bull; 293 Recipes &bull; Splitters, Power &amp; Blueprint</span>
-          </div>
-          <h1 class="font-display text-2xl sm:text-3xl font-black tracking-wide text-white">
-            Satisfactory 1.0 <span class="text-orange-400">Factory Flow Builder</span> &amp; Production Hub
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-            Configure your resource nodes, miners, conveyor speeds, unlocked milestones &amp; alternate recipes, design balanced production &amp; power generator flows with real splitters, mergers, and refinery byproducts, and check whether newly unlocked parts can tap into your existing factories or need new nodes.
-          </p>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0 text-center">
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Machines</div>
-            <div id="stat-machines" class="font-display text-lg font-black text-orange-400">15</div>
-          </div>
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Products</div>
-            <div id="stat-items" class="font-display text-lg font-black text-cyan-300">152</div>
-          </div>
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Recipes</div>
-            <div id="stat-recipes" class="font-display text-lg font-black text-emerald-300">276</div>
-          </div>
-          <div class="rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Saved Factories</div>
-            <div id="stat-factories" class="font-display text-lg font-black text-amber-300">1</div>
-          </div>
-        </div>
+  <main class="mx-auto max-w-7xl px-3 sm:px-4 py-4 sm:py-5 space-y-4 sm:space-y-5">
+
+    <!-- COMPACT QUICK PIONEER UNLOCKS BAR (Collapsible on <640px, Always Open on sm+) -->
+    <section class="rounded-2xl border border-orange-500/30 bg-gradient-to-br from-slatepanel via-slatepanel to-orange-950/20 p-3 sm:p-3.5 shadow-lg space-y-2.5">
+      <div class="flex sm:hidden items-center justify-between gap-2 text-xs">
+        <button type="button" id="quick-unlocks-toggle-btn" aria-expanded="false" aria-controls="quick-unlocks-panel" class="flex-1 flex items-center justify-between gap-2 rounded-xl bg-obsidian/80 border border-slate-800 px-3 py-2 text-left">
+          <span class="font-display text-[11px] font-bold uppercase tracking-wider text-orange-300">⚡ World Unlocks</span>
+          <span class="flex items-center gap-1.5 text-[11px] text-slate-300">
+            <span id="quick-unlocks-mobile-summary" class="font-mono text-orange-200">Tier 0 &middot; 0/15</span>
+            <span id="quick-unlocks-caret" class="text-slate-400 transition-transform">▾</span>
+          </span>
+        </button>
+        <button type="button" id="open-reset-world-mobile-btn" class="rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/45 px-2.5 py-2 text-[11px] font-bold text-rose-200 transition whitespace-nowrap shrink-0" title="Start a fresh Satisfactory world or reset unlocks">🔄 New</button>
       </div>
 
-      <!-- QUICK PIONEER TECH BAR -->
-      <div class="rounded-xl bg-obsidian/80 border border-slate-800/90 p-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div id="quick-unlocks-panel" class="hidden sm:flex rounded-xl bg-obsidian/80 border border-slate-800/90 p-2.5 flex-wrap items-center justify-between gap-2.5 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-display text-[11px] font-bold uppercase tracking-wider text-orange-300">⚡ World Unlocks:</span>
+          <span class="hidden sm:inline font-display text-[11px] font-bold uppercase tracking-wider text-orange-300">⚡ World Unlocks:</span>
           <label class="inline-flex items-center gap-1.5 bg-slatepanel border border-slate-700 rounded-lg px-2 py-1">
             <span class="text-slate-400">HUB Tier</span>
             <select id="quick-tier" class="bg-slatepanel text-white font-bold focus:outline-none">
@@ -410,39 +420,14 @@
             </select>
           </label>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="quick-machines-badge" class="rounded-lg bg-orange-500/15 border border-orange-500/40 px-2 py-1 text-[11px] font-semibold text-orange-200">0/11 Machines</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="quick-machines-badge" class="rounded-lg bg-orange-500/15 border border-orange-500/40 px-2 py-1 text-[11px] font-semibold text-orange-200">0/15 Machines</span>
           <span id="quick-alts-badge" class="rounded-lg bg-purple-500/15 border border-purple-500/40 px-2 py-1 text-[11px] font-semibold text-purple-200">0/111 Alts</span>
           <button type="button" data-jump-sec="unlocks" class="jump-sec-btn rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition">All Unlocks &rarr;</button>
           <button type="button" id="open-reset-world-btn" class="rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/45 px-2.5 py-1 text-[11px] font-bold text-rose-200 transition" title="Start a fresh Satisfactory world or reset unlocks">🔄 New World</button>
         </div>
       </div>
     </section>
-
-    <!-- SECTION NAVIGATION TABS -->
-    <nav class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs font-semibold">
-      <button type="button" data-section="builder" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1">
-        <span>🏭 Flow Builder</span><span id="nav-cnt-factories" class="text-[10px] opacity-80">1</span>
-      </button>
-      <button type="button" data-section="analyzer" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1">
-        <span>🔍 Can I Add?</span><span class="text-[10px] opacity-80">AI</span>
-      </button>
-      <button type="button" data-section="machines" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1">
-        <span>⚙️ Machines</span><span id="nav-cnt-machines" class="text-[10px] opacity-80">11</span>
-      </button>
-      <button type="button" data-section="raw" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1">
-        <span>⛏️ Raw Ores</span><span id="nav-cnt-raw" class="text-[10px] opacity-80">13</span>
-      </button>
-      <button type="button" data-section="products" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1">
-        <span>📦 Products</span><span id="nav-cnt-items" class="text-[10px] opacity-80">152</span>
-      </button>
-      <button type="button" data-section="recipes" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1">
-        <span>📜 Recipes</span><span id="nav-cnt-recipes" class="text-[10px] opacity-80">276</span>
-      </button>
-      <button type="button" data-section="unlocks" class="nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1 col-span-2 sm:col-span-1">
-        <span>🔓 Unlocks</span><span id="nav-cnt-alts" class="text-[10px] opacity-80">0</span>
-      </button>
-    </nav>
 
     <!-- ===================================================================== -->
     <!-- SECTION 1: INTERACTIVE FACTORY FLOW BUILDER                           -->
@@ -741,6 +726,7 @@
           <option value="solid">Solids (Belts)</option>
           <option value="fluid">Fluids / Gases (Pipes)</option>
         </select>
+        <button type="button" id="prod-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition whitespace-nowrap">Reset Filters</button>
         <span id="prod-shown-badge" class="rounded-full bg-obsidian border border-slate-700 px-2.5 py-1 text-[11px] font-bold text-cyan-300">152 shown</span>
       </div>
       <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
@@ -764,7 +750,8 @@
           <option value="">All Tiers</option>
           <option value="0">Tier 0</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Tier 5</option><option value="6">Tier 6</option><option value="7">Tier 7</option><option value="8">Tier 8</option><option value="9">Tier 9</option>
         </select>
-        <span id="rec-shown-badge" class="rounded-full bg-obsidian border border-slate-700 px-2.5 py-1 text-[11px] font-bold text-orange-300">276 shown</span>
+        <button type="button" id="rec-reset-btn" class="rounded-lg bg-slatecard hover:bg-slate-700 border border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition whitespace-nowrap">Reset Filters</button>
+        <span id="rec-shown-badge" class="rounded-full bg-obsidian border border-slate-700 px-2.5 py-1 text-[11px] font-bold text-orange-300">293 shown</span>
       </div>
       <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
@@ -879,7 +866,7 @@
   </main>
 
   <!-- RESET / START NEW WORLD MODAL -->
-  <div id="reset-world-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div id="reset-world-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="w-full max-w-md rounded-2xl bg-slatepanel border border-rose-500/45 shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-obsidian/70">
         <div>
@@ -906,7 +893,7 @@
   </div>
 
   <!-- DELETE FACTORY CONFIRMATION MODAL (replaces native confirm() which Google Sites sandboxes block) -->
-  <div id="delete-factory-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div id="delete-factory-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="w-full max-w-md rounded-2xl bg-slatepanel border border-rose-500/50 shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-obsidian/70">
         <div>
@@ -927,53 +914,59 @@
   </div>
 
   <!-- FULL-SCREEN FLOW BLUEPRINT & IN-GAME BUILD TRACKER MODAL -->
-  <div id="flow-blueprint-modal" class="fixed inset-0 z-50 hidden flex-col bg-obsidian/98 backdrop-blur-md">
+  <div id="flow-blueprint-modal" class="fixed inset-0 z-[55] hidden flex-col bg-obsidian/98 backdrop-blur-md">
     <!-- Top Blueprint Toolbar -->
-    <div class="border-b border-cyan-500/35 bg-slatepanel/95 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
-      <div class="flex flex-wrap items-center gap-3 min-w-0">
+    <div class="border-b border-cyan-500/35 bg-slatepanel/95 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">FULL-PAGE FACTORY BLUEPRINT &amp; BUILD TRACKER</div>
           <h3 id="bp-modal-title" class="font-display text-sm sm:text-base font-black text-white truncate">Factory Flow</h3>
         </div>
-        <div class="flex items-center gap-2 rounded-xl bg-obsidian border border-slate-800 px-3 py-1.5 text-xs">
+        <div class="flex items-center gap-2 rounded-xl bg-obsidian border border-slate-800 px-2.5 py-1 text-xs">
           <span id="bp-modal-progress-text" class="font-mono font-bold text-emerald-300">0 / 0 Built (0%)</span>
-          <div class="w-24 h-2 rounded-full bg-slatepanel overflow-hidden">
+          <div class="w-20 sm:w-24 h-2 rounded-full bg-slatepanel overflow-hidden">
             <div id="bp-modal-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all" style="width:0%"></div>
           </div>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
         <div class="inline-flex items-center rounded-lg bg-obsidian border border-slate-700 overflow-hidden">
           <button type="button" id="bp-zoom-out" class="px-2.5 py-1.5 hover:bg-slatecard text-slate-200 font-bold" title="Zoom Out">−</button>
           <span id="bp-zoom-label" class="px-2 py-1.5 font-mono text-[11px] text-cyan-300 border-x border-slate-800">100%</span>
           <button type="button" id="bp-zoom-in" class="px-2.5 py-1.5 hover:bg-slatecard text-slate-200 font-bold" title="Zoom In">+</button>
           <button type="button" id="bp-zoom-reset" class="px-2 py-1.5 hover:bg-slatecard text-[11px] text-slate-300 border-l border-slate-800">Reset</button>
         </div>
-        <button type="button" id="bp-sync-assigned-btn" class="rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300 transition" title="Auto-mark all nodes with Miners and machines with assigned recipes/fuels as Built">✓ Mark Assigned Built</button>
-        <button type="button" id="bp-clear-checks-btn" class="rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition">↺ Clear Build Checks</button>
-        <button type="button" id="close-flow-blueprint-btn" class="rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/50 px-3.5 py-1.5 text-xs font-bold text-rose-200 transition">✕ Close Blueprint</button>
+        <button type="button" id="bp-sync-assigned-btn" class="rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 px-2.5 py-1.5 text-[11px] font-bold text-emerald-300 transition whitespace-nowrap" title="Auto-mark all nodes with Miners and machines with assigned recipes/fuels as Built">✓ Mark Assigned Built</button>
+        <button type="button" id="bp-clear-checks-btn" class="rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 px-2.5 py-1.5 text-[11px] font-bold text-amber-200 transition whitespace-nowrap">↺ Clear Checks</button>
+        <button type="button" id="close-flow-blueprint-btn" class="rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/50 px-3 py-1.5 text-xs font-bold text-rose-200 transition whitespace-nowrap">✕ Close</button>
       </div>
     </div>
 
+    <!-- Mobile (<1024px) Full-Height Pane Switcher -->
+    <div class="lg:hidden border-b border-slate-800 bg-obsidian/95 px-3 py-1.5 flex items-center gap-1.5 shrink-0">
+      <button type="button" id="bp-mobile-view-canvas" class="flex-1 rounded-lg px-3 py-1.5 text-xs font-bold bg-cyan-500 text-obsidian transition">🗺️ Blueprint Canvas</button>
+      <button type="button" id="bp-mobile-view-list" class="flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slatepanel text-slate-300 border border-slate-800 transition">📋 Inspector &amp; Checklist</button>
+    </div>
+
     <!-- Main Two-Pane Full-Screen Workspace -->
-    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+    <div class="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 overflow-hidden">
       <!-- LEFT (8 cols): Interactive Blueprint Canvas -->
-      <div class="lg:col-span-8 flex flex-col min-h-0 border-b lg:border-b-0 lg:border-r border-slate-800">
-        <div class="px-4 py-2 bg-obsidian/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold shrink-0">
-          <span id="bp-canvas-hint" class="text-slate-400">💡 Click any <strong class="text-white">Module</strong> to highlight &amp; raise its full start-to-finish chain (click again to reset). Click <strong class="text-emerald-300">○ BUILD / ✓ BUILT</strong> or any <strong class="text-cyan-300">Belt pill</strong> to check off.</span>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="rounded bg-orange-500/15 border border-orange-500/40 px-1.5 py-0.5 text-orange-300">⛏️ Miner</span>
-            <span class="rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 text-cyan-300">⚙️ Machine</span>
-            <span class="rounded bg-purple-500/20 border border-purple-400/50 px-1.5 py-0.5 text-purple-200">🔀 Splitter / Merger</span>
-            <span class="rounded bg-emerald-500/20 border border-emerald-400/60 px-1.5 py-0.5 text-emerald-300">✓ Built</span>
-            <span class="rounded bg-rose-500/15 border border-rose-500/40 px-1.5 py-0.5 text-rose-300">⚠️ Deficit</span>
+      <div id="bp-pane-canvas" class="flex-1 lg:col-span-8 flex flex-col min-h-0 lg:border-r border-slate-800">
+        <div class="px-3 sm:px-4 py-1.5 bg-obsidian/90 border-b border-slate-800 flex items-center justify-between gap-2 text-[10px] font-semibold shrink-0 overflow-x-auto sat-scroll-strip">
+          <span id="bp-canvas-hint" class="text-slate-400 whitespace-nowrap">💡 Drag canvas to pan · Ctrl+Wheel to zoom · Click <strong class="text-white">Module</strong> to trace chain · Click <strong class="text-emerald-300">○ BUILD</strong> / <strong class="text-cyan-300">Belt</strong> to check off.</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="rounded bg-orange-500/15 border border-orange-500/40 px-1.5 py-0.5 text-orange-300 whitespace-nowrap">⛏️ Miner</span>
+            <span class="rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 text-cyan-300 whitespace-nowrap">⚙️ Machine</span>
+            <span class="rounded bg-purple-500/20 border border-purple-400/50 px-1.5 py-0.5 text-purple-200 whitespace-nowrap">🔀 Splitter</span>
+            <span class="rounded bg-emerald-500/20 border border-emerald-400/60 px-1.5 py-0.5 text-emerald-300 whitespace-nowrap">✓ Built</span>
+            <span class="rounded bg-rose-500/15 border border-rose-500/40 px-1.5 py-0.5 text-rose-300 whitespace-nowrap">⚠️ Deficit</span>
           </div>
         </div>
-        <div id="flow-graph-container" class="blueprint-grid flex-1 overflow-auto p-5 min-h-[260px]"></div>
+        <div id="flow-graph-container" class="blueprint-grid bp-pan-grab flex-1 overflow-auto p-4 sm:p-5 min-h-[260px]"></div>
       </div>
 
       <!-- RIGHT (4 cols): Selected Machine Inspector + Step-by-Step Build & Belt Checklist -->
-      <div class="lg:col-span-4 flex flex-col min-h-0 bg-slatepanel/95">
+      <div id="bp-pane-list" class="hidden lg:flex flex-1 lg:col-span-4 flex-col min-h-0 bg-slatepanel/95">
         <!-- Selected Node / Machine Inspector -->
         <div id="bp-inspector-panel" class="p-3.5 border-b border-slate-800 bg-obsidian/70 space-y-2.5 shrink-0 max-h-[44%] overflow-y-auto"></div>
 
@@ -996,7 +989,7 @@
   </div>
 
   <!-- DETAIL POP-OUT MODAL (Machines, Products, Raw Ores) -->
-  <div id="sat-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div id="sat-detail-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-slatepanel border border-orange-500/40 shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3 bg-obsidian/70">
         <div>
@@ -1011,7 +1004,7 @@
   </div>
 
   <!-- AUTO-BUILD TARGET PART MODAL -->
-  <div id="auto-plan-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div id="auto-plan-modal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="w-full max-w-lg rounded-2xl bg-slatepanel border border-cyan-500/45 shadow-2xl overflow-hidden">
       <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between bg-obsidian/70">
         <div>
@@ -1147,7 +1140,7 @@
           <span>&bull;</span>
           <a href="https://www.type1j.com/bg3builds/" class="text-amber-400 hover:underline">BG3 Builds</a>
           <span>&bull;</span>
-          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld 1.0</a>
+          <a href="https://www.type1j.com/palworld/" class="text-emerald-400 hover:underline">Palworld v1.1</a>
           <span>&bull;</span>
           <a href="https://www.type1j.com/deadbydaylight/" class="text-rose-400 hover:underline">Dead by Daylight</a>
           <span>&bull;</span>
@@ -1268,7 +1261,8 @@
       blueprintOpen: false,
       blueprintZoom: 1,
       blueprintTab: 'nodes',
-      blueprintUnbuiltOnly: false
+      blueprintUnbuiltOnly: false,
+      blueprintMobilePane: 'canvas'
     };
 
     function normalizeSatData(raw) {
@@ -1880,13 +1874,51 @@
       }
     }
 
+    const SAT_VALID_SECTIONS = new Set(['builder', 'analyzer', 'machines', 'raw', 'products', 'recipes', 'unlocks']);
+    const satOpenModalStack = [];
+
+    function satIsElVisible(el) {
+      if (!el || el.classList.contains('hidden') || el.style.display === 'none') return false;
+      try { return window.getComputedStyle(el).display !== 'none'; } catch (e) { return true; }
+    }
+
+    function satModalOnOpen(id) {
+      const idx = satOpenModalStack.indexOf(id);
+      if (idx !== -1) satOpenModalStack.splice(idx, 1);
+      satOpenModalStack.push(id);
+      if (window.__t1jScrollLock) window.__t1jScrollLock.set('sat-' + id, true);
+    }
+
+    function satModalOnClose(id) {
+      const idx = satOpenModalStack.indexOf(id);
+      if (idx !== -1) satOpenModalStack.splice(idx, 1);
+      if (window.__t1jScrollLock) window.__t1jScrollLock.set('sat-' + id, false);
+    }
+
+    function updateSatNavFade() {
+      const scroller = document.getElementById('sat-nav-scroll');
+      const fade = document.getElementById('sat-nav-fade');
+      if (!scroller || !fade) return;
+      const canScrollRight = scroller.scrollWidth - scroller.clientWidth - scroller.scrollLeft > 8;
+      fade.style.opacity = canScrollRight ? '1' : '0';
+    }
+
+    function scrollActiveSatNavIntoView() {
+      if (window.innerWidth >= 1024) return;
+      const activeBtn = document.querySelector(`.nav-sec-btn[data-section="${state.activeSection}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+      setTimeout(updateSatNavFade, 160);
+    }
+
     function renderAuthBar() {
       const bar = document.getElementById('sat-auth-bar');
       if (isLoggedIn()) {
         bar.innerHTML = `
-          <span id="sat-sync-badge" class="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">☁️ Synced</span>
-          <span class="rounded-lg bg-slatepanel border border-orange-500/40 px-2.5 py-1.5 font-bold text-orange-300">👤 ${escapeHtml(state.currentUser.username)}</span>
-          <button type="button" id="sat-logout-btn" class="rounded-lg bg-slatepanel hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 px-2.5 py-1.5 font-semibold text-slate-300 hover:text-rose-200 transition">Log Out</button>
+          <span id="sat-sync-badge" class="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 whitespace-nowrap shrink-0">☁️ Synced</span>
+          <span class="rounded-lg bg-slatepanel border border-orange-500/40 px-2.5 py-1.5 font-bold text-orange-300 whitespace-nowrap shrink-0">👤 ${escapeHtml(state.currentUser.username)}</span>
+          <button type="button" id="sat-logout-btn" class="rounded-lg bg-slatepanel hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 px-2.5 py-1.5 font-semibold text-slate-300 hover:text-rose-200 transition whitespace-nowrap shrink-0">Log Out</button>
         `;
         document.getElementById('sat-logout-btn').addEventListener('click', async () => {
           const prev = state.currentUser;
@@ -1898,12 +1930,10 @@
         });
       } else {
         bar.innerHTML = `
-          <span id="sat-sync-badge" class="hidden sm:inline-flex items-center gap-1 rounded-full bg-slatepanel border border-slate-700 px-2.5 py-1 text-[11px] text-slate-300">Local Mode</span>
-          <button type="button" id="open-sat-login-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition">👤 Log In</button>
-          <button type="button" id="open-sat-signup-btn" class="rounded-lg bg-orange-500 hover:bg-orange-400 px-3 py-1.5 font-bold text-obsidian transition">Sign Up</button>
+          <button type="button" id="open-sat-login-btn" class="inline-flex items-center gap-1.5 rounded-lg bg-slatepanel hover:bg-slatecard border border-cyan-500/40 hover:border-cyan-400 px-2.5 py-1.5 text-xs font-semibold text-cyan-200 transition whitespace-nowrap shrink-0">👤 Log In</button>
         `;
-        document.getElementById('open-sat-login-btn').addEventListener('click', () => openAuthModal('login'));
-        document.getElementById('open-sat-signup-btn').addEventListener('click', () => openAuthModal('signup'));
+        const loginBtn = document.getElementById('open-sat-login-btn');
+        if (loginBtn) loginBtn.addEventListener('click', () => openAuthModal('login'));
       }
     }
 
@@ -1942,24 +1972,39 @@
     }
 
     // =========================================================================
-    // 5. SECTION NAVIGATION & QUICK UNLOCKS
+    // 5. SECTION NAVIGATION, URL HASH ROUTING & QUICK UNLOCKS
     // =========================================================================
-    function switchSection(sec) {
-      state.activeSection = sec;
+    function parseSatHashRoute(hashStr) {
+      const raw = String(hashStr || '').trim().replace(/^#/, '').toLowerCase();
+      if (!raw) return null;
+      return SAT_VALID_SECTIONS.has(raw) ? raw : 'builder';
+    }
+
+    function switchSection(sec, options = {}) {
+      const validSec = SAT_VALID_SECTIONS.has(sec) ? sec : 'builder';
+      state.activeSection = validSec;
       ['builder', 'analyzer', 'machines', 'raw', 'products', 'recipes', 'unlocks'].forEach(s => {
         const el = document.getElementById('sec-' + s);
-        if (el) el.classList.toggle('hidden', s !== sec);
+        if (el) el.classList.toggle('hidden', s !== validSec);
       });
       document.querySelectorAll('.nav-sec-btn').forEach(btn => {
-        const active = btn.dataset.section === sec;
-        btn.className = 'nav-sec-btn rounded-xl border px-3 py-2.5 text-left transition flex items-center justify-between gap-1 ' + (
+        const active = btn.dataset.section === validSec;
+        btn.className = 'nav-sec-btn shrink-0 whitespace-nowrap rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between gap-2 ' + (
           active
             ? 'bg-orange-500/20 border-orange-500/60 text-orange-200 font-bold shadow'
             : 'bg-slatepanel/85 border-slate-800 text-slate-300 hover:bg-slatecard hover:border-slate-700'
-        ) + (btn.dataset.section === 'unlocks' ? ' col-span-2 sm:col-span-1' : '');
+        );
       });
-      if (sec === 'analyzer') renderAnalyzer();
-      if (sec === 'unlocks') renderAltsChecklist();
+      if (!options.skipHash) {
+        const nextHash = '#' + validSec;
+        if (window.location.hash !== nextHash) {
+          try { history.replaceState(null, '', nextHash); } catch (e) {}
+        }
+      }
+      if (validSec === 'analyzer') renderAnalyzer();
+      if (validSec === 'unlocks') renderAltsChecklist();
+      scrollActiveSatNavIntoView();
+      updateSatNavFade();
     }
 
     function getPreviousTiersSyncPlan(u) {
@@ -1998,8 +2043,11 @@
       document.getElementById('quick-machines-badge').textContent = `${unlockedMachCnt}/${MACHINES_DB.length} Machines`;
       document.getElementById('quick-alts-badge').textContent = `${altCount}/${totalAlts} Alts`;
       document.getElementById('nav-cnt-alts').textContent = `${unlockedMachCnt}+${altCount}`;
-      document.getElementById('stat-factories').textContent = String(state.satData.factories.length);
+      const statFac = document.getElementById('stat-factories');
+      if (statFac) statFac.textContent = String(state.satData.factories.length);
       document.getElementById('nav-cnt-factories').textContent = String(state.satData.factories.length);
+      const mobSum = document.getElementById('quick-unlocks-mobile-summary');
+      if (mobSum) mobSum.textContent = `Tier ${u.tier} · ${unlockedMachCnt}/${MACHINES_DB.length}`;
 
       const syncBtn = document.getElementById('quick-sync-prev-tiers-btn');
       if (syncBtn) {
@@ -3004,14 +3052,37 @@
       if (miniBar) miniBar.style.width = m.pct + '%';
     }
 
+    function syncBlueprintMobilePaneUI() {
+      const canvasPane = document.getElementById('bp-pane-canvas');
+      const listPane = document.getElementById('bp-pane-list');
+      const btnCanvas = document.getElementById('bp-mobile-view-canvas');
+      const btnList = document.getElementById('bp-mobile-view-list');
+      if (!canvasPane || !listPane || !btnCanvas || !btnList) return;
+      const showCanvas = state.blueprintMobilePane !== 'list';
+      canvasPane.classList.toggle('hidden', !showCanvas);
+      canvasPane.classList.toggle('flex', showCanvas);
+      canvasPane.classList.add('lg:flex');
+      listPane.classList.toggle('hidden', showCanvas);
+      listPane.classList.toggle('flex', !showCanvas);
+      listPane.classList.add('lg:flex');
+      btnCanvas.className = showCanvas
+        ? 'flex-1 rounded-lg px-3 py-1.5 text-xs font-bold bg-cyan-500 text-obsidian transition'
+        : 'flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slatepanel text-slate-300 border border-slate-800 transition';
+      btnList.className = !showCanvas
+        ? 'flex-1 rounded-lg px-3 py-1.5 text-xs font-bold bg-cyan-500 text-obsidian transition'
+        : 'flex-1 rounded-lg px-3 py-1.5 text-xs font-semibold bg-slatepanel text-slate-300 border border-slate-800 transition';
+    }
+
     function openFlowBlueprintModal() {
       state.blueprintOpen = true;
       state.selectedGraphNode = null;
+      state.blueprintMobilePane = 'canvas';
       const fac = getActiveFactory();
       const ev = evaluateFactory(fac);
       const modal = document.getElementById('flow-blueprint-modal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+      satModalOnOpen('flow-blueprint-modal');
+      syncBlueprintMobilePaneUI();
       renderFlowBlueprintModal(fac, ev);
     }
 
@@ -3019,7 +3090,7 @@
       state.blueprintOpen = false;
       const modal = document.getElementById('flow-blueprint-modal');
       modal.classList.add('hidden'); modal.classList.remove('flex');
-      document.body.style.overflow = '';
+      satModalOnClose('flow-blueprint-modal');
     }
 
     function renderFlowBlueprintModal(fac, ev) {
@@ -4040,7 +4111,8 @@
     // 8. CATALOG RENDERERS (MACHINES, RAW ORES, PRODUCTS, RECIPES, ALTS)
     // =========================================================================
     function renderMachinesCatalog() {
-      document.getElementById('stat-machines').textContent = String(MACHINES_DB.length);
+      const statMach = document.getElementById('stat-machines');
+      if (statMach) statMach.textContent = String(MACHINES_DB.length);
       document.getElementById('nav-cnt-machines').textContent = String(MACHINES_DB.length);
 
       const renderCard = m => {
@@ -4159,7 +4231,8 @@
     }
 
     function renderProductsCatalog() {
-      document.getElementById('stat-items').textContent = String(ITEMS_DB.length);
+      const statItems = document.getElementById('stat-items');
+      if (statItems) statItems.textContent = String(ITEMS_DB.length);
       document.getElementById('nav-cnt-items').textContent = String(ITEMS_DB.length);
       const q = (document.getElementById('prod-search').value || '').trim().toLowerCase();
       const cat = document.getElementById('prod-cat-filter').value;
@@ -4197,7 +4270,8 @@
     }
 
     function renderRecipesCatalog() {
-      document.getElementById('stat-recipes').textContent = String(RECIPES_DB.length);
+      const statRec = document.getElementById('stat-recipes');
+      if (statRec) statRec.textContent = String(RECIPES_DB.length);
       document.getElementById('nav-cnt-recipes').textContent = String(RECIPES_DB.length);
       const q = (document.getElementById('rec-search').value || '').trim().toLowerCase();
       const type = document.getElementById('rec-type-filter').value;
@@ -4301,10 +4375,12 @@
     function openResetWorldModal() {
       const m = document.getElementById('reset-world-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      satModalOnOpen('reset-world-modal');
     }
     function closeResetWorldModal() {
       const m = document.getElementById('reset-world-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      satModalOnClose('reset-world-modal');
     }
 
     // =========================================================================
@@ -4317,10 +4393,12 @@
       document.getElementById('detail-footer').innerHTML = footerHtml || '<button type="button" id="detail-close-foot" class="rounded-lg bg-slatecard border border-slate-700 px-3 py-1.5 text-xs text-slate-200">Close</button>';
       const m = document.getElementById('sat-detail-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      satModalOnOpen('sat-detail-modal');
     }
     function closeDetailModal() {
       const m = document.getElementById('sat-detail-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      satModalOnClose('sat-detail-modal');
     }
 
     function openMachineModal(machId) {
@@ -4476,10 +4554,12 @@
       if (preselectItemId) document.getElementById('ap-item-select').value = preselectItemId;
       const m = document.getElementById('auto-plan-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      satModalOnOpen('auto-plan-modal');
     }
     function closeAutoPlanModal() {
       const m = document.getElementById('auto-plan-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      satModalOnClose('auto-plan-modal');
     }
 
     function renderAll() {
@@ -4585,9 +4665,37 @@
 
     // Reset / Start New World modal controls
     document.getElementById('open-reset-world-btn').addEventListener('click', openResetWorldModal);
+    const mobResetBtn = document.getElementById('open-reset-world-mobile-btn');
+    if (mobResetBtn) mobResetBtn.addEventListener('click', openResetWorldModal);
     document.getElementById('unlocks-reset-world-btn').addEventListener('click', openResetWorldModal);
     document.getElementById('close-reset-world-x').addEventListener('click', closeResetWorldModal);
     document.getElementById('cancel-reset-world-btn').addEventListener('click', closeResetWorldModal);
+    document.getElementById('reset-world-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeResetWorldModal();
+    });
+    document.getElementById('sat-detail-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeDetailModal();
+    });
+
+    // Collapsible mobile Quick World Unlocks toggle
+    const qToggleBtn = document.getElementById('quick-unlocks-toggle-btn');
+    const qPanel = document.getElementById('quick-unlocks-panel');
+    const qCaret = document.getElementById('quick-unlocks-caret');
+    if (qToggleBtn && qPanel) {
+      qToggleBtn.addEventListener('click', () => {
+        const opening = qPanel.classList.contains('hidden');
+        qPanel.classList.toggle('hidden', !opening);
+        qPanel.classList.toggle('flex', opening);
+        qToggleBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+        if (qCaret) qCaret.style.transform = opening ? 'rotate(180deg)' : '';
+      });
+    }
+
+    const satNavScroller = document.getElementById('sat-nav-scroll');
+    if (satNavScroller) {
+      satNavScroller.addEventListener('scroll', updateSatNavFade, { passive: true });
+    }
+    window.addEventListener('resize', updateSatNavFade);
     document.getElementById('confirm-reset-unlocks-only').addEventListener('click', () => {
       state.satData.unlocks = createFreshUnlocks();
       closeResetWorldModal();
@@ -4636,15 +4744,20 @@
         `Contains ${fac.nodes.length} resource node${fac.nodes.length === 1 ? '' : 's'} and ${fac.lines.length} placed machine${fac.lines.length === 1 ? '' : 's'}. This action will sync immediately to your saved profile.`;
       const m = document.getElementById('delete-factory-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
+      satModalOnOpen('delete-factory-modal');
     }
     function closeDeleteFactoryModal() {
       const m = document.getElementById('delete-factory-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
+      satModalOnClose('delete-factory-modal');
     }
 
     document.getElementById('delete-factory-btn').addEventListener('click', openDeleteFactoryModal);
     document.getElementById('close-delete-factory-x').addEventListener('click', closeDeleteFactoryModal);
     document.getElementById('cancel-delete-factory-btn').addEventListener('click', closeDeleteFactoryModal);
+    document.getElementById('delete-factory-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeDeleteFactoryModal();
+    });
     document.getElementById('confirm-delete-factory-btn').addEventListener('click', () => {
       if (state.satData.factories.length <= 1) { closeDeleteFactoryModal(); return; }
       const fac = getActiveFactory();
@@ -4748,6 +4861,9 @@
     document.getElementById('auto-plan-open-btn').addEventListener('click', () => openAutoPlanModal());
     document.getElementById('close-auto-plan-modal').addEventListener('click', closeAutoPlanModal);
     document.getElementById('cancel-auto-plan-btn').addEventListener('click', closeAutoPlanModal);
+    document.getElementById('auto-plan-modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeAutoPlanModal();
+    });
     document.getElementById('ap-search').addEventListener('input', e => populateAutoPlanItems(e.target.value));
     document.getElementById('run-auto-plan-btn').addEventListener('click', () => {
       const itemId = document.getElementById('ap-item-select').value;
@@ -4770,8 +4886,16 @@
     // Catalog filters
     ['prod-search', 'prod-cat-filter', 'prod-form-filter'].forEach(id =>
       document.getElementById(id).addEventListener(id.includes('search') ? 'input' : 'change', renderProductsCatalog));
+    document.getElementById('prod-reset-btn').addEventListener('click', () => {
+      ['prod-search', 'prod-cat-filter', 'prod-form-filter'].forEach(id => { document.getElementById(id).value = ''; });
+      renderProductsCatalog();
+    });
     ['rec-search', 'rec-type-filter', 'rec-machine-filter', 'rec-tier-filter'].forEach(id =>
       document.getElementById(id).addEventListener(id.includes('search') ? 'input' : 'change', renderRecipesCatalog));
+    document.getElementById('rec-reset-btn').addEventListener('click', () => {
+      ['rec-search', 'rec-type-filter', 'rec-machine-filter', 'rec-tier-filter'].forEach(id => { document.getElementById(id).value = ''; });
+      renderRecipesCatalog();
+    });
     document.getElementById('alts-search').addEventListener('input', renderAltsChecklist);
 
     document.getElementById('alts-unlock-popular-btn').addEventListener('click', () => {
@@ -4798,8 +4922,108 @@
     // Full-Page Flow Blueprint & Build Tracker controls
     document.getElementById('open-flow-blueprint-btn').addEventListener('click', openFlowBlueprintModal);
     document.getElementById('close-flow-blueprint-btn').addEventListener('click', closeFlowBlueprintModal);
+    document.getElementById('bp-mobile-view-canvas').addEventListener('click', () => {
+      state.blueprintMobilePane = 'canvas';
+      syncBlueprintMobilePaneUI();
+    });
+    document.getElementById('bp-mobile-view-list').addEventListener('click', () => {
+      state.blueprintMobilePane = 'list';
+      syncBlueprintMobilePaneUI();
+    });
+
+    // Blueprint drag-to-pan (with 5px drag threshold) + Ctrl/Meta+wheel zoom
+    (function initBlueprintPanZoom() {
+      const graphBox = document.getElementById('flow-graph-container');
+      if (!graphBox) return;
+      let dragging = false;
+      let moved = false;
+      let suppressClick = false;
+      let startX = 0, startY = 0, startScrollLeft = 0, startScrollTop = 0;
+
+      graphBox.addEventListener('mousedown', e => {
+        if (e.button !== 0) return;
+        if (e.target.closest('.bp-toggle-node-btn, .bp-toggle-belt-btn, button, input, select, a')) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        startScrollLeft = graphBox.scrollLeft;
+        startScrollTop = graphBox.scrollTop;
+      });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) >= 5) {
+          moved = true;
+          graphBox.classList.add('bp-pan-grabbing');
+        }
+        if (moved) {
+          graphBox.scrollLeft = startScrollLeft - dx;
+          graphBox.scrollTop = startScrollTop - dy;
+        }
+      });
+      window.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        graphBox.classList.remove('bp-pan-grabbing');
+        if (moved) {
+          suppressClick = true;
+          setTimeout(() => { suppressClick = false; }, 0);
+        }
+      });
+      graphBox.addEventListener('click', e => {
+        if (suppressClick) {
+          e.stopPropagation();
+          e.preventDefault();
+          suppressClick = false;
+        }
+      }, true);
+      graphBox.addEventListener('wheel', e => {
+        if (!state.blueprintOpen) return;
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.15 : -0.15;
+          const next = Math.max(0.55, Math.min(2, Math.round((state.blueprintZoom + delta) * 100) / 100));
+          if (next !== state.blueprintZoom) {
+            state.blueprintZoom = next;
+            renderFlowBlueprintModal();
+          }
+        }
+      }, { passive: false });
+    })();
+
+    // Topmost Escape handler coordinated with site_chrome.js (drawer & #sat-auth-modal take priority)
+    const SAT_MODAL_CLOSERS = {
+      'flow-blueprint-modal': closeFlowBlueprintModal,
+      'sat-detail-modal': closeDetailModal,
+      'auto-plan-modal': closeAutoPlanModal,
+      'reset-world-modal': closeResetWorldModal,
+      'delete-factory-modal': closeDeleteFactoryModal
+    };
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && state.blueprintOpen) closeFlowBlueprintModal();
+      if (e.key !== 'Escape') return;
+      if (satIsElVisible(document.getElementById('t1j-chrome-drawer')) || satIsElVisible(document.getElementById('sat-auth-modal'))) {
+        return;
+      }
+      for (let i = satOpenModalStack.length - 1; i >= 0; i--) {
+        const mId = satOpenModalStack[i];
+        if (satIsElVisible(document.getElementById(mId)) && SAT_MODAL_CLOSERS[mId]) {
+          SAT_MODAL_CLOSERS[mId]();
+          return;
+        }
+      }
+      for (const mId of Object.keys(SAT_MODAL_CLOSERS)) {
+        if (satIsElVisible(document.getElementById(mId))) {
+          SAT_MODAL_CLOSERS[mId]();
+          return;
+        }
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const target = parseSatHashRoute(window.location.hash);
+      if (target) switchSection(target, { skipHash: true });
     });
     document.getElementById('bp-zoom-in').addEventListener('click', () => {
       state.blueprintZoom = Math.min(2, Math.round((state.blueprintZoom + 0.15) * 100) / 100);
@@ -5097,7 +5321,8 @@
     });
 
     initDropdowns();
-    switchSection('builder');
+    const initialSatSection = parseSatHashRoute(window.location.hash);
+    switchSection(initialSatSection || 'builder', { skipHash: !initialSatSection });
     renderAll();
     initSiteAuth();
   </script>
