@@ -115,29 +115,72 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4318090649302458" crossorigin="anonymous"></script>
 </head>
 <body class="min-h-screen bg-[#080a0f] text-slate-200 font-sans antialiased flex flex-col justify-between">
-  <header class="border-b border-slate-800 bg-[#080a0f]/95 sticky top-0 z-30 backdrop-blur">
-    <div class="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-3">
-        <a href="https://www.type1j.com/" class="font-display font-extrabold tracking-wider text-white hover:text-cyan-300 transition">TYPE 1 J</a>
-        <span class="text-slate-700">|</span>
-        <nav class="flex flex-wrap items-center gap-2 font-semibold">
-          <a href="https://www.type1j.com/" class="text-slate-300 hover:text-white transition">Home</a>
-          <a href="https://www.type1j.com/guides/" class="text-cyan-300 font-bold transition">Strategy Guides</a>
-          <a href="https://www.type1j.com/about/" class="text-slate-300 hover:text-white transition">About</a>
-        </nav>
-      </div>
-      <nav class="flex flex-wrap items-center gap-2 font-semibold text-slate-300">
-        <a href="https://www.type1j.com/bg3builds/" class="hover:text-amber-300 transition">⚔️ BG3</a>
-        <a href="https://www.type1j.com/palworld/" class="hover:text-emerald-300 transition">🐾 Palworld</a>
-        <a href="https://www.type1j.com/deadbydaylight/" class="hover:text-rose-300 transition">🩸 DbD</a>
-        <a href="https://www.type1j.com/satisfactory/" class="hover:text-orange-300 transition">🏭 Satisfactory</a>
-        <a href="https://www.type1j.com/phasmophobia/" class="hover:text-teal-300 transition">👻 Phasmo</a>
-        <a href="https://www.type1j.com/grounded/" class="hover:text-lime-300 transition">🐜 Grounded</a>
-        <a href="https://www.type1j.com/7daystodie/" class="hover:text-red-400 transition">🧟 7DTD</a>
-        <a href="https://www.type1j.com/arcraiders/" class="hover:text-amber-300 transition">🛰️ ARC</a>
+  <!-- UNIFIED TYPE 1 J SITE BAR (SINGLE SOURCE OF TRUTH) -->
+  <header id="t1j-top-bar" class="sticky top-0 z-50 isolate border-b border-slate-800/80 bg-[#080a0f]/95 backdrop-blur">
+    <div class="mx-auto max-w-5xl px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+      <!-- Brand / Home Link -->
+      <a href="https://www.type1j.com/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-2 shrink-0 group">
+        <img src="/site-icons/avatar.webp" alt="Type 1 J" width="22" height="22" decoding="async" class="h-[22px] w-[22px] rounded-full object-cover border border-cyan-400/70 group-hover:border-amber-400 transition shrink-0" />
+        <span class="text-xs font-extrabold tracking-wider text-white group-hover:text-cyan-300 transition whitespace-nowrap" style="font-family: Orbitron, Inter, system-ui, sans-serif;">TYPE 1 J</span>
+      </a>
+
+      <!-- Mobile/Tablet Active Page Pill (<1024px) -->
+      <span class="lg:hidden inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] truncate max-w-[165px] sm:max-w-none bg-cyan-500/20 border-cyan-400/50 text-cyan-200 font-bold">
+        <span>📚</span><span class="truncate">Strategy Guides</span>
+      </span>
+
+      <!-- Desktop All 8 Hubs Strip (>=1024px) -->
+      <nav class="hidden lg:flex items-center gap-1 overflow-x-auto" aria-label="Type 1 J Game Hubs">
+        <a href="https://www.type1j.com/bg3builds/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-amber-200 hover:bg-amber-500/15 hover:border-amber-400/50"><span>⚔️</span><span>BG3</span></a>
+        <a href="https://www.type1j.com/palworld/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-emerald-200 hover:bg-emerald-500/15 hover:border-emerald-400/50"><span>🐾</span><span>Palworld v1.1</span></a>
+        <a href="https://www.type1j.com/deadbydaylight/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-rose-200 hover:bg-rose-500/15 hover:border-rose-400/50"><span>🪝</span><span>DbD</span></a>
+        <a href="https://www.type1j.com/satisfactory/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-orange-200 hover:bg-orange-500/15 hover:border-orange-400/50"><span>🏭</span><span>Satisfactory</span></a>
+        <a href="https://www.type1j.com/phasmophobia/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-teal-200 hover:bg-teal-500/15 hover:border-teal-400/50"><span>👻</span><span>Phasmo</span></a>
+        <a href="https://www.type1j.com/grounded/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-lime-200 hover:bg-lime-500/15 hover:border-lime-400/50"><span>🐜</span><span>Grounded</span></a>
+        <a href="https://www.type1j.com/7daystodie/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-red-200 hover:bg-red-500/15 hover:border-red-400/50"><span>🧟</span><span>7DTD</span></a>
+        <a href="https://www.type1j.com/arcraiders/" data-ga-placement="top_site_bar" class="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-0.5 text-[11px] font-semibold text-slate-300 transition whitespace-nowrap shrink-0 hover:text-cyan-200 hover:bg-cyan-500/15 hover:border-cyan-400/50"><span>🛰️</span><span>ARC Raiders</span></a>
       </nav>
+
+      <!-- Desktop Secondary Links + Mobile All Hubs Drawer Toggle -->
+      <div class="flex items-center gap-1 shrink-0">
+        <a href="https://www.type1j.com/guides/" data-ga-placement="top_site_bar" class="hidden lg:inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] transition whitespace-nowrap bg-cyan-500/20 border-cyan-400/60 text-cyan-200 font-bold">📚 Guides</a>
+        <a href="https://www.type1j.com/about/" data-ga-placement="top_site_bar" class="hidden xl:inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] transition whitespace-nowrap border-transparent text-slate-400 hover:text-white hover:bg-[#10141f] font-semibold">About</a>
+        <button type="button" id="t1j-chrome-drawer-toggle" class="lg:hidden inline-flex items-center gap-1.5 rounded-lg bg-[#10141f] hover:bg-[#161c2b] border border-slate-700 hover:border-cyan-400/60 px-2.5 py-1 text-[11px] font-semibold text-slate-200 transition cursor-pointer whitespace-nowrap" aria-expanded="false" aria-controls="t1j-chrome-drawer" aria-label="Open Type 1 J hub switcher">
+          <span id="t1j-chrome-drawer-icon" aria-hidden="true">☰</span>
+          <span>All Hubs</span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- MOBILE & TABLET HUB SWITCHER DRAWER (<1024px) -->
+  <div id="t1j-chrome-backdrop" class="fixed inset-0 z-[52] hidden bg-black/75 lg:hidden" aria-hidden="true"></div>
+  <aside id="t1j-chrome-drawer" class="fixed top-[40px] left-0 right-0 z-[55] hidden lg:hidden max-h-[calc(100vh-40px)] overflow-y-auto border-b border-slate-700 bg-[#080a0f] shadow-2xl" aria-label="Type 1 J site navigation">
+    <div class="mx-auto max-w-5xl px-4 py-4 space-y-4">
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Type 1 J Pages</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-semibold">
+          <a href="https://www.type1j.com/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link rounded-lg bg-[#10141f] border border-slate-800 hover:border-cyan-400/50 px-3 py-2 text-center text-slate-200 transition">🏠 Homepage</a>
+          <a href="https://www.type1j.com/guides/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link rounded-lg bg-[#10141f] border border-cyan-400/60 text-cyan-200 font-bold px-3 py-2 text-center transition">📚 Guides</a>
+          <a href="https://www.type1j.com/about/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link rounded-lg bg-[#10141f] border border-slate-800 text-slate-200 px-3 py-2 text-center transition">🎮 About</a>
+          <a href="https://www.type1j.com/privacy/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link rounded-lg bg-[#10141f] border border-slate-800 text-slate-300 px-3 py-2 text-center transition">🔒 Privacy</a>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">8 Interactive Game Hubs</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <a href="https://www.type1j.com/bg3builds/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-amber-500/35 text-amber-200 hover:bg-amber-500/15"><span>⚔️</span><span class="truncate">BG3 Builds</span></a>
+          <a href="https://www.type1j.com/palworld/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-emerald-500/35 text-emerald-200 hover:bg-emerald-500/15"><span>🐾</span><span class="truncate">Palworld v1.1</span></a>
+          <a href="https://www.type1j.com/deadbydaylight/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-rose-500/35 text-rose-200 hover:bg-rose-500/15"><span>🪝</span><span class="truncate">Dead by Daylight</span></a>
+          <a href="https://www.type1j.com/satisfactory/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-orange-500/35 text-orange-200 hover:bg-orange-500/15"><span>🏭</span><span class="truncate">Satisfactory</span></a>
+          <a href="https://www.type1j.com/phasmophobia/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-teal-500/35 text-teal-200 hover:bg-teal-500/15"><span>👻</span><span class="truncate">Phasmophobia</span></a>
+          <a href="https://www.type1j.com/grounded/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-lime-500/35 text-lime-200 hover:bg-lime-500/15"><span>🐜</span><span class="truncate">Grounded</span></a>
+          <a href="https://www.type1j.com/7daystodie/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-red-500/40 text-red-200 hover:bg-red-500/15"><span>🧟</span><span class="truncate">7 Days to Die</span></a>
+          <a href="https://www.type1j.com/arcraiders/" data-ga-placement="mobile_hub_drawer" class="t1j-chrome-drawer-link flex items-center gap-1.5 rounded-lg bg-[#10141f] border px-3 py-2 text-xs font-semibold transition border-cyan-500/45 text-cyan-200 hover:bg-cyan-500/15"><span>🛰️</span><span class="truncate">ARC Raiders</span></a>
+        </div>
+      </div>
+    </div>
+  </aside>
   <main class="mx-auto max-w-5xl w-full flex-1 px-4 py-8 sm:py-10 space-y-8">
     <section class="rounded-2xl bg-slatepanel border border-cyan-500/35 p-6 sm:p-8 space-y-3">
       <div class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">ORIGINAL STRATEGY LIBRARY &bull; 10 GUIDES</div>
@@ -321,69 +364,26 @@
     </section>
   </main>
 
-  <!-- COMPACT PARTNER DISCOUNTS STRIP (Visible on Laptops, Tablets & Mobile) -->
-  <section aria-label="Creator Partner Discounts" class="min-[1620px]:hidden mx-auto max-w-7xl px-4 mt-6">
-    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+  <!-- SINGLE CONSOLIDATED CREATOR PARTNER DISCOUNTS BLOCK -->
+  <section id="t1j-partner-section" aria-label="Creator Partner Discounts" class="mx-auto max-w-5xl w-full px-3 sm:px-5 mt-6">
+    <div class="rounded-2xl bg-[#10141f]/90 border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="space-y-0.5">
-        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts (Affiliate)</div>
-        <div class="text-[11px] text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">⚡ Partner Discounts</span>
+          <span class="text-[10px] text-slate-500">&bull; Affiliate (<a href="https://www.type1j.com/privacy/" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>)</span>
+        </div>
+        <div class="text-xs text-slate-300">Support free Type 1 J tools &amp; save at checkout with code <strong class="text-white font-mono">TYPE1J</strong>:</div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-[11px] font-bold text-cyan-200 transition">
+        <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="editorial_partner_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 px-3 py-1.5 text-xs font-bold text-cyan-200 transition">
           <span>⚡ ADVANCEDgg</span><span class="font-mono text-[10px] text-cyan-300">(TYPE1J)</span>
         </a>
-        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="footer_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-[11px] font-bold text-purple-200 transition">
+        <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="editorial_partner_strip" class="inline-flex items-center gap-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/45 px-3 py-1.5 text-xs font-bold text-purple-200 transition">
           <span>🥤 DUBBY</span><span class="font-mono text-[10px] text-purple-300">(TYPE1J)</span>
         </a>
       </div>
     </div>
   </section>
-
-  <!-- CREATOR PARTNER & AD-READY SIDEBAR (Wide Desktop Margin Rail — Zero Overlap With Planner UI) -->
-  <aside id="t1j-partner-rail" aria-label="Partner Discounts & Sponsors" class="hidden min-[1620px]:flex fixed right-3 top-24 z-30 w-[168px] flex-col gap-2.5 rounded-2xl bg-[#10141f]/95 border border-slate-800/90 p-3 shadow-2xl backdrop-blur text-[11px]">
-    <div class="flex items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
-      <span class="text-[9px] font-bold uppercase tracking-widest text-amber-400">⚡ Partners &amp; Ad</span>
-      <button type="button" id="t1j-hide-rail-btn" class="rounded px-1 text-[10px] text-slate-500 hover:text-white hover:bg-slate-800 transition" title="Hide sidebar for this session" aria-label="Hide partner sidebar">✕</button>
-    </div>
-    <p class="text-[10px] text-slate-400 leading-snug">Support free Type 1 J tools &amp; save with code <strong class="text-white font-mono">TYPE1J</strong>:</p>
-    <a href="https://advanced.gg/discount/type1j?ref=type1j" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="advancedgg" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-cyan-950/30 border border-cyan-500/35 hover:border-cyan-400 p-2.5 space-y-1 transition block">
-      <div class="flex items-center justify-between">
-        <span class="font-extrabold text-cyan-300 group-hover:text-cyan-200 text-xs">⚡ ADVANCEDgg</span>
-        <span class="text-[9px] text-slate-500">↗</span>
-      </div>
-      <div class="text-[10px] text-slate-300 leading-tight">Gaming focus &amp; energy formulas.</div>
-      <div class="inline-block rounded bg-cyan-500/15 border border-cyan-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-cyan-200">CODE: TYPE1J</div>
-    </a>
-    <a href="https://www.dubby.gg/discount/TYPE1J?ref=Y9Gu_4zuc_iuRw" target="_blank" rel="noopener noreferrer sponsored" data-ga-affiliate="dubby" data-ga-placement="desktop_sidebar" class="group rounded-xl bg-[#080a0f] hover:bg-purple-950/30 border border-purple-500/35 hover:border-purple-400 p-2.5 space-y-1 transition block">
-      <div class="flex items-center justify-between">
-        <span class="font-extrabold text-purple-300 group-hover:text-purple-200 text-xs">🥤 DUBBY</span>
-        <span class="text-[9px] text-slate-500">↗</span>
-      </div>
-      <div class="text-[10px] text-slate-300 leading-tight">Clean jitter-free gaming energy.</div>
-      <div class="inline-block rounded bg-purple-500/15 border border-purple-500/40 px-1.5 py-0.5 font-mono text-[9px] font-bold text-purple-200">CODE: TYPE1J</div>
-    </a>
-    <!-- Ready for Google AdSense Display Unit once site is approved -->
-    <div id="t1j-adsense-rail-slot" class="hidden rounded-xl bg-[#080a0f] border border-slate-800 p-1.5 text-center">
-      <div class="text-[8px] uppercase tracking-widest text-slate-500 mb-1">Advertisement</div>
-    </div>
-    <div class="text-[9px] text-slate-500 leading-tight pt-0.5 border-t border-slate-800/80">
-      Affiliate links &bull; <a href="https://www.type1j.com/privacy" class="text-slate-400 hover:text-cyan-300 underline">Disclosure</a>
-    </div>
-  </aside>
-  <script>
-    (function () {
-      try {
-        var rail = document.getElementById('t1j-partner-rail');
-        var hideBtn = document.getElementById('t1j-hide-rail-btn');
-        if (!rail) return;
-        if (sessionStorage.getItem('t1j_rail_hidden') === '1') rail.style.display = 'none';
-        if (hideBtn) hideBtn.addEventListener('click', function () {
-          rail.style.display = 'none';
-          try { sessionStorage.setItem('t1j_rail_hidden', '1'); } catch (e) {}
-        });
-      } catch (e) {}
-    })();
-  </script>
   <footer class="border-t border-slate-800 bg-[#080a0f] py-6 mt-10">
     <div class="mx-auto max-w-5xl px-4 space-y-3 text-xs text-slate-500">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -411,5 +411,175 @@
       </div>
     </div>
   </footer>
+
+  <!-- TYPE 1 J SHARED CHROME & UNIVERSAL AUTH MODAL UX ENHANCER -->
+  <script>
+    (function () {
+      if (window.__t1jSharedChromeInit) return;
+      window.__t1jSharedChromeInit = true;
+
+      var AUTH_MODAL_MAP = [
+        ['auth-modal', 'close-auth-modal'],
+        ['pal-auth-modal', 'close-pal-auth-modal'],
+        ['dbd-auth-modal', 'close-dbd-auth-modal'],
+        ['sat-auth-modal', 'close-sat-auth-x'],
+        ['phasmo-auth-modal', 'close-phasmo-auth-btn'],
+        ['gr-auth-modal', 'close-gr-auth-btn'],
+        ['sd-auth-modal', 'close-sd-auth-btn'],
+        ['arc-auth-modal', 'close-arc-auth-btn']
+      ];
+
+      var topBar = document.getElementById('t1j-top-bar');
+      var drawer = document.getElementById('t1j-chrome-drawer');
+      var backdrop = document.getElementById('t1j-chrome-backdrop');
+      var toggle = document.getElementById('t1j-chrome-drawer-toggle');
+      var icon = document.getElementById('t1j-chrome-drawer-icon');
+
+      var authEntries = [];
+      for (var i = 0; i < AUTH_MODAL_MAP.length; i++) {
+        var mEl = document.getElementById(AUTH_MODAL_MAP[i][0]);
+        if (mEl) {
+          mEl.style.zIndex = '60';
+          authEntries.push({ modal: mEl, closeId: AUTH_MODAL_MAP[i][1] });
+        }
+      }
+
+      function isVisible(el) {
+        if (!el) return false;
+        if (el.classList.contains('hidden')) return false;
+        if (el.style.display === 'none') return false;
+        try {
+          return window.getComputedStyle(el).display !== 'none';
+        } catch (e) {
+          return true;
+        }
+      }
+
+      function triggerModalClose(entry) {
+        if (!entry || !entry.modal) return;
+        var closeBtn = document.getElementById(entry.closeId);
+        if (closeBtn) {
+          closeBtn.click();
+        } else {
+          entry.modal.classList.add('hidden');
+          entry.modal.classList.remove('flex');
+        }
+        syncChromeScrollLock();
+      }
+
+      var lockedScrollY = null;
+      function syncChromeScrollLock() {
+        var drawerOpen = isVisible(drawer);
+        var anyModalOpen = false;
+        for (var j = 0; j < authEntries.length; j++) {
+          if (isVisible(authEntries[j].modal)) {
+            anyModalOpen = true;
+            break;
+          }
+        }
+        var shouldLock = drawerOpen || anyModalOpen;
+        if (shouldLock && lockedScrollY === null) {
+          lockedScrollY = window.scrollY || window.pageYOffset || 0;
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+          document.body.style.position = 'fixed';
+          document.body.style.top = '-' + lockedScrollY + 'px';
+          document.body.style.left = '0';
+          document.body.style.right = '0';
+          document.body.style.width = '100%';
+        } else if (!shouldLock && lockedScrollY !== null) {
+          var restoreY = lockedScrollY;
+          lockedScrollY = null;
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.left = '';
+          document.body.style.right = '';
+          document.body.style.width = '';
+          try {
+            window.scrollTo({ top: restoreY, behavior: 'instant' });
+          } catch (e) {
+            window.scrollTo(0, restoreY);
+          }
+        }
+      }
+
+      function openDrawer() {
+        if (!drawer || !backdrop) return;
+        if (topBar) {
+          var rect = topBar.getBoundingClientRect();
+          var topPx = Math.max(0, Math.round(rect.bottom));
+          drawer.style.top = topPx + 'px';
+          drawer.style.maxHeight = 'calc(100vh - ' + topPx + 'px)';
+          topBar.style.zIndex = '56';
+        }
+        drawer.classList.remove('hidden');
+        backdrop.classList.remove('hidden');
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        if (icon) icon.textContent = '✕';
+        syncChromeScrollLock();
+      }
+
+      function closeDrawer() {
+        if (!drawer || !backdrop) return;
+        drawer.classList.add('hidden');
+        backdrop.classList.add('hidden');
+        if (topBar) topBar.style.zIndex = '';
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        if (icon) icon.textContent = '☰';
+        syncChromeScrollLock();
+      }
+
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          if (isVisible(drawer)) closeDrawer();
+          else openDrawer();
+        });
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', closeDrawer);
+      }
+      if (drawer) {
+        drawer.querySelectorAll('.t1j-chrome-drawer-link').forEach(function (a) {
+          a.addEventListener('click', closeDrawer);
+        });
+      }
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 1024 && isVisible(drawer)) closeDrawer();
+      });
+
+      // Attach backdrop click + MutationObserver (class & style) to each hub's auth modal
+      authEntries.forEach(function (entry) {
+        entry.modal.addEventListener('click', function (e) {
+          if (e.target === entry.modal) {
+            triggerModalClose(entry);
+          }
+        });
+        var observer = new MutationObserver(function () {
+          if (isVisible(entry.modal) && isVisible(drawer)) {
+            closeDrawer();
+          }
+          syncChromeScrollLock();
+        });
+        observer.observe(entry.modal, { attributes: true, attributeFilter: ['class', 'style'] });
+      });
+
+      // Global Escape handler (drawer first, then visible auth modal)
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (isVisible(drawer)) {
+          closeDrawer();
+          return;
+        }
+        for (var k = 0; k < authEntries.length; k++) {
+          if (isVisible(authEntries[k].modal)) {
+            triggerModalClose(authEntries[k]);
+            return;
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
